@@ -1,0 +1,131 @@
+{
+  "_ghiChu": "Khi nào đọc âm nào — cho các phonogram có nhiều âm. 'am' xếp đúng thứ tự âm trong phonograms.json. 'muc': quy-tac | xu-huong | thuoc. 'qt': số quy tắc liên quan. Viết *nghiêng* cho ví dụ, **đậm** cho chữ cần chú ý. Claude soạn theo kiến thức phonics phổ biến, chưa đối chiếu WRTR — cần kiểm.",
+  "muc": {
+    "quy-tac": { "ten": "Do quy tắc quyết định", "en": "Decided by a rule", "moTa": "Có quy tắc rõ ràng trong 29 quy tắc Spalding — áp dụng được gần như mọi lúc." },
+    "xu-huong": { "ten": "Có xu hướng rõ", "en": "Strong tendencies", "moTa": "Vị trí trong từ hoặc chữ đứng cạnh cho biết âm nào hay gặp hơn, nhưng vẫn có ngoại lệ." },
+    "thuoc": { "ten": "Phải học thuộc theo từ", "en": "Learn word by word", "moTa": "Không có quy tắc đáng tin — nhớ theo nhóm từ." }
+  },
+  "chung": [
+    { "tieuDe": "Âm tiết đóng → âm ngắn", "en": "Closed syllable → short sound", "noiDung": "Âm tiết kết thúc bằng phụ âm: nguyên âm đọc **âm 1** (ngắn).", "viDu": "*at, end, it, not, up*" },
+    { "tieuDe": "Cuối âm tiết → âm dài", "en": "End of syllable → long sound", "noiDung": "Âm tiết mở: a, e, o, u thường đọc **tên chữ cái**; i, y có thể đọc ī.", "viDu": "*na·vy, me, i·vy, go, mu·sic*", "qt": [4, 5] },
+    { "tieuDe": "E câm cuối từ → âm dài", "en": "Silent final e → long sound", "noiDung": "E câm cuối từ làm nguyên âm đứng trước đọc **dài**.", "viDu": "*make, these, time, home, cute*", "qt": [7] },
+    { "tieuDe": "Không chắc? Thử theo thứ tự", "en": "Not sure? Try in order", "noiDung": "Gặp từ mới, thử âm 1 trước (hay gặp nhất), rồi âm 2, âm 3… đến khi ra một từ có thật — đúng cách Spalding dạy đọc.", "viDu": "" }
+  ],
+  "pg": {
+    "c": { "muc": "quy-tac", "qt": [2], "am": [
+      "Đứng trước bất kì chữ nào **khác e, i, y** (hoặc cuối từ): *cat, cot, cut, music*.",
+      "Đứng trước **e, i, y**: *cent, city, cycle*."
+    ] },
+    "g": { "muc": "quy-tac", "qt": [3], "am": [
+      "Đứng trước chữ **khác e, i, y**: *go, gate, gust*. Cũng gặp trước e, i trong vài từ: *get, give, girl, begin*.",
+      "*Có thể* đọc khi đứng trước **e, i, y**: *gem, giant, gym, page*."
+    ] },
+    "ed": { "muc": "quy-tac", "qt": [28], "am": [
+      "Từ gốc tận cùng bằng âm **/d/ hoặc /t/** — thêm một âm tiết: *wanted, sided, parted*.",
+      "Từ gốc tận cùng bằng âm **hữu thanh** khác: *lived, played, called*.",
+      "Từ gốc tận cùng bằng âm **vô thanh** khác: *jumped, looked, wished*."
+    ] },
+    "ei": { "muc": "quy-tac", "qt": [12], "am": [
+      "Ngay **sau c**: *receive, ceiling, deceive*. Ngoại lệ cũng đọc ē: *either, neither, seize, weird*.",
+      "Khi nghe ra âm ā: *vein, eight, weigh, neighbor, reign*.",
+      "Chỉ ở âm tiết **không nhấn**: *forfeit, foreign, counterfeit*."
+    ] },
+    "si": { "muc": "quy-tac", "qt": [15, 16], "am": [
+      "Âm tiết trước tận cùng bằng **s**, hoặc từ gốc có s: *session, mission, tense → tension*.",
+      "Đứng **sau nguyên âm**: *vision, division, occasion, explosion*."
+    ] },
+    "gu": { "muc": "quy-tac", "qt": [3], "am": [
+      "u chỉ để giữ g cứng khi đứng **trước e, i**: *guess, guide, guitar, guard*.",
+      "Đứng **sau n**, u đọc thành /w/: *penguin, language, distinguish*."
+    ] },
+    "a": { "muc": "xu-huong", "qt": [4, 7], "am": [
+      "Âm tiết **đóng**: *at, cat, hand*.",
+      "**Cuối âm tiết** hoặc có **e câm**: *na·vy, pa·per, make*.",
+      "Sau **w, qu**: *want, wasp, squash* (UK thường đọc /ɒ/). Trước **l**: *all, talk, walk* (đọc /ɔː/). Từ khóa *father*. Khác biệt UK/US: *bath, ask, can't* giọng UK đọc /ɑː/, giọng US đọc /æ/."
+    ] },
+    "e": { "muc": "xu-huong", "qt": [4, 7], "am": [
+      "Âm tiết **đóng**: *end, bed, let*.",
+      "**Cuối âm tiết** hoặc có **e câm**: *me, she, be·gin, these*."
+    ] },
+    "o": { "muc": "xu-huong", "qt": [4, 7, 19], "am": [
+      "Âm tiết **đóng**: *not, hot, stop*.",
+      "**Cuối âm tiết**, có **e câm**, hoặc trước **hai phụ âm**: *go, o·pen, home, old, most*.",
+      "Chỉ vài từ, phải thuộc: *do, to, who, move, lose*."
+    ], "ghiChu": "Ngoại lệ: *son, come, love, mother* đọc /ʌ/ — không phải âm nào trong 3 âm trên." },
+    "i": { "muc": "xu-huong", "qt": [5, 19], "am": [
+      "Âm tiết **đóng**: *it, big, sit*.",
+      "**Cuối âm tiết**, có **e câm**, hoặc trước **hai phụ âm**: *i·vy, si·lent, time, find, mild*.",
+      "Đứng ngay **trước nguyên âm khác** ở âm tiết không nhấn, hoặc trong từ mượn: *radio, piano, ski, police, machine*."
+    ] },
+    "u": { "muc": "xu-huong", "qt": [4, 7], "am": [
+      "Âm tiết **đóng**: *up, cut, sun*.",
+      "**Cuối âm tiết** hoặc có **e câm**: *mu·sic, cute, use*.",
+      "Sau **r, l, j, ch**: *flute, rule, June, truth*. Giọng US còn bỏ /j/ sau t, d, n (*tune, duke*), giọng UK vẫn giữ.",
+      "Nhóm nhỏ, phải thuộc: *put, push, pull, full, bush, sugar*."
+    ] },
+    "y": { "muc": "xu-huong", "qt": [5, 6], "am": [
+      "**Đầu từ / đầu âm tiết** (phụ âm): *yes, yard, be·yond*.",
+      "**Giữa từ**, âm tiết đóng: *gym, myth, system*.",
+      "**Cuối từ một âm tiết** hoặc có **e câm**: *my, cry, type, style*.",
+      "**Cuối từ nhiều âm tiết**, không nhấn: *baby, happy, city*."
+    ] },
+    "s": { "muc": "xu-huong", "qt": [27], "am": [
+      "**Đầu từ** luôn đọc /s/ (vì từ bắt đầu bằng âm /z/ luôn viết z). Sau **âm vô thanh**: *see, sun, cats, books*.",
+      "**Giữa hai nguyên âm** hoặc **cuối từ** sau âm hữu thanh: *has, is, rose, dogs, music*."
+    ] },
+    "th": { "muc": "xu-huong", "am": [
+      "Phần lớn **từ nội dung** (danh, động, tính từ): *thin, think, bath, month*.",
+      "**Từ chức năng**: *the, this, that, they, then, there*. Từ có đuôi **-the** và nhiều từ có th **giữa hai nguyên âm**: *breathe, mother, weather*."
+    ] },
+    "ch": { "muc": "xu-huong", "am": [
+      "Từ gốc Anh — trường hợp thường gặp: *much, chin, lunch*.",
+      "Từ **gốc Hy Lạp**, hay gặp trong **chr-, sch-**: *school, chorus, chemistry, character, ache*.",
+      "Từ **gốc Pháp**: *chef, machine, chute, brochure*."
+    ] },
+    "ew": { "muc": "xu-huong", "am": [
+      "Sau **r, l, j, ch**: *grew, flew, jewel, chew*.",
+      "Các trường hợp khác: *few, view, new* (*new*: UK /njuː/, US /nuː/)."
+    ] },
+    "ie": { "muc": "xu-huong", "qt": [12], "am": [
+      "**Giữa từ**: *field, chief, believe, piece*.",
+      "**Cuối từ ngắn** và đuôi *-ies* chuyển từ y: *pie, tie, die, cries*."
+    ] },
+    "oo": { "muc": "xu-huong", "am": [
+      "Trường hợp thường gặp nhất: *food, moon, soon, school*.",
+      "Trước **k** và một số từ khác: *good, book, look, foot, wood, stood*.",
+      "Trước **r**: *floor, door*."
+    ], "ghiChu": "Ngoại lệ: *blood, flood* đọc /ʌ/." },
+    "ou": { "muc": "xu-huong", "am": [
+      "Thường gặp nhất: *round, out, house, cloud*.",
+      "Trước **r**: *four, pour, court, course* (nhưng *our, hour* đọc /aʊə/).",
+      "Từ mượn: *you, soup, group, youth*.",
+      "Một số từ thường dùng và đuôi **-ous**: *country, touch, young, double, famous*."
+    ] },
+    "ey": { "muc": "xu-huong", "am": [
+      "Vài từ, phải thuộc: *they, obey, grey, prey, survey*.",
+      "Chỉ gặp trong *key*.",
+      "**Cuối từ nhiều âm tiết**, không nhấn — trường hợp hay gặp nhất: *valley, money, monkey, honey*."
+    ] },
+    "ow": { "muc": "thuoc", "am": [
+      "*how, cow, now, down, owl, brown, flower*.",
+      "*low, snow, grow, show, own* và đuôi **-ow** ở từ hai âm tiết: *window, yellow, follow*."
+    ], "ghiChu": "Một số từ đọc được cả hai cách, nghĩa khác nhau: *bow, row, sow*." },
+    "ea": { "muc": "thuoc", "am": [
+      "Phần lớn các từ: *eat, sea, read, teach*.",
+      "Hay gặp trước **d, th**: *bread, head, dead, breath, health, weather, heavy*.",
+      "Chỉ 3 từ: *steak, great, break*."
+    ] },
+    "oe": { "muc": "thuoc", "am": [
+      "Phần lớn các từ: *toe, hoe, goes, foe*.",
+      "*shoe, canoe*."
+    ] },
+    "ough": { "muc": "thuoc", "am": [
+      "*though, although, dough*.",
+      "*through*.",
+      "*rough, tough, enough*.",
+      "*cough, trough*.",
+      "*thought, bought, brought, ought*.",
+      "*bough, drought, plough* (UK)."
+    ] }
+  }
+}

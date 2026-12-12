@@ -1,0 +1,119 @@
+{
+ "æ": "Near-open_front_unrounded_vowel.ogg",
+ "ɑː": "Open_back_unrounded_vowel.ogg",
+ "ɒ": "Open_back_rounded_vowel.ogg",
+ "ʌ": "Open-mid_back_unrounded_vowel.ogg",
+ "ɔː": "Open-mid_back_rounded_vowel.ogg",
+ "ɪ": "Near-close_near-front_unrounded_vowel.ogg",
+ "iː": "Close_front_unrounded_vowel.ogg",
+ "uː": "Close_back_rounded_vowel.ogg",
+ "ʊ": "Near-close_near-back_rounded_vowel.ogg",
+ "e": "Open-mid_front_unrounded_vowel.ogg",
+ "ɜː": "Open-mid_central_unrounded_vowel.ogg",
+ "ə": "Mid-central_vowel.ogg",
+ "p": {
+  "file": "Voiceless_bilabial_plosive.ogg",
+  "kem": true
+ },
+ "b": {
+  "file": "Voiced_bilabial_plosive.ogg",
+  "kem": true
+ },
+ "m": {
+  "file": "Bilabial_nasal.ogg",
+  "kem": true
+ },
+ "w": {
+  "file": "Voiced_labio-velar_approximant.ogg",
+  "kem": true
+ },
+ "f": {
+  "file": "Voiceless_labiodental_fricative.ogg",
+  "kem": true
+ },
+ "v": {
+  "file": "Voiced_labiodental_fricative.ogg",
+  "kem": true
+ },
+ "θ": {
+  "file": "Voiceless_dental_fricative.ogg",
+  "kem": true,
+  "mau": "θa · aθa"
+ },
+ "ð": {
+  "file": "Voiced_dental_fricative.ogg",
+  "kem": true,
+  "mau": "ða · aða"
+ },
+ "t": {
+  "file": "Voiceless_alveolar_plosive.ogg",
+  "kem": true
+ },
+ "d": {
+  "file": "Voiced_alveolar_plosive.ogg",
+  "kem": true
+ },
+ "n": {
+  "file": "Alveolar_nasal.ogg",
+  "kem": true,
+  "mau": "na · ana"
+ },
+ "l": {
+  "file": "Alveolar_lateral_approximant.ogg",
+  "kem": true
+ },
+ "r": {
+  "file": "Alveolar_approximant.ogg",
+  "kem": true,
+  "mau": "ɹa · aɹa"
+ },
+ "s": {
+  "file": "Voiceless_alveolar_sibilant.ogg",
+  "kem": true,
+  "mau": "sa · asa"
+ },
+ "z": {
+  "file": "Voiced_alveolar_sibilant.ogg",
+  "kem": true,
+  "mau": "aza"
+ },
+ "ʃ": {
+  "file": "Voiceless_palato-alveolar_sibilant.ogg",
+  "kem": true,
+  "mau": "ʃa · aʃa"
+ },
+ "ʒ": {
+  "file": "Voiced_palato-alveolar_sibilant.ogg",
+  "kem": true,
+  "mau": "ʒa · aʒa"
+ },
+ "tʃ": {
+  "file": "Voiceless_palato-alveolar_affricate.ogg",
+  "kem": true,
+  "mau": "tʃaː · aˈtʃaː"
+ },
+ "dʒ": {
+  "file": "Voiced_palato-alveolar_affricate.ogg",
+  "kem": true
+ },
+ "k": {
+  "file": "Voiceless_velar_plosive.ogg",
+  "kem": true
+ },
+ "ɡ": {
+  "file": "Voiced_velar_plosive.ogg",
+  "kem": true
+ },
+ "ŋ": {
+  "file": "Velar_nasal.ogg",
+  "kem": true
+ },
+ "h": {
+  "file": "Voiceless_glottal_fricative.ogg",
+  "kem": true
+ },
+ "j": {
+  "file": "Palatal_approximant.ogg",
+  "kem": true
+ }
+}

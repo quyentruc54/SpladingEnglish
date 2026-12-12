@@ -1,0 +1,27 @@
+{
+  "_ghiChu": "Thứ tự phonogram trên Lộ trình. Nguyên âm đơn → phụ âm đơn → nguyên âm ghép → phụ âm ghép; trong mỗi nhóm, âm phát âm/đặt lưỡi gần giống nhau đứng cạnh nhau. Mỗi quy tắc tự đặt ngay sau phonogram liên quan cuối cùng theo thứ tự này. 'mau' là khoá màu trong style.css (.tile.g-<mau>). Phải liệt kê đủ 70 phonogram, mỗi cái một lần.",
+  "nhom": [
+    {
+      "id": "nguyen-am-don", "ten": "Nguyên âm đơn", "en": "Single vowels", "mau": "vowel",
+      "moTa": "Lưỡi trước–cao → thấp → sau",
+      "pg": ["i", "y", "e", "a", "o", "u"]
+    },
+    {
+      "id": "phu-am-don", "ten": "Phụ âm đơn", "en": "Single consonants", "mau": "cons",
+      "moTa": "Từ môi vào họng; cặp vô thanh/hữu thanh đứng cạnh nhau",
+      "pg": ["p", "b", "m", "w", "f", "v", "t", "d", "n", "l", "r", "s", "z", "c", "x", "k", "g", "j", "h"]
+    },
+    {
+      "id": "nguyen-am-ghep", "ten": "Nguyên âm ghép", "en": "Vowel teams", "mau": "vteam",
+      "moTa": "/aɪ/ /iː/ /eɪ/ → âm có r → họ o",
+      "pg": ["igh", "ie", "ee", "ea", "ei", "ey", "eigh", "ay", "ai",
+             "ar", "er", "ir", "ur", "ear", "wor", "or", "aw", "au",
+             "oy", "oi", "oa", "oe", "ow", "ou", "ough", "oo", "ui", "ew"]
+    },
+    {
+      "id": "phu-am-ghep", "ten": "Phụ âm ghép", "en": "Consonant teams", "mau": "cteam",
+      "moTa": "Từ môi vào họng",
+      "pg": ["wh", "ph", "th", "ed", "kn", "gn", "wr", "sh", "ti", "si", "ci", "ch", "dge", "gu", "qu", "ck", "ng"]
+    }
+  ]
+}

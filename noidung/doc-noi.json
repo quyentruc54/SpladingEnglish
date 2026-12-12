@@ -1,0 +1,77 @@
+{
+  "_ghiChu": "Quy tắc đọc đuôi -s/-es, -ed và nối âm. Mỗi phần: id, tieuDe, en, gioiThieu, pg (phonogram liên quan), qt (quy tắc liên quan), nhom (các trường hợp), luuY (lưu ý). Ví dụ: t = chữ viết (bấm để nghe), d = cách đọc gợi ý (không bắt buộc). Viết *nghiêng*, **đậm**. Claude soạn theo kiến thức phát âm phổ biến — cần kiểm.",
+  "phan": [
+    {
+      "id": "s-es",
+      "tieuDe": "Đọc đuôi -s / -es",
+      "en": "Pronouncing -s / -es endings",
+      "gioiThieu": "Áp dụng cho **danh từ số nhiều** (*cats*), **động từ ngôi thứ ba số ít** (*runs*), **sở hữu cách 's** (*Tom's*) và dạng rút gọn **'s** (*it's, he's*). Cách đọc phụ thuộc vào **âm cuối** của từ gốc (không phải chữ cái cuối).",
+      "pg": ["s"],
+      "qt": [],
+      "nhom": [
+        { "nhan": "/ɪz/", "khiNao": "Âm cuối là âm **xuýt**: /s/, /z/, /ʃ/, /ʒ/, /tʃ/, /dʒ/ — thường viết **s, x, z, sh, ch, ge, ce, se**. Thêm một âm tiết.",
+          "viDu": [ { "t": "buses" }, { "t": "boxes" }, { "t": "buzzes" }, { "t": "wishes" }, { "t": "watches" }, { "t": "pages" }, { "t": "places" }, { "t": "roses" }, { "t": "garages" } ] },
+        { "nhan": "/s/", "khiNao": "Âm cuối là phụ âm **vô thanh**: /p/, /t/, /k/, /f/, /θ/.",
+          "viDu": [ { "t": "cups" }, { "t": "cats" }, { "t": "books" }, { "t": "laughs", "d": "gh = /f/" }, { "t": "months" }, { "t": "Kate's" } ] },
+        { "nhan": "/z/", "khiNao": "Âm cuối là phụ âm **hữu thanh** khác hoặc **nguyên âm**.",
+          "viDu": [ { "t": "dogs" }, { "t": "bags" }, { "t": "cars" }, { "t": "days" }, { "t": "goes" }, { "t": "babies" }, { "t": "cries" }, { "t": "Tom's" } ] }
+      ],
+      "luuY": [
+        "**Mẹo phân biệt vô thanh/hữu thanh:** đặt tay lên cổ họng rồi đọc âm cuối — rung là hữu thanh (đọc /z/), không rung là vô thanh (đọc /s/).",
+        "**Khi nào viết -es:** từ tận cùng bằng **s, x, z, ch, sh** (*bus → buses, box → boxes*); một số từ tận cùng phụ âm + **o** (*potato → potatoes, hero → heroes*); phụ âm + **y** đổi thành **ies** (*baby → babies*, quy tắc 24). Từ có e câm chỉ thêm **s** nhưng vẫn có thể đọc /ɪz/ (*page → pages*).",
+        "**Ngoại lệ:** *house → houses* đọc /ˈhaʊzɪz/ (âm s thành z)."
+      ]
+    },
+    {
+      "id": "ed",
+      "tieuDe": "Đọc đuôi -ed",
+      "en": "Pronouncing -ed endings",
+      "gioiThieu": "Áp dụng cho động từ **quá khứ** và **quá khứ phân từ** có quy tắc. Phonogram **ed** có ba âm (P51), quy tắc 28 cho biết khi nào đọc âm nào. Cách đọc phụ thuộc vào **âm cuối** của từ gốc.",
+      "pg": ["ed"],
+      "qt": [28],
+      "nhom": [
+        { "nhan": "/ɪd/", "khiNao": "Âm cuối là **/t/ hoặc /d/**. Thêm một âm tiết.",
+          "viDu": [ { "t": "wanted" }, { "t": "needed" }, { "t": "started" }, { "t": "decided" }, { "t": "visited" }, { "t": "ended" } ] },
+        { "nhan": "/t/", "khiNao": "Âm cuối là phụ âm **vô thanh** khác: /p/, /k/, /f/, /s/, /ʃ/, /tʃ/, /θ/.",
+          "viDu": [ { "t": "jumped" }, { "t": "looked" }, { "t": "laughed", "d": "gh = /f/" }, { "t": "missed" }, { "t": "washed" }, { "t": "watched" }, { "t": "fixed", "d": "x = /ks/" }, { "t": "danced", "d": "ce = /s/" } ] },
+        { "nhan": "/d/", "khiNao": "Âm cuối là phụ âm **hữu thanh** khác hoặc **nguyên âm**.",
+          "viDu": [ { "t": "lived" }, { "t": "played" }, { "t": "called" }, { "t": "cleaned" }, { "t": "cried" }, { "t": "opened" }, { "t": "robbed" } ] }
+      ],
+      "luuY": [
+        "Xét **âm**, không xét chữ: *fixed* tận cùng chữ x nhưng âm /s/ → đọc /t/; *danced* tận cùng chữ e câm nhưng âm /s/ → đọc /t/.",
+        "**Một số tính từ** tận cùng -ed đọc /ɪd/ dù không theo quy tắc: *naked, wicked, crooked, rugged, beloved, learned* (uyên bác), *aged* (cao tuổi), *blessed*.",
+        "Trong câu nói nhanh, /t/ và /d/ của -ed thường **nối** sang nguyên âm sau: *looked‿at, played‿it* (xem phần Nối âm)."
+      ]
+    },
+    {
+      "id": "noi",
+      "tieuDe": "Nối âm",
+      "en": "Linking in connected speech",
+      "gioiThieu": "Khi nói tự nhiên, người bản xứ không ngắt từng từ mà **nối** chúng với nhau. Biết các kiểu nối giúp **nghe hiểu** tốt hơn và nói trôi chảy hơn. Bấm vào ví dụ để nghe giọng máy đọc cả cụm.",
+      "pg": [],
+      "qt": [],
+      "nhom": [
+        { "nhan": "Phụ âm + nguyên âm", "en": "Consonant to vowel", "khiNao": "Từ trước tận cùng bằng **phụ âm**, từ sau bắt đầu bằng **nguyên âm**: phụ âm cuối được đọc như thể nằm ở đầu từ sau.",
+          "viDu": [ { "t": "turn off", "d": "tur‿noff" }, { "t": "pick it up", "d": "pi‿ki‿tup" }, { "t": "an apple", "d": "a‿napple" }, { "t": "look at", "d": "loo‿kat" }, { "t": "stand up", "d": "stan‿dup" } ] },
+        { "nhan": "Nguyên âm + nguyên âm → /j/", "en": "Vowel to vowel: /j/", "khiNao": "Từ trước tận cùng bằng **/iː/, /eɪ/, /aɪ/, /ɔɪ/** (môi dàn ngang), từ sau bắt đầu bằng nguyên âm: chèn một âm **/j/** nhẹ.",
+          "viDu": [ { "t": "I am", "d": "I‿(y)am" }, { "t": "the end", "d": "thee‿(y)end" }, { "t": "say it", "d": "say‿(y)it" }, { "t": "be on time", "d": "be‿(y)on time" }, { "t": "enjoy it", "d": "enjoy‿(y)it" } ] },
+        { "nhan": "Nguyên âm + nguyên âm → /w/", "en": "Vowel to vowel: /w/", "khiNao": "Từ trước tận cùng bằng **/uː/, /əʊ/, /aʊ/** (môi tròn), từ sau bắt đầu bằng nguyên âm: chèn một âm **/w/** nhẹ.",
+          "viDu": [ { "t": "go out", "d": "go‿(w)out" }, { "t": "do it", "d": "do‿(w)it" }, { "t": "how are you", "d": "how‿(w)are you" }, { "t": "you and me", "d": "you‿(w)and me" }, { "t": "so easy", "d": "so‿(w)easy" } ] },
+        { "nhan": "Hai phụ âm giống nhau", "en": "Same consonant", "khiNao": "Từ trước tận cùng và từ sau bắt đầu bằng **cùng một phụ âm**: chỉ đọc **một lần**, giữ hơi lâu hơn một chút.",
+          "viDu": [ { "t": "bad dog", "d": "ba‿dog" }, { "t": "black cat", "d": "bla‿cat" }, { "t": "some money", "d": "so‿money" }, { "t": "big game", "d": "bi‿game" }, { "t": "this song", "d": "thi‿song" } ] },
+        { "nhan": "Hoà âm với /j/", "en": "Assimilation with /j/", "khiNao": "**/t/, /d/, /s/, /z/** đứng trước **/j/** (thường là *you, your*) hoà thành **/tʃ/, /dʒ/, /ʃ/, /ʒ/**.",
+          "viDu": [ { "t": "don't you", "d": "/ˈdəʊntʃu/" }, { "t": "did you", "d": "/ˈdɪdʒu/" }, { "t": "would you", "d": "/ˈwʊdʒu/" }, { "t": "miss you", "d": "/ˈmɪʃu/" }, { "t": "as you know", "d": "/əʒu ˈnəʊ/" } ] },
+        { "nhan": "Nối âm r (giọng UK)", "en": "Linking r (UK)", "khiNao": "Giọng UK **không đọc r cuối từ**, nhưng khi từ sau bắt đầu bằng **nguyên âm** thì r được đọc lên để nối. Giọng US luôn đọc r nên không cần quy tắc này.",
+          "viDu": [ { "t": "far away", "d": "fa‿raway" }, { "t": "for a while", "d": "fo‿ra while" }, { "t": "here it is", "d": "hea‿rit is" }, { "t": "mother and father", "d": "mothe‿rand father" } ] },
+        { "nhan": "Âm t bật nhẹ (giọng US)", "en": "Flap t (US)", "khiNao": "Giọng US: **t** nằm giữa hai nguyên âm (kể cả qua ranh giới từ) và không ở âm tiết nhấn được đọc nhanh, nhẹ, **gần giống d**.",
+          "viDu": [ { "t": "get up", "d": "ge(d)up" }, { "t": "a lot of", "d": "a lo(d)of" }, { "t": "water", "d": "wa(d)er" }, { "t": "better", "d": "be(d)er" }, { "t": "what about", "d": "wha(d)about" } ] },
+        { "nhan": "Lược /t/, /d/", "en": "Dropping /t/, /d/", "khiNao": "**/t/ hoặc /d/** kẹp giữa **hai phụ âm** thường bị lược khi nói nhanh.",
+          "viDu": [ { "t": "next day", "d": "nex' day" }, { "t": "last night", "d": "las' night" }, { "t": "old man", "d": "ol' man" }, { "t": "just now", "d": "jus' now" }, { "t": "handbag", "d": "han'bag" } ] }
+      ],
+      "luuY": [
+        "Nối âm là đặc điểm của **lời nói tự nhiên**, không phải lỗi. Khi tập đọc từng từ theo Spalding, vẫn đọc rõ từng âm; khi đọc câu, hãy tập nối.",
+        "Giọng máy của trình duyệt nối âm chưa thật tự nhiên — nên nghe thêm người bản xứ. Trên Edge, chọn giọng \"Natural\" trong Cài đặt để nghe tốt hơn."
+      ]
+    }
+  ]
+}

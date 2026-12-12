@@ -1,0 +1,555 @@
+{
+"_huongdan": "m = đánh dấu Spalding: âm tiết cách nhau bằng dấu cách; phonogram trong âm tiết cách nhau bằng dấu chấm; số sau phonogram = âm thứ mấy (bỏ trống = âm 1); e#1..e#5 = e câm loại 1..5. us bỏ trống = giống uk.",
+"P1": [
+ {"w":"at","m":"a.t","uk":"æt","vi":"ở, tại","ex":"She is at home.","exv":"Cô ấy đang ở nhà."},
+ {"w":"navy","m":"n.a2 v.y4","uk":"ˈneɪ.vi","vi":"hải quân","ex":"My uncle is in the navy.","exv":"Chú tôi ở trong hải quân."},
+ {"w":"father","m":"f.a3 th2.er","uk":"ˈfɑː.ðə","us":"ˈfɑː.ðɚ","vi":"bố, cha","ex":"My father is a teacher.","exv":"Bố tôi là giáo viên."},
+ {"w":"apple","m":"a.p p.l.e#4","uk":"ˈæp.əl","vi":"quả táo","ex":"I eat an apple every day.","exv":"Tôi ăn một quả táo mỗi ngày."}
+],
+"P2": [
+ {"w":"cat","m":"c.a.t","uk":"kæt","vi":"con mèo","ex":"The cat is sleeping.","exv":"Con mèo đang ngủ."},
+ {"w":"cent","m":"c2.e.n.t","uk":"sent","vi":"xu (1/100 đô la)","ex":"It costs ten cents.","exv":"Nó có giá mười xu."},
+ {"w":"cup","m":"c.u.p","uk":"kʌp","vi":"cái cốc, tách","ex":"I need a cup of tea.","exv":"Tôi cần một tách trà."},
+ {"w":"city","m":"c2.i t.y4","uk":"ˈsɪt.i","us":"ˈsɪt̬.i","vi":"thành phố","ex":"Hanoi is a big city.","exv":"Hà Nội là một thành phố lớn."}
+],
+"P3": [
+ {"w":"dog","m":"d.o.g","uk":"dɒɡ","us":"dɑːɡ","vi":"con chó","ex":"The dog runs fast.","exv":"Con chó chạy nhanh."},
+ {"w":"desk","m":"d.e.s.k","uk":"desk","vi":"bàn học, bàn làm việc","ex":"My book is on the desk.","exv":"Quyển sách của tôi ở trên bàn."},
+ {"w":"dad","m":"d.a.d","uk":"dæd","vi":"bố (thân mật)","ex":"My dad cooks dinner.","exv":"Bố tôi nấu bữa tối."}
+],
+"P4": [
+ {"w":"fun","m":"f.u.n","uk":"fʌn","vi":"niềm vui; vui","ex":"The game was fun.","exv":"Trò chơi rất vui."},
+ {"w":"fish","m":"f.i.sh","uk":"fɪʃ","vi":"con cá","ex":"We had fish for lunch.","exv":"Chúng tôi ăn cá vào bữa trưa."},
+ {"w":"fog","m":"f.o.g","uk":"fɒɡ","us":"fɑːɡ","vi":"sương mù","ex":"The fog is thick this morning.","exv":"Sáng nay sương mù dày đặc."}
+],
+"P5": [
+ {"w":"go","m":"g.o2","uk":"ɡəʊ","us":"ɡoʊ","vi":"đi","ex":"Let's go to school.","exv":"Chúng ta đi học thôi."},
+ {"w":"gem","m":"g2.e.m","uk":"dʒem","vi":"đá quý","ex":"She found a red gem.","exv":"Cô ấy tìm thấy một viên đá quý màu đỏ."},
+ {"w":"got","m":"g.o.t","uk":"ɡɒt","us":"ɡɑːt","vi":"đã nhận, đã có (quá khứ của get)","ex":"I got a letter today.","exv":"Hôm nay tôi nhận được một lá thư."},
+ {"w":"giant","m":"g2.i2 a.n.t","uk":"ˈdʒaɪ.ənt","vi":"người khổng lồ; khổng lồ","ex":"The giant lived in a castle.","exv":"Người khổng lồ sống trong một lâu đài."}
+],
+"P6": [
+ {"w":"not","m":"n.o.t","uk":"nɒt","us":"nɑːt","vi":"không","ex":"It is not cold.","exv":"Trời không lạnh."},
+ {"w":"open","m":"o2 p.e.n","uk":"ˈəʊ.pən","us":"ˈoʊ.pən","vi":"mở","ex":"Please open the door.","exv":"Làm ơn mở cửa."},
+ {"w":"do","m":"d.o3","uk":"duː","vi":"làm","ex":"What do you want?","exv":"Bạn muốn gì?"},
+ {"w":"hot","m":"h.o.t","uk":"hɒt","us":"hɑːt","vi":"nóng","ex":"The soup is hot.","exv":"Món súp nóng."}
+],
+"P7": [
+ {"w":"sun","m":"s.u.n","uk":"sʌn","vi":"mặt trời","ex":"The sun is bright.","exv":"Mặt trời chói chang."},
+ {"w":"has","m":"h.a.s2","uk":"hæz","vi":"có (ngôi thứ ba số ít)","ex":"She has a cat.","exv":"Cô ấy có một con mèo."},
+ {"w":"sit","m":"s.i.t","uk":"sɪt","vi":"ngồi","ex":"Sit down, please.","exv":"Mời ngồi."},
+ {"w":"is","m":"i.s2","uk":"ɪz","vi":"là, thì (ngôi thứ ba số ít)","ex":"This is my book.","exv":"Đây là sách của tôi."}
+],
+"P8": [
+ {"w":"quit","m":"qu.i.t","uk":"kwɪt","vi":"bỏ, thôi (việc)","ex":"He quit his job.","exv":"Anh ấy đã nghỉ việc."},
+ {"w":"quick","m":"qu.i.ck","uk":"kwɪk","vi":"nhanh","ex":"Be quick!","exv":"Nhanh lên!"},
+ {"w":"queen","m":"qu.ee.n","uk":"kwiːn","vi":"nữ hoàng","ex":"The queen waved to the crowd.","exv":"Nữ hoàng vẫy tay chào đám đông."},
+ {"w":"quiz","m":"qu.i.z","uk":"kwɪz","vi":"bài kiểm tra ngắn","ex":"We have a quiz on Friday.","exv":"Chúng tôi có bài kiểm tra ngắn vào thứ Sáu."}
+],
+"R1": [
+ {"w":"quack","m":"qu.a.ck","uk":"kwæk","vi":"tiếng kêu quạc quạc","ex":"The duck says quack.","exv":"Con vịt kêu quạc quạc."},
+ {"w":"quilt","m":"qu.i.l.t","uk":"kwɪlt","vi":"chăn bông","ex":"Grandma made a quilt.","exv":"Bà làm một chiếc chăn bông."},
+ {"w":"liquid","m":"l.i qu.i.d","uk":"ˈlɪk.wɪd","vi":"chất lỏng","ex":"Water is a liquid.","exv":"Nước là chất lỏng."}
+],
+"P9": [
+ {"w":"bat","m":"b.a.t","uk":"bæt","vi":"con dơi; cái gậy (bóng chày)","ex":"A bat flies at night.","exv":"Dơi bay vào ban đêm."},
+ {"w":"bed","m":"b.e.d","uk":"bed","vi":"cái giường","ex":"Go to bed early.","exv":"Hãy đi ngủ sớm."},
+ {"w":"baby","m":"b.a2 b.y4","uk":"ˈbeɪ.bi","vi":"em bé","ex":"The baby is crying.","exv":"Em bé đang khóc."}
+],
+"P10": [
+ {"w":"end","m":"e.n.d","uk":"end","vi":"phần kết; kết thúc","ex":"This is the end of the story.","exv":"Đây là phần kết của câu chuyện."},
+ {"w":"me","m":"m.e2","uk":"miː","vi":"tôi (tân ngữ)","ex":"Give it to me.","exv":"Đưa nó cho tôi."},
+ {"w":"red","m":"r.e.d","uk":"red","vi":"màu đỏ","ex":"I like the red car.","exv":"Tôi thích chiếc xe màu đỏ."},
+ {"w":"even","m":"e2 v.e.n","uk":"ˈiː.vən","vi":"thậm chí; chẵn","ex":"Even a child can do it.","exv":"Ngay cả một đứa trẻ cũng làm được."}
+],
+"P11": [
+ {"w":"hat","m":"h.a.t","uk":"hæt","vi":"cái mũ","ex":"He wears a hat.","exv":"Anh ấy đội mũ."},
+ {"w":"hen","m":"h.e.n","uk":"hen","vi":"gà mái","ex":"The hen laid an egg.","exv":"Con gà mái đẻ một quả trứng."},
+ {"w":"hill","m":"h.i.l.l","uk":"hɪl","vi":"ngọn đồi","ex":"The house is on a hill.","exv":"Ngôi nhà nằm trên một ngọn đồi."}
+],
+"P12": [
+ {"w":"it","m":"i.t","uk":"ɪt","vi":"nó","ex":"It is raining.","exv":"Trời đang mưa."},
+ {"w":"ivy","m":"i2 v.y4","uk":"ˈaɪ.vi","vi":"cây thường xuân","ex":"Ivy covers the old wall.","exv":"Cây thường xuân phủ kín bức tường cũ."},
+ {"w":"radio","m":"r.a2 d.i3 o2","uk":"ˈreɪ.di.əʊ","us":"ˈreɪ.di.oʊ","vi":"đài, radio","ex":"I listen to the radio.","exv":"Tôi nghe đài."},
+ {"w":"pig","m":"p.i.g","uk":"pɪɡ","vi":"con lợn","ex":"The pig is pink.","exv":"Con lợn màu hồng."}
+],
+"R19": [
+ {"w":"find","m":"f.i2.n.d","uk":"faɪnd","vi":"tìm thấy","ex":"I can't find my keys.","exv":"Tôi không tìm thấy chìa khóa."},
+ {"w":"old","m":"o2.l.d","uk":"əʊld","us":"oʊld","vi":"già, cũ","ex":"My grandfather is old.","exv":"Ông tôi đã già."},
+ {"w":"kind","m":"k.i2.n.d","uk":"kaɪnd","vi":"tử tế","ex":"She is very kind.","exv":"Cô ấy rất tử tế."},
+ {"w":"cold","m":"c.o2.l.d","uk":"kəʊld","us":"koʊld","vi":"lạnh","ex":"It is cold today.","exv":"Hôm nay trời lạnh."},
+ {"w":"most","m":"m.o2.s.t","uk":"məʊst","us":"moʊst","vi":"hầu hết; nhất","ex":"Most students like music.","exv":"Hầu hết học sinh thích âm nhạc."}
+],
+"P13": [
+ {"w":"jam","m":"j.a.m","uk":"dʒæm","vi":"mứt","ex":"I like bread with jam.","exv":"Tôi thích bánh mì với mứt."},
+ {"w":"job","m":"j.o.b","uk":"dʒɒb","us":"dʒɑːb","vi":"công việc","ex":"She has a new job.","exv":"Cô ấy có công việc mới."},
+ {"w":"jump","m":"j.u.m.p","uk":"dʒʌmp","vi":"nhảy","ex":"The kids jump on the bed.","exv":"Bọn trẻ nhảy trên giường."}
+],
+"P14": [
+ {"w":"kite","m":"k.i2.t.e#1","uk":"kaɪt","vi":"con diều","ex":"We fly a kite in the park.","exv":"Chúng tôi thả diều trong công viên."},
+ {"w":"kid","m":"k.i.d","uk":"kɪd","vi":"đứa trẻ","ex":"The kid is happy.","exv":"Đứa trẻ vui vẻ."},
+ {"w":"king","m":"k.i.ng","uk":"kɪŋ","vi":"nhà vua","ex":"The king sat on his throne.","exv":"Nhà vua ngồi trên ngai vàng."}
+],
+"P15": [
+ {"w":"lamp","m":"l.a.m.p","uk":"læmp","vi":"cái đèn","ex":"Turn on the lamp.","exv":"Bật đèn lên."},
+ {"w":"leg","m":"l.e.g","uk":"leɡ","vi":"cái chân","ex":"My leg hurts.","exv":"Chân tôi đau."},
+ {"w":"lip","m":"l.i.p","uk":"lɪp","vi":"môi","ex":"She bit her lip.","exv":"Cô ấy cắn môi."}
+],
+"P16": [
+ {"w":"map","m":"m.a.p","uk":"mæp","vi":"bản đồ","ex":"Look at the map.","exv":"Hãy nhìn vào bản đồ."},
+ {"w":"man","m":"m.a.n","uk":"mæn","vi":"người đàn ông","ex":"The man is tall.","exv":"Người đàn ông cao."},
+ {"w":"milk","m":"m.i.l.k","uk":"mɪlk","vi":"sữa","ex":"I drink milk every morning.","exv":"Tôi uống sữa mỗi sáng."}
+],
+"P17": [
+ {"w":"net","m":"n.e.t","uk":"net","vi":"cái lưới","ex":"The ball hit the net.","exv":"Quả bóng chạm lưới."},
+ {"w":"nut","m":"n.u.t","uk":"nʌt","vi":"quả hạch","ex":"The squirrel ate a nut.","exv":"Con sóc ăn một quả hạch."},
+ {"w":"nest","m":"n.e.s.t","uk":"nest","vi":"cái tổ","ex":"The bird built a nest.","exv":"Con chim làm tổ."}
+],
+"P18": [
+ {"w":"pin","m":"p.i.n","uk":"pɪn","vi":"cái ghim","ex":"I need a pin for this note.","exv":"Tôi cần một cái ghim cho tờ giấy này."},
+ {"w":"pen","m":"p.e.n","uk":"pen","vi":"cái bút","ex":"Can I borrow your pen?","exv":"Tôi mượn bút của bạn được không?"},
+ {"w":"pot","m":"p.o.t","uk":"pɒt","us":"pɑːt","vi":"cái nồi","ex":"Put the pot on the stove.","exv":"Đặt cái nồi lên bếp."},
+ {"w":"plan","m":"p.l.a.n","uk":"plæn","vi":"kế hoạch","ex":"We need a plan.","exv":"Chúng ta cần một kế hoạch."}
+],
+"P19": [
+ {"w":"run","m":"r.u.n","uk":"rʌn","vi":"chạy","ex":"I run every morning.","exv":"Tôi chạy bộ mỗi sáng."},
+ {"w":"rat","m":"r.a.t","uk":"ræt","vi":"con chuột","ex":"A rat ran across the road.","exv":"Một con chuột chạy qua đường."},
+ {"w":"rest","m":"r.e.s.t","uk":"rest","vi":"nghỉ ngơi","ex":"You need to rest.","exv":"Bạn cần nghỉ ngơi."}
+],
+"P20": [
+ {"w":"top","m":"t.o.p","uk":"tɒp","us":"tɑːp","vi":"đỉnh, phía trên cùng","ex":"Write your name at the top.","exv":"Viết tên bạn ở trên cùng."},
+ {"w":"ten","m":"t.e.n","uk":"ten","vi":"số mười","ex":"I have ten fingers.","exv":"Tôi có mười ngón tay."},
+ {"w":"tent","m":"t.e.n.t","uk":"tent","vi":"cái lều","ex":"We slept in a tent.","exv":"Chúng tôi ngủ trong lều."}
+],
+"P21": [
+ {"w":"up","m":"u.p","uk":"ʌp","vi":"lên","ex":"Stand up, please.","exv":"Làm ơn đứng lên."},
+ {"w":"music","m":"m.u2 s2.i.c","uk":"ˈmjuː.zɪk","vi":"âm nhạc","ex":"I love music.","exv":"Tôi yêu âm nhạc."},
+ {"w":"flute","m":"f.l.u3.t.e#1","uk":"fluːt","vi":"cây sáo","ex":"She plays the flute.","exv":"Cô ấy thổi sáo."},
+ {"w":"put","m":"p.u4.t","uk":"pʊt","vi":"đặt, để","ex":"Put the book on the table.","exv":"Đặt quyển sách lên bàn."}
+],
+"R4": [
+ {"w":"pupil","m":"p.u2 p.i.l","uk":"ˈpjuː.pəl","vi":"học sinh","ex":"Each pupil has a book.","exv":"Mỗi học sinh có một quyển sách."},
+ {"w":"report","m":"r.e2 p.or.t","uk":"rɪˈpɔːt","us":"rɪˈpɔːrt","vi":"bản báo cáo","ex":"Write a report.","exv":"Viết một bản báo cáo."},
+ {"w":"hotel","m":"h.o2 t.e.l","uk":"həʊˈtel","us":"hoʊˈtel","vi":"khách sạn","ex":"Our hotel is near the beach.","exv":"Khách sạn của chúng tôi gần bãi biển."},
+ {"w":"paper","m":"p.a2 p.er","uk":"ˈpeɪ.pə","us":"ˈpeɪ.pɚ","vi":"giấy","ex":"I need some paper.","exv":"Tôi cần ít giấy."}
+],
+"P22": [
+ {"w":"van","m":"v.a.n","uk":"væn","vi":"xe tải nhỏ","ex":"The van is white.","exv":"Chiếc xe tải nhỏ màu trắng."},
+ {"w":"vet","m":"v.e.t","uk":"vet","vi":"bác sĩ thú y","ex":"Take the dog to the vet.","exv":"Đưa con chó đến bác sĩ thú y."},
+ {"w":"visit","m":"v.i s2.i.t","uk":"ˈvɪz.ɪt","vi":"thăm","ex":"We visit our grandparents.","exv":"Chúng tôi thăm ông bà."}
+],
+"P23": [
+ {"w":"wet","m":"w.e.t","uk":"wet","vi":"ướt","ex":"My shoes are wet.","exv":"Giày tôi bị ướt."},
+ {"w":"wind","m":"w.i.n.d","uk":"wɪnd","vi":"gió","ex":"The wind is strong.","exv":"Gió mạnh."},
+ {"w":"web","m":"w.e.b","uk":"web","vi":"mạng nhện","ex":"A spider made a web.","exv":"Một con nhện giăng tơ."}
+],
+"P24": [
+ {"w":"box","m":"b.o.x","uk":"bɒks","us":"bɑːks","vi":"cái hộp","ex":"Open the box.","exv":"Mở chiếc hộp ra."},
+ {"w":"six","m":"s.i.x","uk":"sɪks","vi":"số sáu","ex":"She is six years old.","exv":"Cô bé sáu tuổi."},
+ {"w":"fox","m":"f.o.x","uk":"fɒks","us":"fɑːks","vi":"con cáo","ex":"The fox is clever.","exv":"Con cáo rất tinh ranh."}
+],
+"R20": [
+ {"w":"fix","m":"f.i.x","uk":"fɪks","vi":"sửa chữa","ex":"Can you fix my bike?","exv":"Bạn sửa xe đạp giúp tôi được không?"},
+ {"w":"tax","m":"t.a.x","uk":"tæks","vi":"thuế","ex":"We pay tax every year.","exv":"Chúng tôi đóng thuế hàng năm."},
+ {"w":"next","m":"n.e.x.t","uk":"nekst","vi":"tiếp theo","ex":"Who is next?","exv":"Ai tiếp theo?"},
+ {"w":"mix","m":"m.i.x","uk":"mɪks","vi":"trộn","ex":"Mix the flour and water.","exv":"Trộn bột với nước."}
+],
+"P25": [
+ {"w":"yes","m":"y.e.s","uk":"jes","vi":"vâng, có","ex":"Yes, I can.","exv":"Vâng, tôi làm được."},
+ {"w":"gym","m":"g2.y2.m","uk":"dʒɪm","vi":"phòng tập thể dục","ex":"I go to the gym.","exv":"Tôi đến phòng tập."},
+ {"w":"my","m":"m.y3","uk":"maɪ","vi":"của tôi","ex":"This is my bag.","exv":"Đây là túi của tôi."},
+ {"w":"happy","m":"h.a.p p.y4","uk":"ˈhæp.i","vi":"vui vẻ","ex":"I am happy today.","exv":"Hôm nay tôi vui."}
+],
+"R2": [
+ {"w":"cycle","m":"c2.y3 c.l.e#4","uk":"ˈsaɪ.kəl","vi":"chu kỳ, vòng tuần hoàn; đạp xe","ex":"We studied the water cycle.","exv":"Chúng tôi học về vòng tuần hoàn của nước."},
+ {"w":"cell","m":"c2.e.l.l","uk":"sel","vi":"tế bào","ex":"The body is made of cells.","exv":"Cơ thể được tạo nên từ tế bào."},
+ {"w":"cot","m":"c.o.t","uk":"kɒt","us":"kɑːt","vi":"giường cũi (trẻ em)","ex":"The baby sleeps in a cot.","exv":"Em bé ngủ trong giường cũi."},
+ {"w":"cut","m":"c.u.t","uk":"kʌt","vi":"cắt","ex":"Cut the paper.","exv":"Cắt tờ giấy."}
+],
+"R3": [
+ {"w":"gate","m":"g.a2.t.e#1","uk":"ɡeɪt","vi":"cổng","ex":"Close the gate.","exv":"Đóng cổng lại."},
+ {"w":"gust","m":"g.u.s.t","uk":"ɡʌst","vi":"cơn gió mạnh","ex":"A gust of wind blew my hat off.","exv":"Một cơn gió mạnh thổi bay mũ của tôi."},
+ {"w":"get","m":"g.e.t","uk":"ɡet","vi":"lấy, nhận","ex":"Get your bag.","exv":"Lấy túi của bạn."},
+ {"w":"give","m":"g.i.v.e#2","uk":"ɡɪv","vi":"cho, đưa","ex":"Give me a hand.","exv":"Giúp tôi một tay."},
+ {"w":"gentle","m":"g2.e.n t.l.e#4","uk":"ˈdʒen.təl","us":"ˈdʒen.t̬əl","vi":"nhẹ nhàng","ex":"Be gentle with the baby.","exv":"Hãy nhẹ nhàng với em bé."}
+],
+"R5": [
+ {"w":"big","m":"b.i.g","uk":"bɪɡ","vi":"to, lớn","ex":"That is a big house.","exv":"Đó là một ngôi nhà lớn."},
+ {"w":"silent","m":"s.i2 l.e.n.t","uk":"ˈsaɪ.lənt","vi":"im lặng","ex":"Please be silent.","exv":"Vui lòng giữ im lặng."},
+ {"w":"type","m":"t.y3.p.e#1","uk":"taɪp","vi":"loại; gõ phím","ex":"What type of music do you like?","exv":"Bạn thích loại nhạc nào?"},
+ {"w":"tiger","m":"t.i2 g.er","uk":"ˈtaɪ.ɡə","us":"ˈtaɪ.ɡɚ","vi":"con hổ","ex":"The tiger is a big cat.","exv":"Hổ là một loài mèo lớn."}
+],
+"R6": [
+ {"w":"sky","m":"s.k.y3","uk":"skaɪ","vi":"bầu trời","ex":"The sky is blue.","exv":"Bầu trời màu xanh."},
+ {"w":"try","m":"t.r.y3","uk":"traɪ","vi":"thử, cố gắng","ex":"Try again.","exv":"Thử lại đi."},
+ {"w":"fly","m":"f.l.y3","uk":"flaɪ","vi":"bay; con ruồi","ex":"Birds fly south in winter.","exv":"Chim bay về phương nam vào mùa đông."},
+ {"w":"candy","m":"c.a.n d.y4","uk":"ˈkæn.di","vi":"kẹo","ex":"Don't eat too much candy.","exv":"Đừng ăn quá nhiều kẹo."}
+],
+"P26": [
+ {"w":"zoo","m":"z.oo","uk":"zuː","vi":"sở thú","ex":"We went to the zoo.","exv":"Chúng tôi đã đi sở thú."},
+ {"w":"zip","m":"z.i.p","uk":"zɪp","vi":"khóa kéo; kéo khóa","ex":"Zip up your coat.","exv":"Kéo khóa áo khoác lên."},
+ {"w":"zero","m":"z.e2 r.o2","uk":"ˈzɪə.rəʊ","us":"ˈzɪr.oʊ","vi":"số không","ex":"Two minus two is zero.","exv":"Hai trừ hai bằng không."}
+],
+"R7": [
+ {"w":"bake","m":"b.a2.k.e#1","uk":"beɪk","vi":"nướng (bánh)","ex":"Let's bake a cake.","exv":"Chúng ta nướng bánh nhé."},
+ {"w":"time","m":"t.i2.m.e#1","uk":"taɪm","vi":"thời gian","ex":"What time is it?","exv":"Mấy giờ rồi?"},
+ {"w":"blue","m":"b.l.u3.e#2","uk":"bluː","vi":"màu xanh dương","ex":"The sea is blue.","exv":"Biển màu xanh."},
+ {"w":"charge","m":"ch.ar.g2.e#3","uk":"tʃɑːdʒ","us":"tʃɑːrdʒ","vi":"sạc (pin); tính phí","ex":"I need to charge my phone.","exv":"Tôi cần sạc điện thoại."},
+ {"w":"little","m":"l.i.t t.l.e#4","uk":"ˈlɪt.əl","us":"ˈlɪt̬.əl","vi":"nhỏ bé","ex":"A little bird sang.","exv":"Một chú chim nhỏ hót."},
+ {"w":"are","m":"ar.e#5","uk":"ɑː","us":"ɑːr","vi":"là, thì (số nhiều)","ex":"We are friends.","exv":"Chúng ta là bạn."},
+ {"w":"purse","m":"p.ur.s.e#5","uk":"pɜːs","us":"pɝːs","vi":"ví (nữ)","ex":"She lost her purse.","exv":"Cô ấy làm mất ví."}
+],
+"R17": [
+ {"w":"will","m":"w.i.l.l","uk":"wɪl","vi":"sẽ","ex":"I will call you.","exv":"Tôi sẽ gọi cho bạn."},
+ {"w":"off","m":"o.f.f","uk":"ɒf","us":"ɑːf","vi":"tắt; rời khỏi","ex":"Turn off the TV.","exv":"Tắt tivi đi."},
+ {"w":"miss","m":"m.i.s.s","uk":"mɪs","vi":"nhớ; lỡ","ex":"I miss you.","exv":"Tôi nhớ bạn."},
+ {"w":"recess","m":"r.e2 c2.e.s.s","uk":"rɪˈses","us":"ˈriː.ses","vi":"giờ ra chơi; giờ giải lao","ex":"The children play at recess.","exv":"Bọn trẻ chơi vào giờ ra chơi."}
+],
+"R21": [
+ {"w":"all","m":"a3.l.l","uk":"ɔːl","us":"ɑːl","vi":"tất cả","ex":"All the students are here.","exv":"Tất cả học sinh đều ở đây."},
+ {"w":"also","m":"a3.l s.o2","uk":"ˈɔːl.səʊ","us":"ˈɑːl.soʊ","vi":"cũng","ex":"He also likes tea.","exv":"Anh ấy cũng thích trà."},
+ {"w":"almost","m":"a3.l m.o2.s.t","uk":"ˈɔːl.məʊst","us":"ˈɑːl.moʊst","vi":"gần như","ex":"It is almost noon.","exv":"Gần trưa rồi."},
+ {"w":"always","m":"a3.l w.ay.s2","uk":"ˈɔːl.weɪz","us":"ˈɑːl.weɪz","vi":"luôn luôn","ex":"She is always on time.","exv":"Cô ấy luôn đúng giờ."}
+],
+"R22": [
+ {"w":"till","m":"t.i.l.l","uk":"tɪl","vi":"cho đến khi","ex":"Wait till Monday.","exv":"Chờ đến thứ Hai."},
+ {"w":"until","m":"u.n t.i.l","uk":"ənˈtɪl","vi":"cho đến khi","ex":"Wait until I come.","exv":"Chờ đến khi tôi tới."},
+ {"w":"full","m":"f.u4.l.l","uk":"fʊl","vi":"đầy","ex":"The glass is full.","exv":"Cái ly đầy."},
+ {"w":"helpful","m":"h.e.l.p f.u4.l","uk":"ˈhelp.fəl","vi":"hữu ích, hay giúp đỡ","ex":"Thank you, you were very helpful.","exv":"Cảm ơn, bạn đã giúp rất nhiều."},
+ {"w":"thankful","m":"th.a.n.k f.u4.l","uk":"ˈθæŋk.fəl","vi":"biết ơn","ex":"I am thankful for your help.","exv":"Tôi biết ơn sự giúp đỡ của bạn."}
+],
+"R26": [
+ {"w":"Sam","m":"S.a.m","uk":"sæm","vi":"Sam (tên người)","ex":"Sam is my brother.","exv":"Sam là anh trai tôi."},
+ {"w":"Friday","m":"F.r.i2 d.ay","uk":"ˈfraɪ.deɪ","vi":"thứ Sáu","ex":"See you on Friday.","exv":"Hẹn gặp bạn vào thứ Sáu."},
+ {"w":"April","m":"A2 p.r.i.l","uk":"ˈeɪ.prəl","vi":"tháng Tư","ex":"My birthday is in April.","exv":"Sinh nhật tôi vào tháng Tư."},
+ {"w":"Japan","m":"J.a p.a.n","uk":"dʒəˈpæn","vi":"Nhật Bản","ex":"Japan is in Asia.","exv":"Nhật Bản nằm ở châu Á."}
+],
+"R27": [
+ {"w":"zone","m":"z.o2.n.e#1","uk":"zəʊn","us":"zoʊn","vi":"khu vực","ex":"This is a quiet zone.","exv":"Đây là khu vực yên tĩnh."},
+ {"w":"zigzag","m":"z.i.g z.a.g","uk":"ˈzɪɡ.zæɡ","vi":"đường ngoằn ngoèo","ex":"The path goes in a zigzag.","exv":"Con đường đi theo hình ngoằn ngoèo."},
+ {"w":"zinc","m":"z.i.n.c","uk":"zɪŋk","vi":"kẽm","ex":"Zinc is a metal.","exv":"Kẽm là một kim loại."}
+],
+"R29": [
+ {"w":"lesson","m":"l.e.s s.o.n","uk":"ˈles.ən","vi":"bài học","ex":"Today's lesson is easy.","exv":"Bài học hôm nay dễ."},
+ {"w":"rabbit","m":"r.a.b b.i.t","uk":"ˈræb.ɪt","vi":"con thỏ","ex":"The rabbit eats carrots.","exv":"Con thỏ ăn cà rốt."},
+ {"w":"letter","m":"l.e.t t.er","uk":"ˈlet.ə","us":"ˈlet̬.ɚ","vi":"lá thư; chữ cái","ex":"I wrote a letter.","exv":"Tôi đã viết một lá thư."},
+ {"w":"summer","m":"s.u.m m.er","uk":"ˈsʌm.ə","us":"ˈsʌm.ɚ","vi":"mùa hè","ex":"Summer is hot.","exv":"Mùa hè nóng."}
+],
+"P27": [
+ {"w":"she","m":"sh.e2","uk":"ʃiː","vi":"cô ấy","ex":"She is my sister.","exv":"Cô ấy là chị tôi."},
+ {"w":"ship","m":"sh.i.p","uk":"ʃɪp","vi":"con tàu","ex":"The ship sails at noon.","exv":"Con tàu khởi hành lúc trưa."},
+ {"w":"dish","m":"d.i.sh","uk":"dɪʃ","vi":"cái đĩa; món ăn","ex":"Wash the dish.","exv":"Rửa cái đĩa."}
+],
+"R13": [
+ {"w":"shop","m":"sh.o.p","uk":"ʃɒp","us":"ʃɑːp","vi":"cửa hàng","ex":"The shop opens at eight.","exv":"Cửa hàng mở lúc tám giờ."},
+ {"w":"fresh","m":"f.r.e.sh","uk":"freʃ","vi":"tươi","ex":"The fish is fresh.","exv":"Cá tươi."},
+ {"w":"finish","m":"f.i n.i.sh","uk":"ˈfɪn.ɪʃ","vi":"hoàn thành","ex":"Finish your homework.","exv":"Làm xong bài tập về nhà đi."},
+ {"w":"worship","m":"wor sh.i.p","uk":"ˈwɜː.ʃɪp","us":"ˈwɝː.ʃɪp","vi":"thờ cúng","ex":"They worship at the temple.","exv":"Họ thờ cúng ở đền."}
+],
+"P28": [
+ {"w":"see","m":"s.ee","uk":"siː","vi":"nhìn thấy","ex":"I can see the sea.","exv":"Tôi có thể nhìn thấy biển."},
+ {"w":"tree","m":"t.r.ee","uk":"triː","vi":"cái cây","ex":"The tree is tall.","exv":"Cái cây cao."},
+ {"w":"green","m":"g.r.ee.n","uk":"ɡriːn","vi":"màu xanh lá","ex":"The grass is green.","exv":"Cỏ màu xanh."},
+ {"w":"feet","m":"f.ee.t","uk":"fiːt","vi":"bàn chân (số nhiều)","ex":"My feet are cold.","exv":"Chân tôi lạnh."}
+],
+"P29": [
+ {"w":"thin","m":"th.i.n","uk":"θɪn","vi":"gầy, mỏng","ex":"The book is thin.","exv":"Quyển sách mỏng."},
+ {"w":"this","m":"th2.i.s","uk":"ðɪs","vi":"cái này, đây","ex":"This is my house.","exv":"Đây là nhà tôi."},
+ {"w":"then","m":"th2.e.n","uk":"ðen","vi":"sau đó","ex":"Then we went home.","exv":"Sau đó chúng tôi về nhà."},
+ {"w":"math","m":"m.a.th","uk":"mæθ","vi":"môn toán (Anh–Anh: maths)","ex":"I like math.","exv":"Tôi thích môn toán."}
+],
+"P30": [
+ {"w":"how","m":"h.ow","uk":"haʊ","vi":"như thế nào","ex":"How are you?","exv":"Bạn khỏe không?"},
+ {"w":"low","m":"l.ow2","uk":"ləʊ","us":"loʊ","vi":"thấp","ex":"The table is low.","exv":"Cái bàn thấp."},
+ {"w":"cow","m":"c.ow","uk":"kaʊ","vi":"con bò","ex":"The cow gives milk.","exv":"Con bò cho sữa."},
+ {"w":"snow","m":"s.n.ow2","uk":"snəʊ","us":"snoʊ","vi":"tuyết","ex":"Snow is white.","exv":"Tuyết màu trắng."}
+],
+"P31": [
+ {"w":"round","m":"r.ou.n.d","uk":"raʊnd","vi":"tròn","ex":"The ball is round.","exv":"Quả bóng tròn."},
+ {"w":"four","m":"f.ou2.r","uk":"fɔː","us":"fɔːr","vi":"số bốn","ex":"I have four books.","exv":"Tôi có bốn quyển sách."},
+ {"w":"you","m":"y.ou3","uk":"juː","vi":"bạn","ex":"Thank you.","exv":"Cảm ơn bạn."},
+ {"w":"country","m":"c.ou4.n t.r.y4","uk":"ˈkʌn.tri","vi":"đất nước","ex":"Vietnam is a beautiful country.","exv":"Việt Nam là một đất nước xinh đẹp."}
+],
+"P32": [
+ {"w":"food","m":"f.oo.d","uk":"fuːd","vi":"thức ăn","ex":"The food is good.","exv":"Thức ăn ngon."},
+ {"w":"good","m":"g.oo2.d","uk":"ɡʊd","vi":"tốt","ex":"You did a good job.","exv":"Bạn đã làm tốt."},
+ {"w":"floor","m":"f.l.oo3.r","uk":"flɔː","us":"flɔːr","vi":"sàn nhà","ex":"Sit on the floor.","exv":"Ngồi trên sàn nhà."},
+ {"w":"book","m":"b.oo2.k","uk":"bʊk","vi":"quyển sách","ex":"Read this book.","exv":"Hãy đọc quyển sách này."}
+],
+"P33": [
+ {"w":"much","m":"m.u.ch","uk":"mʌtʃ","vi":"nhiều","ex":"Thank you very much.","exv":"Cảm ơn rất nhiều."},
+ {"w":"school","m":"s.ch2.oo.l","uk":"skuːl","vi":"trường học","ex":"I walk to school.","exv":"Tôi đi bộ đến trường."},
+ {"w":"chef","m":"ch3.e.f","uk":"ʃef","vi":"đầu bếp","ex":"The chef made a cake.","exv":"Đầu bếp làm một chiếc bánh."},
+ {"w":"chin","m":"ch.i.n","uk":"tʃɪn","vi":"cằm","ex":"He has a beard on his chin.","exv":"Anh ấy có râu ở cằm."}
+],
+"P34": [
+ {"w":"car","m":"c.ar","uk":"kɑː","us":"kɑːr","vi":"xe hơi","ex":"My car is blue.","exv":"Xe của tôi màu xanh dương."},
+ {"w":"farm","m":"f.ar.m","uk":"fɑːm","us":"fɑːrm","vi":"nông trại","ex":"They live on a farm.","exv":"Họ sống ở một nông trại."},
+ {"w":"star","m":"s.t.ar","uk":"stɑː","us":"stɑːr","vi":"ngôi sao","ex":"Look at that star.","exv":"Nhìn ngôi sao kia kìa."}
+],
+"P35": [
+ {"w":"play","m":"p.l.ay","uk":"pleɪ","vi":"chơi","ex":"Let's play outside.","exv":"Chúng ta ra ngoài chơi đi."},
+ {"w":"day","m":"d.ay","uk":"deɪ","vi":"ngày","ex":"Have a nice day.","exv":"Chúc một ngày tốt lành."},
+ {"w":"say","m":"s.ay","uk":"seɪ","vi":"nói","ex":"What did you say?","exv":"Bạn đã nói gì?"}
+],
+"R18": [
+ {"w":"bay","m":"b.ay","uk":"beɪ","vi":"vịnh","ex":"Ha Long Bay is famous.","exv":"Vịnh Hạ Long nổi tiếng."},
+ {"w":"decay","m":"d.e2 c.ay","uk":"dɪˈkeɪ","vi":"sự mục nát; sâu (răng)","ex":"Sugar causes tooth decay.","exv":"Đường gây sâu răng."},
+ {"w":"away","m":"a w.ay","uk":"əˈweɪ","vi":"đi xa, rời khỏi","ex":"Go away!","exv":"Đi đi!"},
+ {"w":"today","m":"t.o3 d.ay","uk":"təˈdeɪ","vi":"hôm nay","ex":"It is hot today.","exv":"Hôm nay trời nóng."}
+],
+"P36": [
+ {"w":"paid","m":"p.ai.d","uk":"peɪd","vi":"đã trả tiền","ex":"I paid for lunch.","exv":"Tôi đã trả tiền bữa trưa."},
+ {"w":"rain","m":"r.ai.n","uk":"reɪn","vi":"mưa","ex":"The rain stopped.","exv":"Mưa đã tạnh."},
+ {"w":"wait","m":"w.ai.t","uk":"weɪt","vi":"chờ đợi","ex":"Please wait here.","exv":"Vui lòng chờ ở đây."},
+ {"w":"train","m":"t.r.ai.n","uk":"treɪn","vi":"tàu hỏa","ex":"The train is late.","exv":"Tàu hỏa đến muộn."}
+],
+"P37": [
+ {"w":"boy","m":"b.oy","uk":"bɔɪ","vi":"cậu bé","ex":"The boy is tall.","exv":"Cậu bé cao."},
+ {"w":"toy","m":"t.oy","uk":"tɔɪ","vi":"đồ chơi","ex":"This toy is new.","exv":"Món đồ chơi này mới."},
+ {"w":"enjoy","m":"e.n j.oy","uk":"ɪnˈdʒɔɪ","vi":"thưởng thức, thích","ex":"Enjoy your meal.","exv":"Chúc ngon miệng."}
+],
+"P38": [
+ {"w":"oil","m":"oi.l","uk":"ɔɪl","vi":"dầu","ex":"Add some oil to the pan.","exv":"Thêm chút dầu vào chảo."},
+ {"w":"coin","m":"c.oi.n","uk":"kɔɪn","vi":"đồng xu","ex":"I found a coin.","exv":"Tôi nhặt được một đồng xu."},
+ {"w":"point","m":"p.oi.n.t","uk":"pɔɪnt","vi":"điểm; chỉ tay","ex":"Don't point at people.","exv":"Đừng chỉ tay vào người khác."}
+],
+"P39": [
+ {"w":"her","m":"h.er","uk":"hɜː","us":"hɝː","vi":"cô ấy (tân ngữ); của cô ấy","ex":"I know her.","exv":"Tôi biết cô ấy."},
+ {"w":"term","m":"t.er.m","uk":"tɜːm","us":"tɝːm","vi":"học kỳ; thuật ngữ","ex":"The term starts in September.","exv":"Học kỳ bắt đầu vào tháng Chín."},
+ {"w":"person","m":"p.er s.o.n","uk":"ˈpɜː.sən","us":"ˈpɝː.sən","vi":"người","ex":"She is a kind person.","exv":"Cô ấy là một người tốt bụng."}
+],
+"P40": [
+ {"w":"first","m":"f.ir.s.t","uk":"fɜːst","us":"fɝːst","vi":"đầu tiên","ex":"He came first.","exv":"Anh ấy về nhất."},
+ {"w":"bird","m":"b.ir.d","uk":"bɜːd","us":"bɝːd","vi":"con chim","ex":"A bird is singing.","exv":"Một con chim đang hót."},
+ {"w":"girl","m":"g.ir.l","uk":"ɡɜːl","us":"ɡɝːl","vi":"cô gái","ex":"The girl is reading.","exv":"Cô gái đang đọc sách."}
+],
+"P41": [
+ {"w":"nurse","m":"n.ur.s.e#5","uk":"nɜːs","us":"nɝːs","vi":"y tá","ex":"The nurse is kind.","exv":"Cô y tá tốt bụng."},
+ {"w":"turn","m":"t.ur.n","uk":"tɜːn","us":"tɝːn","vi":"rẽ; lượt","ex":"Turn left here.","exv":"Rẽ trái ở đây."},
+ {"w":"hurt","m":"h.ur.t","uk":"hɜːt","us":"hɝːt","vi":"làm đau; bị đau","ex":"Did you hurt your hand?","exv":"Bạn có bị đau tay không?"}
+],
+"P42": [
+ {"w":"works","m":"wor.k.s","uk":"wɜːks","us":"wɝːks","vi":"làm việc (ngôi thứ ba số ít)","ex":"She works at a bank.","exv":"Cô ấy làm việc ở ngân hàng."},
+ {"w":"world","m":"wor.l.d","uk":"wɜːld","us":"wɝːld","vi":"thế giới","ex":"The world is big.","exv":"Thế giới rộng lớn."},
+ {"w":"worm","m":"wor.m","uk":"wɜːm","us":"wɝːm","vi":"con giun","ex":"The bird ate a worm.","exv":"Con chim ăn một con giun."}
+],
+"P43": [
+ {"w":"early","m":"ear l.y4","uk":"ˈɜː.li","us":"ˈɝː.li","vi":"sớm","ex":"I get up early.","exv":"Tôi dậy sớm."},
+ {"w":"earth","m":"ear.th","uk":"ɜːθ","us":"ɝːθ","vi":"trái đất","ex":"The earth goes around the sun.","exv":"Trái đất quay quanh mặt trời."},
+ {"w":"learn","m":"l.ear.n","uk":"lɜːn","us":"lɝːn","vi":"học","ex":"We learn English.","exv":"Chúng tôi học tiếng Anh."}
+],
+"R8": [
+ {"w":"doctor","m":"d.o.c t.or","uk":"ˈdɒk.tə","us":"ˈdɑːk.tɚ","vi":"bác sĩ","ex":"The doctor is busy.","exv":"Bác sĩ đang bận."},
+ {"w":"dollar","m":"d.o.l l.ar","uk":"ˈdɒl.ə","us":"ˈdɑː.lɚ","vi":"đô la","ex":"It costs one dollar.","exv":"Nó có giá một đô la."},
+ {"w":"calendar","m":"c.a l.e.n d.ar","uk":"ˈkæl.ən.də","us":"ˈkæl.ən.dɚ","vi":"lịch","ex":"Check the calendar.","exv":"Xem lịch đi."}
+],
+"P44": [
+ {"w":"ring","m":"r.i.ng","uk":"rɪŋ","vi":"chiếc nhẫn; reo (chuông)","ex":"She has a gold ring.","exv":"Cô ấy có một chiếc nhẫn vàng."},
+ {"w":"sing","m":"s.i.ng","uk":"sɪŋ","vi":"hát","ex":"Let's sing a song.","exv":"Chúng ta hát một bài nhé."},
+ {"w":"long","m":"l.o.ng","uk":"lɒŋ","us":"lɑːŋ","vi":"dài","ex":"The road is long.","exv":"Con đường dài."}
+],
+"P45": [
+ {"w":"eat","m":"ea.t","uk":"iːt","vi":"ăn","ex":"We eat rice.","exv":"Chúng tôi ăn cơm."},
+ {"w":"bread","m":"b.r.ea2.d","uk":"bred","vi":"bánh mì","ex":"I buy bread every day.","exv":"Tôi mua bánh mì mỗi ngày."},
+ {"w":"steak","m":"s.t.ea3.k","uk":"steɪk","vi":"bít tết","ex":"He ordered a steak.","exv":"Anh ấy gọi một suất bít tết."},
+ {"w":"head","m":"h.ea2.d","uk":"hed","vi":"cái đầu","ex":"My head hurts.","exv":"Tôi bị đau đầu."}
+],
+"P46": [
+ {"w":"saw","m":"s.aw","uk":"sɔː","us":"sɑː","vi":"đã nhìn thấy; cái cưa","ex":"I saw a movie.","exv":"Tôi đã xem một bộ phim."},
+ {"w":"draw","m":"d.r.aw","uk":"drɔː","us":"drɑː","vi":"vẽ","ex":"Can you draw a cat?","exv":"Bạn vẽ được con mèo không?"},
+ {"w":"law","m":"l.aw","uk":"lɔː","us":"lɑː","vi":"luật","ex":"Everyone must obey the law.","exv":"Mọi người phải tuân theo luật pháp."}
+],
+"P47": [
+ {"w":"haul","m":"h.au.l","uk":"hɔːl","us":"hɑːl","vi":"kéo, chở","ex":"They haul the boat to shore.","exv":"Họ kéo thuyền vào bờ."},
+ {"w":"August","m":"Au g.u.s.t","uk":"ˈɔː.ɡəst","us":"ˈɑː.ɡəst","vi":"tháng Tám","ex":"My birthday is in August.","exv":"Sinh nhật tôi vào tháng Tám."},
+ {"w":"author","m":"au th.or","uk":"ˈɔː.θə","us":"ˈɑː.θɚ","vi":"tác giả","ex":"Who is the author of this book?","exv":"Ai là tác giả của quyển sách này?"}
+],
+"P48": [
+ {"w":"for","m":"f.or","uk":"fɔː","us":"fɔːr","vi":"cho, dành cho","ex":"This gift is for you.","exv":"Món quà này dành cho bạn."},
+ {"w":"corn","m":"c.or.n","uk":"kɔːn","us":"kɔːrn","vi":"ngô","ex":"We grow corn.","exv":"Chúng tôi trồng ngô."},
+ {"w":"short","m":"sh.or.t","uk":"ʃɔːt","us":"ʃɔːrt","vi":"ngắn","ex":"Her hair is short.","exv":"Tóc cô ấy ngắn."}
+],
+"P49": [
+ {"w":"back","m":"b.a.ck","uk":"bæk","vi":"phía sau; lưng; quay lại","ex":"Come back soon.","exv":"Sớm quay lại nhé."},
+ {"w":"neck","m":"n.e.ck","uk":"nek","vi":"cái cổ","ex":"The giraffe has a long neck.","exv":"Hươu cao cổ có cái cổ dài."},
+ {"w":"duck","m":"d.u.ck","uk":"dʌk","vi":"con vịt","ex":"A duck swims in the pond.","exv":"Một con vịt bơi trong ao."},
+ {"w":"rock","m":"r.o.ck","uk":"rɒk","us":"rɑːk","vi":"hòn đá","ex":"Sit on the rock.","exv":"Ngồi lên hòn đá."}
+],
+"R25": [
+ {"w":"brick","m":"b.r.i.ck","uk":"brɪk","vi":"viên gạch","ex":"The house is made of brick.","exv":"Ngôi nhà được xây bằng gạch."},
+ {"w":"pack","m":"p.a.ck","uk":"pæk","vi":"đóng gói, xếp đồ","ex":"Pack your bag.","exv":"Hãy xếp đồ vào túi."},
+ {"w":"stick","m":"s.t.i.ck","uk":"stɪk","vi":"que, gậy","ex":"The dog brought back the stick.","exv":"Con chó mang que về."},
+ {"w":"lock","m":"l.o.ck","uk":"lɒk","us":"lɑːk","vi":"khóa","ex":"Lock the door.","exv":"Khóa cửa lại."}
+],
+"P50": [
+ {"w":"when","m":"wh.e.n","uk":"wen","vi":"khi nào","ex":"When do you start?","exv":"Khi nào bạn bắt đầu?"},
+ {"w":"white","m":"wh.i2.t.e#1","uk":"waɪt","vi":"màu trắng","ex":"The wall is white.","exv":"Bức tường màu trắng."},
+ {"w":"which","m":"wh.i.ch","uk":"wɪtʃ","vi":"cái nào","ex":"Which one do you want?","exv":"Bạn muốn cái nào?"}
+],
+"P51": [
+ {"w":"wanted","m":"w.a3.n.t ed","uk":"ˈwɒn.tɪd","us":"ˈwɑːn.t̬ɪd","vi":"đã muốn","ex":"She wanted a new bike.","exv":"Cô ấy muốn một chiếc xe đạp mới."},
+ {"w":"lived","m":"l.i.v.ed2","uk":"lɪvd","vi":"đã sống","ex":"We lived in Hue.","exv":"Chúng tôi đã sống ở Huế."},
+ {"w":"jumped","m":"j.u.m.p.ed3","uk":"dʒʌmpt","vi":"đã nhảy","ex":"The cat jumped onto the table.","exv":"Con mèo nhảy lên bàn."},
+ {"w":"landed","m":"l.a.n.d ed","uk":"ˈlæn.dɪd","vi":"đã hạ cánh","ex":"The plane landed safely.","exv":"Máy bay đã hạ cánh an toàn."}
+],
+"R9": [
+ {"w":"hopped","m":"h.o.p.p.ed3","uk":"hɒpt","us":"hɑːpt","vi":"đã nhảy lò cò","ex":"The rabbit hopped away.","exv":"Con thỏ nhảy đi mất."},
+ {"w":"running","m":"r.u.n n.i.ng","uk":"ˈrʌn.ɪŋ","vi":"đang chạy","ex":"He is running fast.","exv":"Anh ấy đang chạy nhanh."},
+ {"w":"bigger","m":"b.i.g g.er","uk":"ˈbɪɡ.ə","us":"ˈbɪɡ.ɚ","vi":"to hơn","ex":"My house is bigger than yours.","exv":"Nhà tôi to hơn nhà bạn."},
+ {"w":"boxes","m":"b.o.x e.s2","uk":"ˈbɒk.sɪz","us":"ˈbɑːk.sɪz","vi":"những cái hộp (không gấp đôi x)","ex":"Put the boxes here.","exv":"Đặt những cái hộp ở đây."}
+],
+"R10": [
+ {"w":"beginning","m":"b.e2 g.i.n n.i.ng","uk":"bɪˈɡɪn.ɪŋ","vi":"phần đầu, sự bắt đầu","ex":"Start at the beginning.","exv":"Bắt đầu từ đầu."},
+ {"w":"admitted","m":"a.d m.i.t t.ed","uk":"ədˈmɪt.ɪd","us":"ədˈmɪt̬.ɪd","vi":"đã thừa nhận","ex":"He admitted his mistake.","exv":"Anh ấy thừa nhận lỗi của mình."},
+ {"w":"entered","m":"e.n t.er.ed2","uk":"ˈen.təd","us":"ˈen.t̬ɚd","vi":"đã bước vào (không gấp đôi r)","ex":"She entered the room.","exv":"Cô ấy bước vào phòng."},
+ {"w":"profited","m":"p.r.o.f i.t ed","uk":"ˈprɒf.ɪ.tɪd","us":"ˈprɑː.fɪ.t̬ɪd","vi":"đã có lợi (không gấp đôi t)","ex":"The company profited from the sale.","exv":"Công ty đã có lợi nhờ đợt bán hàng."}
+],
+"R11": [
+ {"w":"hoping","m":"h.o2 p.i.ng","uk":"ˈhəʊ.pɪŋ","us":"ˈhoʊ.pɪŋ","vi":"đang hy vọng","ex":"I am hoping for good news.","exv":"Tôi đang mong tin tốt."},
+ {"w":"making","m":"m.a2 k.i.ng","uk":"ˈmeɪ.kɪŋ","vi":"đang làm","ex":"She is making a cake.","exv":"Cô ấy đang làm bánh."},
+ {"w":"baked","m":"b.a2.k.ed3","uk":"beɪkt","vi":"đã nướng","ex":"We baked bread.","exv":"Chúng tôi đã nướng bánh mì."},
+ {"w":"riding","m":"r.i2 d.i.ng","uk":"ˈraɪ.dɪŋ","vi":"đang cưỡi, đang đi (xe)","ex":"He is riding a bike.","exv":"Anh ấy đang đi xe đạp."}
+],
+"R28": [
+ {"w":"parted","m":"p.ar.t ed","uk":"ˈpɑː.tɪd","us":"ˈpɑːr.t̬ɪd","vi":"đã chia tay","ex":"They parted at the station.","exv":"Họ chia tay nhau ở nhà ga."},
+ {"w":"needed","m":"n.ee.d ed","uk":"ˈniː.dɪd","vi":"đã cần","ex":"I needed help.","exv":"Tôi đã cần giúp đỡ."},
+ {"w":"played","m":"p.l.ay.ed2","uk":"pleɪd","vi":"đã chơi","ex":"We played football.","exv":"Chúng tôi đã chơi bóng đá."},
+ {"w":"helped","m":"h.e.l.p.ed3","uk":"helpt","vi":"đã giúp","ex":"She helped me.","exv":"Cô ấy đã giúp tôi."}
+],
+"P52": [
+ {"w":"grew","m":"g.r.ew","uk":"ɡruː","vi":"đã lớn lên, đã trồng","ex":"The plant grew tall.","exv":"Cái cây đã lớn cao."},
+ {"w":"few","m":"f.ew2","uk":"fjuː","vi":"một vài","ex":"I have a few friends here.","exv":"Tôi có vài người bạn ở đây."},
+ {"w":"new","m":"n.ew2","uk":"njuː","us":"nuː","vi":"mới","ex":"I like my new shoes.","exv":"Tôi thích đôi giày mới."}
+],
+"P53": [
+ {"w":"fruit","m":"f.r.ui.t","uk":"fruːt","vi":"trái cây","ex":"Eat more fruit.","exv":"Hãy ăn nhiều trái cây hơn."},
+ {"w":"suit","m":"s.ui.t","uk":"suːt","vi":"bộ com-lê","ex":"He wore a black suit.","exv":"Anh ấy mặc bộ com-lê đen."},
+ {"w":"juice","m":"j.ui.c2.e#3","uk":"dʒuːs","vi":"nước ép","ex":"I want orange juice.","exv":"Tôi muốn nước cam."}
+],
+"P54": [
+ {"w":"boat","m":"b.oa.t","uk":"bəʊt","us":"boʊt","vi":"con thuyền","ex":"We took a boat.","exv":"Chúng tôi đi thuyền."},
+ {"w":"coat","m":"c.oa.t","uk":"kəʊt","us":"koʊt","vi":"áo khoác","ex":"Wear your coat.","exv":"Mặc áo khoác vào."},
+ {"w":"road","m":"r.oa.d","uk":"rəʊd","us":"roʊd","vi":"con đường","ex":"Cross the road carefully.","exv":"Băng qua đường cẩn thận."}
+],
+"P55": [
+ {"w":"guard","m":"gu.ar.d","uk":"ɡɑːd","us":"ɡɑːrd","vi":"người bảo vệ","ex":"The guard stood at the gate.","exv":"Người bảo vệ đứng ở cổng."},
+ {"w":"guess","m":"gu.e.s.s","uk":"ɡes","vi":"đoán","ex":"Can you guess my age?","exv":"Bạn đoán được tuổi tôi không?"},
+ {"w":"guide","m":"gu.i2.d.e#1","uk":"ɡaɪd","vi":"hướng dẫn viên","ex":"Our guide spoke English.","exv":"Hướng dẫn viên của chúng tôi nói tiếng Anh."},
+ {"w":"penguin","m":"p.e.n gu2.i.n","uk":"ˈpeŋ.ɡwɪn","vi":"chim cánh cụt","ex":"A penguin cannot fly.","exv":"Chim cánh cụt không biết bay."}
+],
+"P56": [
+ {"w":"phone","m":"ph.o2.n.e#1","uk":"fəʊn","us":"foʊn","vi":"điện thoại","ex":"My phone is ringing.","exv":"Điện thoại của tôi đang reo."},
+ {"w":"photo","m":"ph.o2 t.o2","uk":"ˈfəʊ.təʊ","us":"ˈfoʊ.t̬oʊ","vi":"bức ảnh","ex":"Take a photo of us.","exv":"Chụp cho chúng tôi một bức ảnh."},
+ {"w":"elephant","m":"e l.e ph.a.n.t","uk":"ˈel.ɪ.fənt","vi":"con voi","ex":"The elephant is huge.","exv":"Con voi rất to."}
+],
+"P57": [
+ {"w":"though","m":"th2.ough","uk":"ðəʊ","us":"ðoʊ","vi":"mặc dù","ex":"Though it was late, we kept working.","exv":"Dù đã muộn, chúng tôi vẫn tiếp tục làm việc."},
+ {"w":"through","m":"th.r.ough2","uk":"θruː","vi":"xuyên qua","ex":"We walked through the park.","exv":"Chúng tôi đi bộ xuyên qua công viên."},
+ {"w":"rough","m":"r.ough3","uk":"rʌf","vi":"thô ráp, gồ ghề","ex":"The road is rough.","exv":"Con đường gồ ghề."},
+ {"w":"cough","m":"c.ough4","uk":"kɒf","us":"kɑːf","vi":"ho","ex":"I have a cough.","exv":"Tôi bị ho."},
+ {"w":"thought","m":"th.ough5.t","uk":"θɔːt","us":"θɑːt","vi":"đã nghĩ; ý nghĩ","ex":"I thought so.","exv":"Tôi đã nghĩ vậy."},
+ {"w":"bough","m":"b.ough6","uk":"baʊ","vi":"cành cây lớn","ex":"A bird sat on the bough.","exv":"Một con chim đậu trên cành cây."}
+],
+"P58": [
+ {"w":"toe","m":"t.oe","uk":"təʊ","us":"toʊ","vi":"ngón chân","ex":"I hurt my toe.","exv":"Tôi bị đau ngón chân."},
+ {"w":"shoe","m":"sh.oe2","uk":"ʃuː","vi":"chiếc giày","ex":"Tie your shoe.","exv":"Buộc dây giày đi."},
+ {"w":"goes","m":"g.oe.s2","uk":"ɡəʊz","us":"ɡoʊz","vi":"đi (ngôi thứ ba số ít)","ex":"He goes to work by bus.","exv":"Anh ấy đi làm bằng xe buýt."}
+],
+"P59": [
+ {"w":"they","m":"th2.ey","uk":"ðeɪ","vi":"họ","ex":"They are my friends.","exv":"Họ là bạn tôi."},
+ {"w":"key","m":"k.ey2","uk":"kiː","vi":"chìa khóa","ex":"I lost my key.","exv":"Tôi làm mất chìa khóa."},
+ {"w":"valley","m":"v.a.l l.ey3","uk":"ˈvæl.i","vi":"thung lũng","ex":"The village is in a valley.","exv":"Ngôi làng nằm trong một thung lũng."}
+],
+"P60": [
+ {"w":"high","m":"h.igh","uk":"haɪ","vi":"cao","ex":"The wall is high.","exv":"Bức tường cao."},
+ {"w":"night","m":"n.igh.t","uk":"naɪt","vi":"ban đêm","ex":"Good night.","exv":"Chúc ngủ ngon."},
+ {"w":"light","m":"l.igh.t","uk":"laɪt","vi":"ánh sáng; cái đèn","ex":"Turn off the light.","exv":"Tắt đèn đi."}
+],
+"P61": [
+ {"w":"know","m":"kn.ow2","uk":"nəʊ","us":"noʊ","vi":"biết","ex":"I know the answer.","exv":"Tôi biết câu trả lời."},
+ {"w":"knee","m":"kn.ee","uk":"niː","vi":"đầu gối","ex":"He fell on his knee.","exv":"Anh ấy ngã đập đầu gối."},
+ {"w":"knife","m":"kn.i2.f.e#1","uk":"naɪf","vi":"con dao","ex":"Use a knife to cut the bread.","exv":"Dùng dao để cắt bánh mì."}
+],
+"P62": [
+ {"w":"sign","m":"s.i2.gn","uk":"saɪn","vi":"biển báo; ký tên","ex":"Read the sign.","exv":"Đọc biển báo."},
+ {"w":"gnat","m":"gn.a.t","uk":"næt","vi":"con muỗi nhỏ","ex":"A gnat flew past my ear.","exv":"Một con muỗi nhỏ bay qua tai tôi."},
+ {"w":"design","m":"d.e2 s2.i2.gn","uk":"dɪˈzaɪn","vi":"thiết kế","ex":"She likes to design clothes.","exv":"Cô ấy thích thiết kế quần áo."}
+],
+"P63": [
+ {"w":"write","m":"wr.i2.t.e#1","uk":"raɪt","vi":"viết","ex":"Write your name here.","exv":"Viết tên bạn ở đây."},
+ {"w":"wrong","m":"wr.o.ng","uk":"rɒŋ","us":"rɑːŋ","vi":"sai","ex":"That answer is wrong.","exv":"Câu trả lời đó sai."},
+ {"w":"wrap","m":"wr.a.p","uk":"ræp","vi":"gói, bọc","ex":"Wrap the gift.","exv":"Gói quà lại."}
+],
+"P64": [
+ {"w":"field","m":"f.ie.l.d","uk":"fiːld","vi":"cánh đồng","ex":"Cows eat grass in the field.","exv":"Bò ăn cỏ trên cánh đồng."},
+ {"w":"pie","m":"p.ie2","uk":"paɪ","vi":"bánh nướng có nhân","ex":"Mom made an apple pie.","exv":"Mẹ làm bánh táo."},
+ {"w":"chief","m":"ch.ie.f","uk":"tʃiːf","vi":"người đứng đầu","ex":"He is the chief of police.","exv":"Ông ấy là cảnh sát trưởng."},
+ {"w":"piece","m":"p.ie.c2.e#3","uk":"piːs","vi":"mảnh, miếng","ex":"Can I have a piece of cake?","exv":"Cho tôi một miếng bánh được không?"}
+],
+"R24": [
+ {"w":"cities","m":"c2.i t.ie.s2","uk":"ˈsɪt.iz","us":"ˈsɪt̬.iz","vi":"các thành phố","ex":"Big cities are noisy.","exv":"Các thành phố lớn ồn ào."},
+ {"w":"cried","m":"c.r.i2.ed2","uk":"kraɪd","vi":"đã khóc","ex":"The baby cried all night.","exv":"Em bé khóc suốt đêm."},
+ {"w":"playing","m":"p.l.ay i.ng","uk":"ˈpleɪ.ɪŋ","vi":"đang chơi (giữ y vì ay là một phonogram)","ex":"The kids are playing.","exv":"Bọn trẻ đang chơi."},
+ {"w":"funniest","m":"f.u.n n.i3 e.s.t","uk":"ˈfʌn.i.ɪst","vi":"buồn cười nhất","ex":"That was the funniest movie.","exv":"Đó là bộ phim buồn cười nhất."},
+ {"w":"denied","m":"d.e2 n.i2.ed2","uk":"dɪˈnaɪd","vi":"đã phủ nhận","ex":"He denied the story.","exv":"Anh ấy phủ nhận câu chuyện."}
+],
+"P65": [
+ {"w":"badge","m":"b.a.dge","uk":"bædʒ","vi":"huy hiệu","ex":"He wears a badge.","exv":"Anh ấy đeo một huy hiệu."},
+ {"w":"bridge","m":"b.r.i.dge","uk":"brɪdʒ","vi":"cây cầu","ex":"We crossed the bridge.","exv":"Chúng tôi đã qua cầu."},
+ {"w":"edge","m":"e.dge","uk":"edʒ","vi":"mép, cạnh","ex":"Don't stand near the edge.","exv":"Đừng đứng gần mép."}
+],
+"R23": [
+ {"w":"lodge","m":"l.o.dge","uk":"lɒdʒ","us":"lɑːdʒ","vi":"nhà nghỉ nhỏ","ex":"We stayed at a mountain lodge.","exv":"Chúng tôi ở trong một nhà nghỉ trên núi."},
+ {"w":"budge","m":"b.u.dge","uk":"bʌdʒ","vi":"nhúc nhích","ex":"The rock won't budge.","exv":"Tảng đá không hề nhúc nhích."},
+ {"w":"judge","m":"j.u.dge","uk":"dʒʌdʒ","vi":"thẩm phán","ex":"The judge made a decision.","exv":"Thẩm phán đã ra quyết định."}
+],
+"P66": [
+ {"w":"receive","m":"r.e2 c2.ei.v.e#2","uk":"rɪˈsiːv","vi":"nhận","ex":"Did you receive my email?","exv":"Bạn đã nhận được email của tôi chưa?"},
+ {"w":"vein","m":"v.ei2.n","uk":"veɪn","vi":"tĩnh mạch","ex":"Blood flows through a vein.","exv":"Máu chảy qua tĩnh mạch."},
+ {"w":"forfeit","m":"f.or f.ei3.t","uk":"ˈfɔː.fɪt","us":"ˈfɔːr.fɪt","vi":"bị mất (quyền), bị xử thua","ex":"They had to forfeit the game.","exv":"Họ bị xử thua trận đấu."},
+ {"w":"ceiling","m":"c2.ei l.i.ng","uk":"ˈsiː.lɪŋ","vi":"trần nhà","ex":"The ceiling is high.","exv":"Trần nhà cao."}
+],
+"R12": [
+ {"w":"believe","m":"b.e2 l.ie.v.e#2","uk":"bɪˈliːv","vi":"tin tưởng","ex":"I believe you.","exv":"Tôi tin bạn."},
+ {"w":"deceive","m":"d.e2 c2.ei.v.e#2","uk":"dɪˈsiːv","vi":"lừa dối","ex":"Don't deceive your friends.","exv":"Đừng lừa dối bạn bè."},
+ {"w":"weird","m":"w.ei.r.d","uk":"wɪəd","us":"wɪrd","vi":"kỳ lạ (ngoại lệ dùng ei)","ex":"That is a weird idea.","exv":"Đó là một ý tưởng kỳ lạ."},
+ {"w":"niece","m":"n.ie.c2.e#3","uk":"niːs","vi":"cháu gái","ex":"My niece is five.","exv":"Cháu gái tôi năm tuổi."}
+],
+"P67": [
+ {"w":"eight","m":"eigh.t","uk":"eɪt","vi":"số tám","ex":"I wake up at eight.","exv":"Tôi thức dậy lúc tám giờ."},
+ {"w":"weigh","m":"w.eigh","uk":"weɪ","vi":"cân; nặng","ex":"How much do you weigh?","exv":"Bạn nặng bao nhiêu?"},
+ {"w":"freight","m":"f.r.eigh.t","uk":"freɪt","vi":"hàng hóa vận chuyển","ex":"The freight train is long.","exv":"Đoàn tàu chở hàng rất dài."}
+],
+"P68": [
+ {"w":"nation","m":"n.a2 ti.o.n","uk":"ˈneɪ.ʃən","vi":"quốc gia","ex":"Vietnam is a proud nation.","exv":"Việt Nam là một quốc gia đầy tự hào."},
+ {"w":"station","m":"s.t.a2 ti.o.n","uk":"ˈsteɪ.ʃən","vi":"nhà ga","ex":"Meet me at the station.","exv":"Gặp tôi ở nhà ga."},
+ {"w":"patient","m":"p.a2 ti.e.n.t","uk":"ˈpeɪ.ʃənt","vi":"kiên nhẫn; bệnh nhân","ex":"Be patient with children.","exv":"Hãy kiên nhẫn với trẻ em."}
+],
+"P69": [
+ {"w":"session","m":"s.e.s si.o.n","uk":"ˈseʃ.ən","vi":"phiên, buổi","ex":"The session starts at nine.","exv":"Buổi học bắt đầu lúc chín giờ."},
+ {"w":"vision","m":"v.i si2.o.n","uk":"ˈvɪʒ.ən","vi":"thị lực; tầm nhìn","ex":"She has good vision.","exv":"Cô ấy có thị lực tốt."},
+ {"w":"mansion","m":"m.a.n si.o.n","uk":"ˈmæn.ʃən","vi":"biệt thự","ex":"They live in a mansion.","exv":"Họ sống trong một biệt thự."}
+],
+"P70": [
+ {"w":"facial","m":"f.a2 ci.a.l","uk":"ˈfeɪ.ʃəl","vi":"thuộc về khuôn mặt","ex":"He has a facial scar.","exv":"Anh ấy có một vết sẹo trên mặt."},
+ {"w":"special","m":"s.p.e ci.a.l","uk":"ˈspeʃ.əl","vi":"đặc biệt","ex":"Today is a special day.","exv":"Hôm nay là một ngày đặc biệt."},
+ {"w":"musician","m":"m.u2 s2.i ci.a.n","uk":"mjuːˈzɪʃ.ən","vi":"nhạc sĩ","ex":"He is a famous musician.","exv":"Anh ấy là một nhạc sĩ nổi tiếng."}
+],
+"R14": [
+ {"w":"collection","m":"c.o.l l.e.c ti.o.n","uk":"kəˈlek.ʃən","vi":"bộ sưu tập","ex":"He has a stamp collection.","exv":"Anh ấy có một bộ sưu tập tem."},
+ {"w":"spacious","m":"s.p.a2 ci.ou4.s","uk":"ˈspeɪ.ʃəs","vi":"rộng rãi","ex":"The room is spacious.","exv":"Căn phòng rộng rãi."},
+ {"w":"social","m":"s.o2 ci.a.l","uk":"ˈsəʊ.ʃəl","us":"ˈsoʊ.ʃəl","vi":"thuộc xã hội","ex":"Humans are social animals.","exv":"Con người là động vật xã hội."},
+ {"w":"potential","m":"p.o2 t.e.n ti.a.l","uk":"pəˈten.ʃəl","vi":"tiềm năng","ex":"She has great potential.","exv":"Cô ấy có tiềm năng lớn."}
+],
+"R15": [
+ {"w":"discussion","m":"d.i.s c.u.s si.o.n","uk":"dɪˈskʌʃ.ən","vi":"cuộc thảo luận","ex":"We had a long discussion.","exv":"Chúng tôi đã có một cuộc thảo luận dài."},
+ {"w":"tension","m":"t.e.n si.o.n","uk":"ˈten.ʃən","vi":"sự căng thẳng","ex":"There was tension in the room.","exv":"Trong phòng có sự căng thẳng."},
+ {"w":"admission","m":"a.d m.i.s si.o.n","uk":"ədˈmɪʃ.ən","vi":"sự nhận vào; vé vào cửa","ex":"Admission is free.","exv":"Vào cửa miễn phí."}
+],
+"R16": [
+ {"w":"division","m":"d.i v.i si2.o.n","uk":"dɪˈvɪʒ.ən","vi":"phép chia","ex":"We are learning division.","exv":"Chúng tôi đang học phép chia."},
+ {"w":"occasion","m":"o.c c.a2 si2.o.n","uk":"əˈkeɪ.ʒən","vi":"dịp","ex":"It was a special occasion.","exv":"Đó là một dịp đặc biệt."},
+ {"w":"explosion","m":"e.x p.l.o2 si2.o.n","uk":"ɪkˈspləʊ.ʒən","us":"ɪkˈsploʊ.ʒən","vi":"vụ nổ","ex":"We heard a loud explosion.","exv":"Chúng tôi nghe thấy một tiếng nổ lớn."}
+]
+}
