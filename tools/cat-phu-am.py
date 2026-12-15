@@ -52,7 +52,7 @@ def window(k, x, sr):
 
 meta = json.load(open(os.path.join(ROOT, 'files.json'), encoding='utf8'))
 for k, v in meta.items():
-    if not isinstance(v, dict): continue
+    if not isinstance(v, dict) or 'ghep' in v: continue  # mục ghép do tools/ghep-am.py tạo
     goc = v.get('goc') or v['file']
     sr, x = read(os.path.join(ROOT, goc))
     a, b = window(k, x, sr); a = max(0, a)

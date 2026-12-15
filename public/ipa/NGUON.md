@@ -33,6 +33,6 @@ Tất cả bản ghi trong thư mục này lấy từ Wikimedia Commons. Trang c
 
 ## Lưu ý chung
 
-Đây là bản ghi IPA chuẩn ngữ âm học, không mang giọng Anh hay Mỹ riêng. Ứng dụng chọn bản ghi theo ký hiệu IPA của giọng đang chọn. Commons không có bản ghi chuẩn cho nguyên âm đôi (/eɪ/, /aɪ/, /aʊ/, /əʊ/, /ɔɪ/) và cụm âm (/kw/, /ks/, /juː/…), nên các âm này vẫn hiện "chưa có".
+Đây là bản ghi IPA chuẩn ngữ âm học, không mang giọng Anh hay Mỹ riêng. Ứng dụng chọn bản ghi theo ký hiệu IPA của giọng đang chọn. Commons không có bản ghi chuẩn cho nguyên âm đôi (/eɪ/, /aɪ/, /aʊ/, /əʊ/, /ɔɪ/) và cụm âm (/kw/, /ks/, /juː/…). Cụm âm được **ghép** từ các bản ghi ở đây (`rieng/ghep-*.ogg`, tạo bằng `python tools/ghep-am.py`); nguyên âm đôi và âm có r kiểu Mỹ dùng giọng máy của trình duyệt.
 
 Tải lại bằng lệnh: `node tools/tai-am-ipa.js`

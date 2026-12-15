@@ -175,26 +175,33 @@ function phonogramSection(l) {
   </section>`;
 }
 
-// Nguồn âm riêng lẻ của một âm: giáo viên thu > Wikimedia (nguyên âm đọc riêng / phụ âm tách riêng khỏi "Ca · aCa") > không có
+// Nguồn âm riêng lẻ của một âm: giáo viên thu > Wikimedia (nguyên âm đọc riêng / phụ âm tách riêng khỏi "Ca · aCa")
+// > ghép từ bản ghi giọng người (cụm âm kw, ks, juː… — tools/ghep-am.py) > giọng máy (nguyên âm đôi…) > không có
 const SRC = {
   gv: 'Âm mẫu giáo viên thu',
   wiki: 'Bản ghi IPA giọng người (Wikimedia)',
   wikir: 'Phụ âm tách riêng từ bản ghi IPA giọng người (Wikimedia)',
   wikik: 'Bản ghi IPA giọng người (Wikimedia) — phụ âm đọc kèm nguyên âm a',
+  ghep: 'Ghép từ các bản ghi giọng người (Wikimedia)',
+  tts: 'Giọng máy của trình duyệt — Wikimedia không có bản ghi riêng cho âm này',
 };
+// Âm không có bản ghi và không ghép được tự nhiên (nguyên âm đôi, âm có r kiểu Mỹ): giọng máy đọc một chữ có đúng âm đó
+const TTS_AM = { 'eɪ': 'A', 'aɪ': 'eye', 'aʊ': 'ow', 'əʊ': 'oh', 'oʊ': 'oh', 'ɔɪ': 'oy', 'ɔːr': 'or', 'ɑːr': 'are', 'ɝː': 'err', 'wɝː': 'were' };
 const ipaOf = s => { const v = s[settings.accent]; return v === 'i' ? 'iː' : v; };
 // public/ipa/files.json: nguyên âm = "tên file"; phụ âm = { file: "rieng/…", goc } (đã tách riêng) hoặc { file, kem: true } (chưa tách)
 const ipaEntry = s => { const e = D.ipaFiles[ipaOf(s)]; return !e ? null : typeof e === 'string' ? { file: e } : e; };
 function soundSource(p, i) {
   if (A.hasSample(`P${p.n}-${i + 1}`)) return 'gv';
   const e = ipaEntry(p.sounds[i]);
-  if (e) return e.kem ? 'wikik' : e.goc ? 'wikir' : 'wiki';
+  if (e) return e.kem ? 'wikik' : e.goc ? 'wikir' : e.ghep ? 'ghep' : 'wiki';
+  if (TTS_AM[ipaOf(p.sounds[i])]) return 'tts';
   return null;
 }
 async function playIsolated(p, i) {
   const src = soundSource(p, i);
   if (src === 'gv') return A.playUrl(A.sampleUrl(`P${p.n}-${i + 1}`));
-  if (src?.startsWith('wiki')) return A.playUrl('ipa/' + ipaEntry(p.sounds[i]).file);
+  if (src?.startsWith('wiki') || src === 'ghep') return A.playUrl('ipa/' + ipaEntry(p.sounds[i]).file);
+  if (src === 'tts') return A.speak(TTS_AM[ipaOf(p.sounds[i])], settings.accent, Math.min(settings.rate || 1, 0.8));
   throw new Error('Chưa có âm riêng cho âm này.');
 }
 
@@ -213,6 +220,10 @@ function soundRow(p, s, i) {
       ${src
         ? src === 'wikik'
           ? `<button class="ic src-wiki" data-act="sound" title="Nghe âm /${esc(s.sp)}/ — ${SRC.wikik}${ipaEntry(s).mau ? ': ' + esc(ipaEntry(s).mau) : ''}">▶ Âm <span class="srcl kem">kèm a</span></button>`
+          : src === 'ghep'
+            ? `<button class="ic src-wiki" data-act="sound" title="Nghe âm /${esc(s.sp)}/ — ${SRC.ghep}: ${ipaEntry(s).ghep.map(x => '/' + esc(x) + '/').join(' + ')}">▶ Âm <span class="srcl kem">ghép</span></button>`
+          : src === 'tts'
+            ? `<button class="ic" data-act="sound" title="Nghe âm /${esc(s.sp)}/ — ${SRC.tts} (đọc “${esc(TTS_AM[ipaOf(s)])}”). Giáo viên có thể thu âm mẫu để thay.">▶ Âm ${SRCL.tts}</button>`
           : `<button class="ic src-${src === 'wikir' ? 'wiki' : src}" data-act="sound" title="Nghe riêng âm /${esc(s.sp)}/ — ${SRC[src]}">▶ Âm</button>`
         : `<button class="ic src-none" data-act="nosrc" title="Chưa có âm riêng — bật chế độ giáo viên để thu âm mẫu; trong lúc chờ, bấm ▶ Từ">▶ Âm</button>`}
       <button class="ic" data-act="kw" data-srcw="${esc(s.kw)}" data-srca="${settings.accent}" title="Nghe từ khóa “${esc(s.kw)}”">▶ Từ</button>

@@ -106,5 +106,68 @@
  "j": {
   "file": "rieng/Palatal_approximant.ogg",
   "goc": "Palatal_approximant.ogg"
+ },
+ "kw": {
+  "file": "rieng/ghep-kw.ogg",
+  "ghep": [
+   "k",
+   "w"
+  ]
+ },
+ "ks": {
+  "file": "rieng/ghep-ks.ogg",
+  "ghep": [
+   "k",
+   "s"
+  ]
+ },
+ "ɡw": {
+  "file": "rieng/ghep-gw.ogg",
+  "ghep": [
+   "ɡ",
+   "w"
+  ]
+ },
+ "juː": {
+  "file": "rieng/ghep-ju.ogg",
+  "ghep": [
+   "j",
+   "uː"
+  ]
+ },
+ "ɪd": {
+  "file": "rieng/ghep-id.ogg",
+  "ghep": [
+   "ɪ",
+   "d"
+  ]
+ },
+ "ʌf": {
+  "file": "rieng/ghep-uhf.ogg",
+  "ghep": [
+   "ʌ",
+   "f"
+  ]
+ },
+ "ɒf": {
+  "file": "rieng/ghep-of.ogg",
+  "ghep": [
+   "ɒ",
+   "f"
+  ]
+ },
+ "ɑːf": {
+  "file": "rieng/ghep-ahf.ogg",
+  "ghep": [
+   "ɑː",
+   "f"
+  ]
+ },
+ "wɜː": {
+  "file": "rieng/ghep-wer.ogg",
+  "ghep": [
+   "w",
+   "ɜː"
+  ]
  }
 }
