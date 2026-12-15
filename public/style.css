@@ -282,6 +282,12 @@ mark { background: var(--hl); color: inherit; padding: 0 .1em; border-radius: 3p
 .pg.multi { border-bottom: 2px solid currentColor; margin: 0 .04em; }
 .pg.hl { color: #10393c; background: var(--hl); box-shadow: inset 0 -2px 0 #e0b400; }
 .pg.silent { color: #8a8f93; }
+.syl.stress { position: relative; padding-left: .32em; }
+.syl.stress::before { content: "ˈ"; position: absolute; left: 0; top: -.05em; font: 700 .9em/1 "Segoe UI", sans-serif; color: var(--rule); }
+.tt-mark { margin: .4rem 0 .2rem; }
+.tt-mark .mk { font-size: 2.1rem; }
+.tt-mark .muted { margin-left: .3rem; }
+.tt-mark .warn { color: #a15c00; }
 .pg sup, .pg sub { position: absolute; left: 50%; transform: translateX(-50%); font: 700 .42em/1 "Segoe UI", sans-serif; color: var(--rule); }
 .pg sup { top: -.75em; }
 .pg sub { bottom: -.95em; }
@@ -386,7 +392,7 @@ dialog::backdrop { background: rgba(20,30,35,.45); }
 /* ---------- Ghi chú ---------- */
 .gc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin: -.3rem 0 .6rem; }
 .gc-meta .chip { margin: 0; font-size: .78rem; }
-.gc-body h3 { margin: 1.3rem 0 .5rem; font-size: 1.08rem; color: var(--brand-2); }
+.gc-body h3 { margin: 1.3rem 0 .5rem; font-size: 1.08rem; color: var(--brand-2); text-transform: none; letter-spacing: 0; }  /* không viết hoa: giữ đúng ký hiệu IPA (ɪ → I sai) */
 .gc-body h4 { margin: 1rem 0 .4rem; font-size: 1rem; }
 .gc-body p { margin: .45rem 0; }
 .gc-body ul, .gc-body ol { margin: .4rem 0; padding-left: 1.3rem; }
@@ -401,3 +407,13 @@ dialog::backdrop { background: rgba(20,30,35,.45); }
 
 .ghichu { display: none !important; }
 .srcl.kem { background: #fff; color: var(--brand-2); border: 1px solid #9fc7c3; }
+
+/* ---------- Ghi chú: danh sách + trang riêng ---------- */
+.gc-list { display: grid; gap: .7rem; }
+.gc-card { display: grid; grid-template-columns: auto 1fr; gap: .2rem .9rem; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1.1rem; color: inherit; text-decoration: none; }
+.gc-card:hover { border-color: var(--brand-2); }
+.gc-card .gc-no { grid-row: span 2; font: 700 1.3rem/1 "Segoe UI", sans-serif; color: var(--brand-2); width: 2rem; text-align: center; }
+.gc-card .gc-t { font-weight: 600; font-size: 1.1rem; }
+.gc-card .gc-meta { margin: 0; }
+.dn-toc .chip.on { background: var(--brand-2); color: #fff; }
+.gc-pn { display: flex; justify-content: space-between; gap: 1rem; margin: 1.2rem 0; }

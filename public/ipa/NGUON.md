@@ -10,7 +10,8 @@ Tất cả bản ghi trong thư mục này lấy từ Wikimedia Commons. Trang c
 
 ## 24 phụ âm
 
-- **Không có bản ghi phụ âm đứng riêng** trên Commons. Phần lớn file đọc phụ âm kẹp giữa nguyên âm a, ví dụ `[sa asa]`, `[θa aθa]`, `[ɹa aɹa]`. Ứng dụng phát nguyên file và gắn nhãn "kèm a".
+- **Không có bản ghi phụ âm đứng riêng** trên Commons. Phần lớn file đọc phụ âm kẹp giữa nguyên âm a, ví dụ `[sa asa]`, `[θa aθa]`, `[ɹa aɹa]`.
+- Từ 2026-12-15, ứng dụng **không phát nguyên file** nữa mà phát bản đã cắt riêng phần phụ âm trong thư mục `rieng/` (tạo bằng `python tools/cat-phu-am.py`; cách cắt ghi ở đầu file đó). File gốc vẫn giữ ở thư mục này (`goc` trong `files.json`). Bản cắt là tác phẩm phái sinh, cùng giấy phép với file gốc.
 - Các file f, v, ɡ ngắn hơn hẳn (khoảng 0,7–0,9 giây), có thể đọc theo dạng khác. Nên nghe lại.
 - Người đọc: nhiều người, ghi trên trang từng file (ví dụ Peter Isotalo cho s, ʃ, ʒ; Erutuon cho ɹ).
 - Giấy phép: phần lớn GFDL, kèm CC BY-SA 3.0 theo đợt chuyển đổi giấy phép của Wikimedia. `Voiceless_palato-alveolar_affricate.ogg` (tʃ) là CC BY-SA 3.0. `Voiced_palato-alveolar_affricate.ogg` (dʒ) là phạm vi công cộng (public domain).

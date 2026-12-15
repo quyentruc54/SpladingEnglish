@@ -12,108 +12,99 @@
  "ɜː": "Open-mid_central_unrounded_vowel.ogg",
  "ə": "Mid-central_vowel.ogg",
  "p": {
-  "file": "Voiceless_bilabial_plosive.ogg",
-  "kem": true
+  "file": "rieng/Voiceless_bilabial_plosive.ogg",
+  "goc": "Voiceless_bilabial_plosive.ogg"
  },
  "b": {
-  "file": "Voiced_bilabial_plosive.ogg",
-  "kem": true
+  "file": "rieng/Voiced_bilabial_plosive.ogg",
+  "goc": "Voiced_bilabial_plosive.ogg"
  },
  "m": {
-  "file": "Bilabial_nasal.ogg",
-  "kem": true
+  "file": "rieng/Bilabial_nasal.ogg",
+  "goc": "Bilabial_nasal.ogg"
  },
  "w": {
-  "file": "Voiced_labio-velar_approximant.ogg",
-  "kem": true
+  "file": "rieng/Voiced_labio-velar_approximant.ogg",
+  "goc": "Voiced_labio-velar_approximant.ogg"
  },
  "f": {
-  "file": "Voiceless_labiodental_fricative.ogg",
-  "kem": true
+  "file": "rieng/Voiceless_labiodental_fricative.ogg",
+  "goc": "Voiceless_labiodental_fricative.ogg"
  },
  "v": {
-  "file": "Voiced_labiodental_fricative.ogg",
-  "kem": true
+  "file": "rieng/Voiced_labiodental_fricative.ogg",
+  "goc": "Voiced_labiodental_fricative.ogg"
  },
  "θ": {
-  "file": "Voiceless_dental_fricative.ogg",
-  "kem": true,
-  "mau": "θa · aθa"
+  "file": "rieng/Voiceless_dental_fricative.ogg",
+  "goc": "Voiceless_dental_fricative.ogg"
  },
  "ð": {
-  "file": "Voiced_dental_fricative.ogg",
-  "kem": true,
-  "mau": "ða · aða"
+  "file": "rieng/Voiced_dental_fricative.ogg",
+  "goc": "Voiced_dental_fricative.ogg"
  },
  "t": {
-  "file": "Voiceless_alveolar_plosive.ogg",
-  "kem": true
+  "file": "rieng/Voiceless_alveolar_plosive.ogg",
+  "goc": "Voiceless_alveolar_plosive.ogg"
  },
  "d": {
-  "file": "Voiced_alveolar_plosive.ogg",
-  "kem": true
+  "file": "rieng/Voiced_alveolar_plosive.ogg",
+  "goc": "Voiced_alveolar_plosive.ogg"
  },
  "n": {
-  "file": "Alveolar_nasal.ogg",
-  "kem": true,
-  "mau": "na · ana"
+  "file": "rieng/Alveolar_nasal.ogg",
+  "goc": "Alveolar_nasal.ogg"
  },
  "l": {
-  "file": "Alveolar_lateral_approximant.ogg",
-  "kem": true
+  "file": "rieng/Alveolar_lateral_approximant.ogg",
+  "goc": "Alveolar_lateral_approximant.ogg"
  },
  "r": {
-  "file": "Alveolar_approximant.ogg",
-  "kem": true,
-  "mau": "ɹa · aɹa"
+  "file": "rieng/Alveolar_approximant.ogg",
+  "goc": "Alveolar_approximant.ogg"
  },
  "s": {
-  "file": "Voiceless_alveolar_sibilant.ogg",
-  "kem": true,
-  "mau": "sa · asa"
+  "file": "rieng/Voiceless_alveolar_sibilant.ogg",
+  "goc": "Voiceless_alveolar_sibilant.ogg"
  },
  "z": {
-  "file": "Voiced_alveolar_sibilant.ogg",
-  "kem": true,
-  "mau": "aza"
+  "file": "rieng/Voiced_alveolar_sibilant.ogg",
+  "goc": "Voiced_alveolar_sibilant.ogg"
  },
  "ʃ": {
-  "file": "Voiceless_palato-alveolar_sibilant.ogg",
-  "kem": true,
-  "mau": "ʃa · aʃa"
+  "file": "rieng/Voiceless_palato-alveolar_sibilant.ogg",
+  "goc": "Voiceless_palato-alveolar_sibilant.ogg"
  },
  "ʒ": {
-  "file": "Voiced_palato-alveolar_sibilant.ogg",
-  "kem": true,
-  "mau": "ʒa · aʒa"
+  "file": "rieng/Voiced_palato-alveolar_sibilant.ogg",
+  "goc": "Voiced_palato-alveolar_sibilant.ogg"
  },
  "tʃ": {
-  "file": "Voiceless_palato-alveolar_affricate.ogg",
-  "kem": true,
-  "mau": "tʃaː · aˈtʃaː"
+  "file": "rieng/Voiceless_palato-alveolar_affricate.ogg",
+  "goc": "Voiceless_palato-alveolar_affricate.ogg"
  },
  "dʒ": {
-  "file": "Voiced_palato-alveolar_affricate.ogg",
-  "kem": true
+  "file": "rieng/Voiced_palato-alveolar_affricate.ogg",
+  "goc": "Voiced_palato-alveolar_affricate.ogg"
  },
  "k": {
-  "file": "Voiceless_velar_plosive.ogg",
-  "kem": true
+  "file": "rieng/Voiceless_velar_plosive.ogg",
+  "goc": "Voiceless_velar_plosive.ogg"
  },
  "ɡ": {
-  "file": "Voiced_velar_plosive.ogg",
-  "kem": true
+  "file": "rieng/Voiced_velar_plosive.ogg",
+  "goc": "Voiced_velar_plosive.ogg"
  },
  "ŋ": {
-  "file": "Velar_nasal.ogg",
-  "kem": true
+  "file": "rieng/Velar_nasal.ogg",
+  "goc": "Velar_nasal.ogg"
  },
  "h": {
-  "file": "Voiceless_glottal_fricative.ogg",
-  "kem": true
+  "file": "rieng/Voiceless_glottal_fricative.ogg",
+  "goc": "Voiceless_glottal_fricative.ogg"
  },
  "j": {
-  "file": "Palatal_approximant.ogg",
-  "kem": true
+  "file": "rieng/Palatal_approximant.ogg",
+  "goc": "Palatal_approximant.ogg"
  }
 }

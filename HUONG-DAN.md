@@ -132,7 +132,7 @@ Menu nằm ở thanh bên trái (màn hình hẹp thì chuyển thành thanh nga
 | Thành phần | Nguồn |
 |---|---|
 | Âm của từ | Bản ghi giọng người thật từ Free Dictionary API (dữ liệu Wiktionary), đúng giọng UK/US. Từ nào không có bản ghi thì dùng giọng máy |
-| Âm riêng của từng phonogram (nút **▶ Âm**) | Thứ tự ưu tiên: (1) âm giáo viên tự thu; (2) bản ghi giọng người từ Wikimedia Commons (lưu sẵn trong `public/ipa/`, nguồn ở `public/ipa/NGUON.md`): 12 nguyên âm đơn đọc riêng, 24 phụ âm đọc kèm nguyên âm a (dạng "sa… asa", nút có nhãn **kèm a**). Nghe riêng được 75/113 âm với giọng US, 83/113 với giọng UK. Nguyên âm đôi (/eɪ/, /aɪ/, /aʊ/…) và cụm âm (/kw/, /ks/, /juː/…) hiện "chưa có" cho đến khi giáo viên thu âm mẫu; trong lúc chờ, bấm ▶ Từ |
+| Âm riêng của từng phonogram (nút **▶ Âm**) | Thứ tự ưu tiên: (1) âm giáo viên tự thu; (2) bản ghi giọng người từ Wikimedia Commons (lưu sẵn trong `public/ipa/`, nguồn ở `public/ipa/NGUON.md`): 12 nguyên âm đơn đọc riêng, 24 phụ âm đã được **tách riêng** khỏi bản ghi gốc dạng "sa… asa" (bỏ nguyên âm a; âm bật p/t/k/b/d/g chỉ còn tiếng nổ ngắn). Cắt lại bằng `python tools/cat-phu-am.py`. Nghe riêng được 75/113 âm với giọng US, 83/113 với giọng UK. Nguyên âm đôi (/eɪ/, /aɪ/, /aʊ/…) và cụm âm (/kw/, /ks/, /juː/…) hiện "chưa có" cho đến khi giáo viên thu âm mẫu; trong lúc chờ, bấm ▶ Từ |
 | Từ khóa (nút **▶ Từ**) | Luôn có ở mỗi âm: nghe âm đó trong từ khóa |
 | Câu ví dụ | Giọng máy của trình duyệt. Trên Edge nên chọn giọng "Natural" |
 | Chấm phát âm | Nhận dạng giọng nói của Chrome/Edge: chấm theo việc máy có nhận ra đúng từ/câu không. Cách này **không** chấm được từng âm |

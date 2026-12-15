@@ -13,7 +13,8 @@ const VOWELS = {
   'e': 'Open-mid_front_unrounded_vowel', 'ɜː': 'Open-mid_central_unrounded_vowel', 'ə': 'Mid-central_vowel',
 };
 // Phụ âm: Commons không có bản ghi phụ âm đứng riêng — phần lớn đọc kẹp giữa nguyên âm a (dạng "sa… asa").
-// Người dùng chọn (2026-12-11) dùng nguyên dạng, có nhãn "kèm nguyên âm". 'mau' = cách đọc ghi trên trang file (nếu có).
+// 2026-12-15: người dùng muốn bỏ "kèm a" → phần phụ âm được cắt riêng ra public/ipa/rieng/ (tools/cat-phu-am.py).
+// App phát file trong rieng/ nếu có; 'goc' = bản ghi gốc. 'mau' = cách đọc ghi trên trang file gốc (chỉ để tham khảo).
 const CONSONANTS = {
   p: ['Voiceless_bilabial_plosive'], b: ['Voiced_bilabial_plosive'], m: ['Bilabial_nasal'],
   w: ['Voiced_labio-velar_approximant'], f: ['Voiceless_labiodental_fricative'], v: ['Voiced_labiodental_fricative'],
@@ -47,7 +48,9 @@ async function download(name) {
   for (const [ipa, name] of Object.entries(VOWELS)) { console.log(ipa, await download(name)); meta[ipa] = name + '.ogg'; }
   for (const [ipa, [name, mau]] of Object.entries(CONSONANTS)) {
     console.log(ipa, await download(name));
-    meta[ipa] = { file: name + '.ogg', kem: true, ...(mau ? { mau } : {}) };
+    meta[ipa] = fs.existsSync(path.join(OUT, 'rieng', name + '.ogg'))
+      ? { file: 'rieng/' + name + '.ogg', goc: name + '.ogg' }
+      : { file: name + '.ogg', kem: true, ...(mau ? { mau } : {}) };  // chưa cắt: phát nguyên bản ghi
   }
   fs.writeFileSync(path.join(OUT, 'files.json'), JSON.stringify(meta, null, 1));
   console.log(`Xong: ${Object.keys(VOWELS).length} nguyên âm, ${Object.keys(CONSONANTS).length} phụ âm. Nguồn: Wikimedia Commons — xem public/ipa/NGUON.md`);

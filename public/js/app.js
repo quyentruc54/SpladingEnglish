@@ -3,6 +3,7 @@ import { D, loadData, lessonById, wordsOf, renderMarking, miniMd, esc } from './
 import { settings, progress, save, setBest, resetProgress } from './store.js';
 import * as A from './audio.js';
 import * as API from './api.js';
+import { autoMark } from './phan-am.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 document.documentElement.style.fontSize = (settings.fontScale || 112.5) + '%';  // cỡ chữ chọn trong Cài đặt
@@ -174,25 +175,26 @@ function phonogramSection(l) {
   </section>`;
 }
 
-// Nguồn âm riêng lẻ của một âm: giáo viên thu > Wikimedia (nguyên âm đọc riêng / phụ âm đọc kèm a) > không có
+// Nguồn âm riêng lẻ của một âm: giáo viên thu > Wikimedia (nguyên âm đọc riêng / phụ âm tách riêng khỏi "Ca · aCa") > không có
 const SRC = {
   gv: 'Âm mẫu giáo viên thu',
   wiki: 'Bản ghi IPA giọng người (Wikimedia)',
+  wikir: 'Phụ âm tách riêng từ bản ghi IPA giọng người (Wikimedia)',
   wikik: 'Bản ghi IPA giọng người (Wikimedia) — phụ âm đọc kèm nguyên âm a',
 };
 const ipaOf = s => { const v = s[settings.accent]; return v === 'i' ? 'iː' : v; };
-// public/ipa/files.json: nguyên âm = "tên file"; phụ âm = { file, kem: true, mau: "sa · asa" }
+// public/ipa/files.json: nguyên âm = "tên file"; phụ âm = { file: "rieng/…", goc } (đã tách riêng) hoặc { file, kem: true } (chưa tách)
 const ipaEntry = s => { const e = D.ipaFiles[ipaOf(s)]; return !e ? null : typeof e === 'string' ? { file: e } : e; };
 function soundSource(p, i) {
   if (A.hasSample(`P${p.n}-${i + 1}`)) return 'gv';
   const e = ipaEntry(p.sounds[i]);
-  if (e) return e.kem ? 'wikik' : 'wiki';
+  if (e) return e.kem ? 'wikik' : e.goc ? 'wikir' : 'wiki';
   return null;
 }
 async function playIsolated(p, i) {
   const src = soundSource(p, i);
   if (src === 'gv') return A.playUrl(A.sampleUrl(`P${p.n}-${i + 1}`));
-  if (src === 'wiki' || src === 'wikik') return A.playUrl('ipa/' +ipaEntry(p.sounds[i]).file);
+  if (src?.startsWith('wiki')) return A.playUrl('ipa/' + ipaEntry(p.sounds[i]).file);
   throw new Error('Chưa có âm riêng cho âm này.');
 }
 
@@ -211,7 +213,7 @@ function soundRow(p, s, i) {
       ${src
         ? src === 'wikik'
           ? `<button class="ic src-wiki" data-act="sound" title="Nghe âm /${esc(s.sp)}/ — ${SRC.wikik}${ipaEntry(s).mau ? ': ' + esc(ipaEntry(s).mau) : ''}">▶ Âm <span class="srcl kem">kèm a</span></button>`
-          : `<button class="ic src-${src}" data-act="sound" title="Nghe riêng âm /${esc(s.sp)}/ — ${SRC[src]}">▶ Âm</button>`
+          : `<button class="ic src-${src === 'wikir' ? 'wiki' : src}" data-act="sound" title="Nghe riêng âm /${esc(s.sp)}/ — ${SRC[src]}">▶ Âm</button>`
         : `<button class="ic src-none" data-act="nosrc" title="Chưa có âm riêng — bật chế độ giáo viên để thu âm mẫu; trong lúc chờ, bấm ▶ Từ">▶ Âm</button>`}
       <button class="ic" data-act="kw" data-srcw="${esc(s.kw)}" data-srca="${settings.accent}" title="Nghe từ khóa “${esc(s.kw)}”">▶ Từ</button>
       <button class="ic" data-act="practice" title="Luyện đọc từ khóa">🎙</button>
@@ -556,18 +558,33 @@ function renderNavNotes() {
   if (box) box.innerHTML = D.ghiChu.chuDe.map(c => `<a href="#/ghi-chu/${esc(c.id)}" title="${esc(c.tieuDe)}">${esc(c.tieuDe)}</a>`).join('');
 }
 
+// Mỗi chủ điểm một trang riêng: #/ghi-chu = danh sách; #/ghi-chu/<id> = một chủ điểm
+const gcMeta = c => (c.the?.length || c.ngay) ? `<div class="gc-meta">${(c.the || []).map(t => `<span class="chip">${esc(t)}</span>`).join('')}${c.ngay ? `<span class="muted small">${esc(c.ngay.split('-').reverse().join('/'))}</span>` : ''}</div>` : '';
 function viewGhiChu(id) {
-  const C = D.ghiChu.chuDe;
+  const C = D.ghiChu.chuDe, i = C.findIndex(c => c.id === id), c = C[i];
+  if (!c) {
+    app.innerHTML = `
+    <h1>${bi('Ghi chú', 'Notes')}</h1>
+    ${C.length ? `<div class="gc-list">${C.map((c, k) => `<a class="gc-card" href="#/ghi-chu/${esc(c.id)}">
+      <span class="gc-no">${k + 1}</span>
+      <span class="gc-t">${esc(c.tieuDe)}${c.en ? `<span class="en">${esc(c.en)}</span>` : ''}</span>
+      ${gcMeta(c)}</a>`).join('')}</div>` : '<p class="muted">Chưa có chủ điểm nào.</p>'}`;
+    return;
+  }
+  const prev = C[i - 1], next = C[i + 1];
   app.innerHTML = `
-  <h1>${bi('Ghi chú', 'Notes')}</h1>
-  ${C.length ? `<nav class="dn-toc">${C.map(c => `<a class="chip dn" href="#/ghi-chu/${c.id}">${esc(c.tieuDe)}</a>`).join('')}</nav>` : '<p class="muted">Chưa có chủ điểm nào.</p>'}
-  ${C.map(c => `
+  <nav class="dn-toc"><a class="chip dn" href="#/ghi-chu">← Tất cả ghi chú</a>${C.map(x => `<a class="chip dn${x.id === c.id ? ' on' : ''}" href="#/ghi-chu/${esc(x.id)}">${esc(x.tieuDe)}</a>`).join('')}</nav>
   <section class="dn gc" id="${esc(c.id)}">
-    <h2>${bi(esc(c.tieuDe), esc(c.en || ''))}</h2>
-    ${(c.the?.length || c.ngay) ? `<div class="gc-meta">${(c.the || []).map(t => `<span class="chip">${esc(t)}</span>`).join('')}${c.ngay ? `<span class="muted small">${esc(c.ngay.split('-').reverse().join('/'))}</span>` : ''}</div>` : ''}
+    <h1>${bi(esc(c.tieuDe), esc(c.en || ''))}</h1>
+    ${gcMeta(c)}
     <div class="gc-body">${noteMd(c.noiDung || [])}</div>
-  </section>`).join('')}`;
+  </section>
+  <nav class="gc-pn">
+    ${prev ? `<a class="btn" href="#/ghi-chu/${esc(prev.id)}">← ${esc(prev.tieuDe)}</a>` : '<span></span>'}
+    ${next ? `<a class="btn" href="#/ghi-chu/${esc(next.id)}">${esc(next.tieuDe)} →</a>` : ''}
+  </nav>`;
   labelSources(app);
+  window.scrollTo(0, 0);
   app.onclick = e => {
     const b = e.target.closest('.gc-ex');
     if (!b || !app.contains(b)) return;
@@ -576,7 +593,6 @@ function viewGhiChu(id) {
     b.classList.add('on');
     (/\s/.test(t) ? A.speak(t) : A.playWord(t)).finally?.(() => b.classList.remove('on'));
   };
-  if (id) setTimeout(() => document.getElementById(id)?.scrollIntoView(), 0);
 }
 
 // ================= Tra từ điển =================
@@ -617,6 +633,26 @@ function viewTraTu(q) {
   renderTraTu(word);
 }
 
+// Âm tiết nhấn của từ trong bài: lấy theo IPA (âm tiết IPA cách nhau bằng dấu chấm), chỉ khi số âm tiết khớp phần đánh dấu
+function stressOf(w) {
+  const syl = (w[settings.accent] || w.uk || '').split('.');
+  if (syl.length < 2 || syl.length !== w.m.split(' ').length) return -1;
+  return syl.findIndex(x => x.includes('ˈ'));
+}
+
+// Phân âm tự động (phan-am.js) cho từ chưa có trong bài, dùng IPA của từ điển: giọng đang chọn trước
+function showAutoMark(word, phonetics) {
+  const box = $('#ttMark'); if (!box) return;
+  const ipas = [...(phonetics || [])].sort((a, b) => (b.accent === settings.accent) - (a.accent === settings.accent)).map(p => p.text);
+  const r = autoMark(word, ipas);
+  if (!r) { box.innerHTML = ''; return; }
+  const note = !r.auto
+    ? 'Từ điển không có IPA nên chỉ gạch phonogram, chưa đánh số âm.'
+    : `Phân âm tự động theo IPA ${esc(r.ipa)}${r.stress >= 0 ? ' · dấu ˈ = âm tiết nhấn' : ''}.`;
+  box.innerHTML = `${renderMarking(r.m, { accent: settings.accent, stress: r.stress })}
+    <div class="muted small">${note}${r.unsure ? ' <span class="warn">⚠ Có chữ không đọc theo quy luật (từ bất quy tắc / chữ câm) — nên kiểm lại.</span>' : ''}</div>`;
+}
+
 function renderTraTu(word) {
   const out = $('#ttOut');
   const cw = encodeURIComponent(word.replace(/ /g, '-'));
@@ -629,7 +665,9 @@ function renderTraTu(word) {
   <section class="tt-head">
     <div class="tt-word">${esc(word)}</div>
     <div class="tt-ipa" id="ttIpa"></div>
-    ${mine ? `<div class="tt-mine">Có trong bài <a href="#/bai/${mine.lesson}">${esc(lessonLabel(lessonById(mine.lesson)))}</a>: ${renderMarking(mine.m, { accent: settings.accent })} <span class="muted">— ${esc(mine.vi)}</span></div>` : ''}
+    <div class="tt-mark" id="ttMark">${mine
+      ? `${renderMarking(mine.m, { accent: settings.accent, stress: stressOf(mine) })}<div class="muted small">Phân âm theo bài <a href="#/bai/${mine.lesson}">${esc(lessonLabel(lessonById(mine.lesson)))}</a> — ${esc(mine.vi)}</div>`
+      : '<span class="muted small">Đang phân âm…</span>'}</div>
     <div class="tt-links">
       <a class="btn sm" target="_blank" rel="noopener" href="https://dictionary.cambridge.org/dictionary/english/${cw}">Cambridge Anh–Anh ↗</a>
       <a class="btn sm" target="_blank" rel="noopener" href="https://dictionary.cambridge.org/dictionary/english-vietnamese/${cw}">Cambridge Anh–Việt ↗</a>
@@ -653,6 +691,7 @@ function renderTraTu(word) {
   traGet('en', word).then(d => {
     if (!alive()) return;
 
+    if (!mine) showAutoMark(word, d.error || d.notFound ? [] : d.phonetics);
     if (d.error) return fail('ttEn', 'Không tra được Free Dictionary: ' + d.error);
     if (d.notFound) { body('ttEn').innerHTML = `<p class="muted">Free Dictionary chưa có “${esc(word)}”. Xem Cambridge Anh–Anh ở nút phía trên.</p>`; return; }
     const ipaOfAcc = acc => (d.phonetics.find(p => p.accent === acc && p.text) || {}).text;

@@ -52,28 +52,33 @@ export const wordsOf = id => D.words[id] || [];
 
 export function parseMarking(m) {
   return m.split(' ').map(syl => syl.split('.').map(tok => {
-    const mm = /^([A-Za-z]+?)(\d)?(?:#(\d))?$/.exec(tok) || [, tok];
-    return { letters: mm[1], pg: mm[1].toLowerCase(), sound: mm[2] ? +mm[2] : 1, silent: mm[3] ? +mm[3] : 0 };
+    // a2 = âm 2; a0 = chưa xác định âm; e#4 = e câm loại 4; b# = chữ câm khác (9)
+    const mm = /^([A-Za-z]+?)(\d)?(?:#(\d?))?$/.exec(tok) || [, tok];
+    return { letters: mm[1], pg: mm[1].toLowerCase(), sound: mm[2] ? +mm[2] : 1, silent: mm[3] == null ? 0 : mm[3] === '' ? 9 : +mm[3] };
   }));
 }
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const SILENT = ['', 'làm nguyên âm trước đọc âm dài', 'không để từ kết thúc bằng v/u', 'làm c đọc /s/, g đọc /j/', 'mỗi âm tiết phải có nguyên âm', 'e không có nhiệm vụ rõ (loại 5)'];
+SILENT[9] = 'chữ câm (không đọc)';
 
 // Đánh dấu Spalding: gạch chân phonogram nhiều chữ cái, số âm phía trên, số e câm phía dưới
-export function renderMarking(m, { highlight, accent = 'us' } = {}) {
-  return '<span class="mk">' + parseMarking(m).map(syl => '<span class="syl">' + syl.map(t => {
+// stress = số thứ tự âm tiết nhấn chính (tính từ 0) → có dấu ˈ phía trước
+export function renderMarking(m, { highlight, accent = 'us', stress = -1 } = {}) {
+  return '<span class="mk">' + parseMarking(m).map((syl, k) => `<span class="syl${k === stress ? ' stress" title="Âm tiết được nhấn' : ''}">` + syl.map(t => {
     const p = D.pgMap.get(t.pg);
     const cls = ['pg'];
     if (t.letters.length > 1) cls.push('multi');
     if (t.silent) cls.push('silent');
     if (highlight && t.pg === highlight) cls.push('hl');
     let title = '';
-    if (t.silent) title = `e câm loại ${t.silent}: ${SILENT[t.silent]}`;
+    if (t.silent === 9) title = `${t.letters}: ${SILENT[9]}`;
+    else if (t.silent) title = `e câm loại ${t.silent}: ${SILENT[t.silent]}`;
+    else if (p && t.sound === 0) title = `${t.pg} — phonogram ${p.n} (chưa xác định âm thứ mấy)`;
     else if (p) { const s = p.sounds[t.sound - 1]; if (s) title = `${t.pg} — âm ${t.sound}: /${s.sp}/ · IPA /${s[accent]}/ · phonogram ${p.n}`; }
     const sup = !t.silent && t.sound > 1 ? `<sup>${t.sound}</sup>` : '';
-    const sub = t.silent ? `<sub>${t.silent}</sub>` : '';
+    const sub = t.silent && t.silent < 9 ? `<sub>${t.silent}</sub>` : '';
     return `<span class="${cls.join(' ')}" data-pg="${esc(t.pg)}" title="${esc(title)}">${sup}${esc(t.letters)}${sub}</span>`;
   }).join('') + '</span>').join('') + '</span>';
 }
