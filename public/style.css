@@ -294,6 +294,7 @@ mark { background: var(--hl); color: inherit; padding: 0 .1em; border-radius: 3p
 .tt-why ol > li { margin: .3rem 0; }
 .tt-why ul { margin: .2rem 0; padding-left: 1.1rem; }
 .tt-why .warn { color: #a15c00; }
+.tt-why .tt-rule { margin-top: .3rem; padding: .35rem .6rem; background: #e6f2f1; border-left: 3px solid #155e63; border-radius: 6px; }
 .tt-why .muted { margin-left: 0; }
 .pg sup, .pg sub { position: absolute; left: 50%; transform: translateX(-50%); font: 700 .42em/1 "Segoe UI", sans-serif; color: var(--rule); }
 .pg sup { top: -.75em; }

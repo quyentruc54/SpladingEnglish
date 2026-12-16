@@ -361,7 +361,7 @@ async function toggleDefinition(card, w) {
   const d = await A.dict(w.w);
   if (d.error) { box.innerHTML = '<span class="err">Không kết nối được từ điển (cần Internet).</span>'; return; }
   if (d.notFound) { box.innerHTML = '<span class="muted">Free Dictionary không có từ này — xem Cambridge.</span>'; return; }
-  const ipas = [...new Set((d.phonetics || []).map(p => p.text).filter(Boolean))];
+  const ipas = [...new Set((d.phonetics || []).map(p => ipaShow(p.text)).filter(Boolean))];
   box.innerHTML = `
     ${ipas.length ? `<div class="muted small">IPA theo từ điển: ${ipas.map(esc).join(' · ')}</div>` : ''}
     ${d.meanings.slice(0, 3).map(m => `<div class="def"><i>${esc(m.pos)}</i><ol>${m.defs.slice(0, 3).map(x => `<li>${esc(x.d)}${x.ex ? `<div class="muted">“${esc(x.ex)}”</div>` : ''}</li>`).join('')}</ol></div>`).join('')}
@@ -652,17 +652,20 @@ function stressOf(w) {
   return syl.findIndex(x => x.includes('ˈ'));
 }
 
+// IPA của Free Dictionary (Wiktionary) ghi kiểu chặt: ɹ, ɚ, ɝ, dấu ":" … → đổi về cách ghi quen thuộc của Cambridge/Oxford
+const ipaShow = s => String(s || '').replace(/ɹ/g, 'r').replace(/ɝː?/g, 'ɜːr').replace(/ɚ/g, 'ər').replace(/:/g, 'ː');
+
 // Phân âm tự động (phan-am.js) cho từ chưa có trong bài, dùng IPA của từ điển: giọng đang chọn trước
-function showAutoMark(word, phonetics) {
+function showAutoMark(word, phonetics, pos = []) {
   const box = $('#ttMark'); if (!box) return;
   const ipas = [...(phonetics || [])].sort((a, b) => (b.accent === settings.accent) - (a.accent === settings.accent)).map(p => p.text);
   const r = autoMark(word, ipas);
   if (!r) { box.innerHTML = ''; return; }
   const note = !r.auto
     ? 'Từ điển không có IPA nên chỉ gạch phonogram, chưa đánh số âm.'
-    : `Phân âm tự động theo IPA ${esc(r.ipa)} (Free Dictionary).`;
+    : `Phân âm tự động theo IPA ${esc(ipaShow(r.ipa))} (Free Dictionary).`;
   box.innerHTML = `${renderMarking(r.m, { accent: settings.accent, stress: r.stress })}
-    ${explainMark(r.m, { stress: r.stress, ipa: r.ipa, accent: settings.accent,
+    ${explainMark(r.m, { stress: r.stress, ipa: ipaShow(r.ipa), accent: settings.accent, pos,
       source: note + (r.unsure ? ' <span class="warn">⚠ Có chữ không đọc theo quy luật (từ bất quy tắc / chữ câm) — nên kiểm lại.</span>' : '') })}`;
 }
 
@@ -705,12 +708,12 @@ function renderTraTu(word) {
   traGet('en', word).then(d => {
     if (!alive()) return;
 
-    if (!mine) showAutoMark(word, d.error || d.notFound ? [] : d.phonetics);
+    if (!mine) showAutoMark(word, d.error || d.notFound ? [] : d.phonetics, d.error || d.notFound ? [] : d.meanings.map(m => m.pos));
     if (d.error) return fail('ttEn', 'Không tra được Free Dictionary: ' + d.error);
     if (d.notFound) { body('ttEn').innerHTML = `<p class="muted">Free Dictionary chưa có “${esc(word)}”. Xem Cambridge Anh–Anh ở nút phía trên.</p>`; return; }
     const ipaOfAcc = acc => (d.phonetics.find(p => p.accent === acc && p.text) || {}).text;
     const anyIpa = (d.phonetics.find(p => p.text) || {}).text || '';
-    $('#ttIpa').innerHTML = ['uk', 'us'].map(acc => `<button class="ipa-btn ${settings.accent === acc ? 'on' : ''}" data-acc="${acc}" data-srcw="${esc(word)}" data-srca="${acc}">${acc.toUpperCase()} ${esc(ipaOfAcc(acc) || anyIpa)} 🔊</button>`).join('');
+    $('#ttIpa').innerHTML = ['uk', 'us'].map(acc => `<button class="ipa-btn ${settings.accent === acc ? 'on' : ''}" data-acc="${acc}" data-srcw="${esc(word)}" data-srca="${acc}">${acc.toUpperCase()} ${esc(ipaShow(ipaOfAcc(acc) || anyIpa))} 🔊</button>`).join('');
     const chips = (list, cls) => list.length ? `<div class="tt-syn"><span class="muted small">${cls === 'syn' ? 'Đồng nghĩa' : 'Trái nghĩa'}:</span> ${list.slice(0, 12).map(s => `<a class="chip ${cls}" href="#/tra-tu/${encodeURIComponent(s.toLowerCase())}">${esc(s)}</a>`).join('')}</div>` : '';
     body('ttEn').innerHTML = d.meanings.map(m => {
       const syn = [...new Set([...m.syn, ...m.defs.flatMap(x => x.syn)])], ant = [...new Set([...m.ant, ...m.defs.flatMap(x => x.ant)])];

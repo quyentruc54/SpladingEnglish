@@ -211,7 +211,7 @@ export function autoMark(word, ipaList = []) {
   if (!/^[a-z]+$/i.test(word)) return null;
   let best = null;
   ipaList.forEach((raw, order) => {
-    if (!raw || /^\W*-/.test(raw)) return;  // bỏ IPA ghi một phần như "/-n̩/"
+    if (!raw || /^\W*-|-\W*$/.test(raw)) return;  // bỏ IPA ghi một phần như "/-n̩/", "/(ˌ)ɪm-/"
     const { s, stress } = normIpa(raw, true);
     if (!s) return;
     const r = align(word, s);

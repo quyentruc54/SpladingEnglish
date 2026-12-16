@@ -54,8 +54,76 @@ function whySplit(L, R, isLastR) {
   return head + `${c} phụ âm liền nhau → ${q(letters(coda))} ở lại âm tiết trước, ${q(letters(onset))} sang âm tiết sau (như help·ful).`;
 }
 
-// m: chuỗi đánh dấu; stress: âm tiết nhấn (-1 = không rõ); ipa: IPA đã dùng (nếu có)
-export function explainMark(m, { stress = -1, ipa = '', accent = 'us', source = '' } = {}) {
+// ---- Quy luật trọng âm (xu hướng, có ngoại lệ) ----
+// Đuôi kéo trọng âm về âm tiết ngay trước nó (dài trước ngắn sau để -ical thắng -ic)
+const PRE = [['ity', 'a·BIL·i·ty, ac·TIV·i·ty, u·ni·VER·si·ty'], ['ical', 'po·LIT·i·cal, MU·si·cal'], ['tion', 'in·for·MA·tion, ed·u·CA·tion'],
+  ['sion', 'de·CI·sion, tel·e·VI·sion'], ['cian', 'mu·SI·cian, e·lec·TRI·cian'], ['ious', 'de·LI·cious, am·BI·tious'], ['eous', 'cou·RA·geous'],
+  ['ience', 'ex·PE·ri·ence'], ['ient', 'ef·FI·cient'], ['ial', 'SPE·cial, of·FI·cial'], ['ian', 'li·BRAR·i·an'], ['ic', 'e·co·NOM·ic, sci·en·TIF·ic']]
+  .map(([s, ex]) => ({ s, ex }));
+// Đuôi tự mang trọng âm (-eer trước -ee)
+const SELF = [['eer', 'en·gi·NEER, vol·un·TEER'], ['ese', 'Vi·et·nam·ESE, Chi·NESE'], ['ique', 'u·NIQUE, tech·NIQUE'], ['ette', 'cig·a·RETTE'], ['ee', 'em·ploy·EE, ref·er·EE'], ['oo', 'bam·BOO, kan·ga·ROO']]
+  .map(([s, ex]) => ({ s, ex }));
+// Đuôi không làm đổi trọng âm của từ gốc
+const NEUTRAL = [['ness', 'HAP·py → HAP·pi·ness'], ['ment', 'em·PLOY → em·PLOY·ment'], ['ful', 'BEAU·ty → BEAU·ti·ful'], ['less', 'CARE → CARE·less'],
+  ['able', 'COM·fort → COM·fort·a·ble'], ['ing', 'be·GIN → be·GIN·ning'], ['ly', 'CARE·ful → CARE·ful·ly'], ['er', 'TEACH → TEACH·er']].map(([s, ex]) => ({ s, ex }));
+const PREFIX = ['dis', 'mis', 'pre', 'un', 're', 'be'];
+
+// Âm tiết chứa chữ cái thứ pos (tính từ 0)
+const sylAt = (syls, pos) => { let c = 0; for (let k = 0; k < syls.length; k++) { c += sylText(syls[k]).length; if (pos < c) return k; } return syls.length - 1; };
+// Ví dụ cùng kiểu, bỏ chính từ đang tra
+const others = (ex, w) => ex.split(', ').filter(x => x.replace(/·/g, '').toLowerCase() !== w).join(', ');
+const cap = (syls, k) => syls.map((s, i) => i === k ? sylText(s).toUpperCase() : sylText(s)).join('·');
+
+function stressRule(syls, stress, pos) {
+  const n = syls.length, w = syls.map(sylText).join('').toLowerCase();
+  const shown = `<b>${esc(cap(syls, stress))}</b>`;
+  // 1. Đuôi kéo trọng âm về trước nó
+  const pre = PRE.find(x => w.endsWith(x.s) && w.length > x.s.length + 1);
+  if (pre) {
+    const want = sylAt(syls, w.length - pre.s.length) - 1;
+    if (want >= 0 && want === stress)
+      return `Quy luật: từ có đuôi <b>-${pre.s}</b> thường nhấn vào <b>âm tiết ngay trước đuôi</b> → ${shown}. ${others(pre.ex, w) ? `Cùng kiểu: ${esc(others(pre.ex, w))}.` : ''} Đuôi này còn làm trọng âm của từ gốc dịch về sát nó.`;
+    if (want >= 0) return `Từ có đuôi <b>-${pre.s}</b> thường nhấn âm tiết ngay trước đuôi, nhưng từ này nhấn ${shown} — <span class="warn">ngoại lệ</span> (hoặc -${esc(pre.s)} ở đây không phải đuôi thêm vào), cần học thuộc.`;
+  }
+  // 2. Đuôi tự mang trọng âm
+  const self = SELF.find(x => w.endsWith(x.s) && w.length > x.s.length + 1);
+  if (self) {
+    if (stress === n - 1) return `Quy luật: đuôi <b>-${self.s}</b> tự mang trọng âm → nhấn chính đuôi: ${shown}. ${others(self.ex, w) ? `Cùng kiểu: ${esc(others(self.ex, w))}.` : ''}`;
+    return `Đuôi <b>-${self.s}</b> thường tự mang trọng âm, nhưng từ này nhấn ${shown} — <span class="warn">ngoại lệ</span> (như COF·fee, com·MIT·tee), cần học thuộc.`;
+  }
+  // 3. Đuôi không đổi trọng âm
+  const neu = NEUTRAL.find(x => w.endsWith(x.s) && w.length > x.s.length + 2);
+  const neuTxt = neu && sylAt(syls, w.length - neu.s.length) > stress
+    ? `Đuôi <b>-${neu.s}</b> (nếu là đuôi thêm vào từ gốc) không làm đổi trọng âm: từ mới nhấn đúng chỗ của từ gốc (${esc(neu.ex)}).` : '';
+  // 4. Tiền tố không nhận nhấn chính
+  const pf = PREFIX.find(p => w.startsWith(p) && w.length > p.length + 2 && sylText(syls[0]).toLowerCase() === p);
+  const pfTxt = pf && stress > 0 ? `Tiền tố <b>${pf}-</b> thường không nhận nhấn chính (re·PORT, un·HAP·py, dis·LIKE) nên nhấn rơi sau nó.` : '';
+  // 5. Từ 2 âm tiết: danh/tính từ nhấn đầu, động từ nhấn sau
+  let two = '';
+  if (n === 2) {
+    const isN = pos.some(p => /noun|adjective/.test(p)), isV = pos.includes('verb');
+    if (stress === 0) two = `Từ 2 âm tiết: <b>danh từ, tính từ</b> thường nhấn âm tiết 1 (TA·ble, HAP·py)${isN ? '' : isV ? ' — từ này là động từ nhưng vẫn nhấn đầu, cần học thuộc' : ''}.`;
+    else two = `Từ 2 âm tiết: <b>động từ</b> thường nhấn âm tiết 2 (be·GIN, re·PORT)${isV ? '' : isN ? ' — từ này là danh/tính từ nhưng vẫn nhấn sau, cần học thuộc' : ''}.`;
+    if (isN && isV) two += ' Một số từ vừa là danh từ vừa là động từ thì đổi trọng âm theo nghĩa: RE·cord (bản ghi) / re·CORD (ghi lại), PRE·sent / pre·SENT.';
+  }
+  const parts = [neuTxt, pfTxt, two].filter(Boolean);
+  return parts.length ? 'Quy luật: ' + parts.join(' ') : 'Từ này không thuộc quy luật đuôi/tiền tố nào hay gặp — trọng âm cần học thuộc theo từ điển.';
+}
+
+// Không có IPA: đoán âm tiết nhấn theo đuôi từ
+function guessStress(syls) {
+  const n = syls.length, w = syls.map(sylText).join('').toLowerCase();
+  const self = SELF.find(x => w.endsWith(x.s) && w.length > x.s.length + 1);
+  if (self) return `đuôi <b>-${self.s}</b> tự mang trọng âm → có thể nhấn <b>${esc(cap(syls, n - 1))}</b>.`;
+  const pre = PRE.find(x => w.endsWith(x.s) && w.length > x.s.length + 1);
+  if (pre) { const k = sylAt(syls, w.length - pre.s.length) - 1; if (k >= 0) return `đuôi <b>-${pre.s}</b> kéo trọng âm về âm tiết ngay trước nó → có thể nhấn <b>${esc(cap(syls, k))}</b>.`; }
+  const pf = PREFIX.find(p => sylText(syls[0]).toLowerCase() === p && w.length > p.length + 2);
+  if (pf && n >= 2) return `tiền tố <b>${pf}-</b> thường không nhận nhấn → có thể nhấn <b>${esc(cap(syls, 1))}</b>.`;
+  return '';
+}
+
+// m: chuỗi đánh dấu; stress: âm tiết nhấn (-1 = không rõ); ipa: IPA đã dùng (nếu có); pos: loại từ (noun, verb…)
+export function explainMark(m, { stress = -1, ipa = '', accent = 'us', source = '', pos = [] } = {}) {
   const syls = parseMarking(m), n = syls.length;
   const items = [];
 
@@ -73,8 +141,14 @@ export function explainMark(m, { stress = -1, ipa = '', accent = 'us', source = 
 
   // 2. Trọng âm
   if (n > 1 && stress >= 0)
-    items.push(`<b>Trọng âm:</b> trong IPA${ipa ? ` ${esc(ipa)}` : ''}, dấu ˈ đứng trước âm tiết thứ ${stress + 1} → ${q(sylText(syls[stress]))} đọc nhấn (to, rõ, dài hơn); ${n === 2 ? 'âm tiết còn lại' : 'các âm tiết còn lại'} đọc nhẹ, nguyên âm dễ bị đọc lướt.`);
-  else if (n > 1) items.push('<b>Trọng âm:</b> IPA không cho biết rõ âm tiết nhấn nên chưa đánh dấu ˈ.');
+    items.push(`<b>Trọng âm:</b> trong IPA${ipa ? ` ${esc(ipa)}` : ''}, dấu ˈ đứng trước âm tiết thứ ${stress + 1} → ${q(sylText(syls[stress]))} đọc nhấn (to, rõ, dài hơn); ${n === 2 ? 'âm tiết còn lại' : 'các âm tiết còn lại'} đọc nhẹ, nguyên âm dễ bị đọc lướt.`
+      + (/ˌ/.test(ipa) ? ' Dấu ˌ trong IPA là <b>nhấn phụ</b> (nhẹ hơn nhấn chính) — tiếng Anh tránh hai âm tiết không nhấn liền nhau ở đầu từ dài.' : '')
+      + `<div class="tt-rule">${stressRule(syls, stress, pos)}</div>`);
+  else if (n > 1) {
+    const g = guessStress(syls);
+    items.push('<b>Trọng âm:</b> IPA không cho biết rõ âm tiết nhấn nên chưa đánh dấu ˈ.'
+      + (g ? `<div class="tt-rule">Đoán theo quy luật (chưa chắc chắn, nên kiểm lại với Cambridge): ${g}</div>` : ''));
+  }
   else items.push('<b>Trọng âm:</b> từ một âm tiết nên không cần đánh dấu ˈ.');
 
   // 3. Từng phonogram
