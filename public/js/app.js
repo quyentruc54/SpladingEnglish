@@ -4,6 +4,7 @@ import { settings, progress, save, setBest, resetProgress } from './store.js';
 import * as A from './audio.js';
 import * as API from './api.js';
 import { autoMark } from './phan-am.js';
+import { explainMark } from './giai-thich.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 document.documentElement.style.fontSize = (settings.fontScale || 112.5) + '%';  // cỡ chữ chọn trong Cài đặt
@@ -659,9 +660,10 @@ function showAutoMark(word, phonetics) {
   if (!r) { box.innerHTML = ''; return; }
   const note = !r.auto
     ? 'Từ điển không có IPA nên chỉ gạch phonogram, chưa đánh số âm.'
-    : `Phân âm tự động theo IPA ${esc(r.ipa)}${r.stress >= 0 ? ' · dấu ˈ = âm tiết nhấn' : ''}.`;
+    : `Phân âm tự động theo IPA ${esc(r.ipa)} (Free Dictionary).`;
   box.innerHTML = `${renderMarking(r.m, { accent: settings.accent, stress: r.stress })}
-    <div class="muted small">${note}${r.unsure ? ' <span class="warn">⚠ Có chữ không đọc theo quy luật (từ bất quy tắc / chữ câm) — nên kiểm lại.</span>' : ''}</div>`;
+    ${explainMark(r.m, { stress: r.stress, ipa: r.ipa, accent: settings.accent,
+      source: note + (r.unsure ? ' <span class="warn">⚠ Có chữ không đọc theo quy luật (từ bất quy tắc / chữ câm) — nên kiểm lại.</span>' : '') })}`;
 }
 
 function renderTraTu(word) {
@@ -677,7 +679,8 @@ function renderTraTu(word) {
     <div class="tt-word">${esc(word)}</div>
     <div class="tt-ipa" id="ttIpa"></div>
     <div class="tt-mark" id="ttMark">${mine
-      ? `${renderMarking(mine.m, { accent: settings.accent, stress: stressOf(mine) })}<div class="muted small">Phân âm theo bài <a href="#/bai/${mine.lesson}">${esc(lessonLabel(lessonById(mine.lesson)))}</a> — ${esc(mine.vi)}</div>`
+      ? `${renderMarking(mine.m, { accent: settings.accent, stress: stressOf(mine) })}${explainMark(mine.m, { stress: stressOf(mine), ipa: '/' + (mine[settings.accent] || mine.uk || '').replace(/\./g, '') + '/', accent: settings.accent,
+          source: `Phân âm theo bài <a href="#/bai/${mine.lesson}">${esc(lessonLabel(lessonById(mine.lesson)))}</a> — ${esc(mine.vi)}` })}`
       : '<span class="muted small">Đang phân âm…</span>'}</div>
     <div class="tt-links">
       <a class="btn sm" target="_blank" rel="noopener" href="https://dictionary.cambridge.org/dictionary/english/${cw}">Cambridge Anh–Anh ↗</a>

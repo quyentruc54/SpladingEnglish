@@ -60,7 +60,7 @@ export function parseMarking(m) {
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-const SILENT = ['', 'làm nguyên âm trước đọc âm dài', 'không để từ kết thúc bằng v/u', 'làm c đọc /s/, g đọc /j/', 'mỗi âm tiết phải có nguyên âm', 'e không có nhiệm vụ rõ (loại 5)'];
+export const SILENT = ['', 'làm nguyên âm trước đọc âm dài', 'không để từ kết thúc bằng v/u', 'làm c đọc /s/, g đọc /j/', 'mỗi âm tiết phải có nguyên âm', 'e không có nhiệm vụ rõ (loại 5)'];
 SILENT[9] = 'chữ câm (không đọc)';
 
 // Đánh dấu Spalding: gạch chân phonogram nhiều chữ cái, số âm phía trên, số e câm phía dưới
