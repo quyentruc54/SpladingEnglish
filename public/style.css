@@ -425,3 +425,49 @@ dialog::backdrop { background: rgba(20,30,35,.45); }
 .gc-card .gc-meta { margin: 0; }
 .dn-toc .chip.on { background: var(--brand-2); color: #fff; }
 .gc-pn { display: flex; justify-content: space-between; gap: 1rem; margin: 1.2rem 0; }
+
+/* ===== Tra âm (âm → các cách viết) ===== */
+.ta-q { font: inherit; padding: .45rem .8rem; border: 1px solid var(--line); border-radius: 9px; min-width: 240px; background: var(--card); }
+.ta-group h2 { margin-top: 1.4rem; }
+.ta-scroll { overflow-x: auto; }
+.ta-sum { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-size: .93rem; }
+.ta-sum th { text-align: left; font-size: .82rem; color: var(--muted); font-weight: 600; padding: .45rem .6rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.ta-sum td { padding: .35rem .6rem; border-top: 1px solid var(--line); vertical-align: middle; }
+.ta-sum .num { text-align: center; width: 1%; }
+.ta-row { cursor: pointer; transition: background .12s; }
+.ta-row:hover, .ta-row:focus { background: var(--brand-soft); outline: none; }
+.ta-sum .ta-sp { color: var(--muted); white-space: nowrap; }
+.ta-pg { display: inline-block; font: 600 1.1rem var(--mk-font); color: var(--brand-2); border: 1px solid #9fc7c3; background: #fff; border-radius: 7px; padding: 0 .4rem; margin: .1rem .15rem; }
+.ta-pg.none { color: #a3a8ab; border-style: dashed; }
+.ta-vd { color: var(--muted); font-style: italic; }
+.ta-go { color: var(--muted); font-size: 1.3rem; width: 1%; }
+.ta-ipa { font: 600 1.6rem var(--mk-font); color: var(--brand-2); background: var(--brand-soft); border: 1px solid #9fc7c3; border-radius: 10px; padding: .15rem .7rem; cursor: pointer; white-space: nowrap; }
+.ta-ipa.sm { font-size: 1.2rem; padding: .05rem .5rem; }
+.ta-ipa.big { font-size: 3rem; padding: .4rem 1.1rem; }
+.ta-ipa .ta-play { font-size: .9rem; vertical-align: middle; }
+.ta-ipa.big .ta-play { font-size: 1.2rem; }
+.ta-hero { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: start; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: var(--radius); padding: 1.1rem 1.3rem; }
+.ta-stats { font-size: 1.1rem; margin-bottom: .3rem; }
+.ta-bars { margin-top: .8rem; display: grid; gap: .3rem; max-width: 460px; }
+.ta-bar { display: grid; grid-template-columns: 3.5rem 1fr 2rem; align-items: center; gap: .5rem; font-size: .9rem; }
+.ta-bar-l { font: 600 1.05rem var(--mk-font); color: var(--brand-2); }
+.ta-bar-t { height: 10px; background: #eeede7; border-radius: 99px; overflow: hidden; }
+.ta-bar-t span { display: block; height: 100%; min-width: 3px; background: var(--brand); border-radius: 99px; }
+.ta-bar-n { color: var(--muted); text-align: right; }
+.ta-tab { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.ta-tab th { text-align: left; vertical-align: top; width: 1%; white-space: nowrap; padding: .55rem .9rem; border-top: 1px solid var(--line); }
+.ta-tab th a { font: 600 1.45rem var(--mk-font); text-decoration: none; }
+.ta-tab td { vertical-align: top; padding: .55rem .5rem; border-top: 1px solid var(--line); }
+.ta-tab .ta-kw { width: 1%; min-width: 11rem; }
+.ta-khac { margin-top: .35rem; }
+.ta-khac .chip { font-family: var(--mk-font); background: var(--brand-soft); color: var(--brand-2); }
+.ta-w { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 0 .45rem; margin: .15rem; cursor: pointer; }
+.ta-w:hover { background: #f4f3ee; }
+.ta-w .mk { font-size: 1.15rem; padding-top: .4em; padding-bottom: .15em; }
+@media (max-width: 700px) {
+  .ta-q { min-width: 0; width: 100%; }
+  .ta-sum .ta-vd, .ta-sum th:nth-child(6), .ta-sum .ta-sp, .ta-sum th:nth-child(2) { display: none; }
+  .ta-hero { grid-template-columns: 1fr; }
+  .ta-tab tr { display: grid; grid-template-columns: auto 1fr; }
+  .ta-tab .ta-words { grid-column: 1 / -1; border-top: 0; padding-top: 0; }
+}

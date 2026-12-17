@@ -65,13 +65,13 @@ SILENT[9] = 'chữ câm (không đọc)';
 
 // Đánh dấu Spalding: gạch chân phonogram nhiều chữ cái, số âm phía trên, số e câm phía dưới
 // stress = số thứ tự âm tiết nhấn chính (tính từ 0) → có dấu ˈ phía trước
-export function renderMarking(m, { highlight, accent = 'us', stress = -1 } = {}) {
+export function renderMarking(m, { highlight, hlSound = 0, accent = 'us', stress = -1 } = {}) {
   return '<span class="mk">' + parseMarking(m).map((syl, k) => `<span class="syl${k === stress ? ' stress" title="Âm tiết được nhấn' : ''}">` + syl.map(t => {
     const p = D.pgMap.get(t.pg);
     const cls = ['pg'];
     if (t.letters.length > 1) cls.push('multi');
     if (t.silent) cls.push('silent');
-    if (highlight && t.pg === highlight) cls.push('hl');
+    if (highlight && t.pg === highlight && (!hlSound || t.sound === hlSound)) cls.push('hl');
     let title = '';
     if (t.silent === 9) title = `${t.letters}: ${SILENT[9]}`;
     else if (t.silent) title = `e câm loại ${t.silent}: ${SILENT[t.silent]}`;

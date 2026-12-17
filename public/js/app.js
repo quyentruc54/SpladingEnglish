@@ -1,5 +1,5 @@
 // Ứng dụng chính: điều hướng và các màn hình
-import { D, loadData, lessonById, wordsOf, renderMarking, miniMd, esc } from './data.js';
+import { D, loadData, lessonById, wordsOf, renderMarking, parseMarking, miniMd, esc } from './data.js';
 import { settings, progress, save, setBest, resetProgress } from './store.js';
 import * as A from './audio.js';
 import * as API from './api.js';
@@ -41,6 +41,7 @@ const routes = [
   [/^bang$/, viewTable],
   [/^quy-tac$/, viewRules],
   [/^khi-nao$/, viewKhiNao],
+  [/^tra-am(?:\/(.+))?$/, viewTraAm],
   [/^tra-tu(?:\/(.*))?$/, viewTraTu],
   [/^doc-noi(?:\/([\w-]+))?$/, viewDocNoi],
   [/^ghi-chu(?:\/([\w-]+))?$/, viewGhiChu],
@@ -51,7 +52,7 @@ const routes = [
 
 function route() {
   A.stopAll(); playToken++;
-  app.onclick = null;
+  app.onclick = null; app.onkeydown = null;
   if (dlg.open) dlg.close();
   const h = location.hash.replace(/^#\/?/, '');
   for (const [re, fn] of routes) {
@@ -488,6 +489,150 @@ function viewKhiNao() {
     }).join('')}</tbody></table>`;
   }).join('')}
   <p class="note ghichu">Nội dung do Claude soạn theo kiến thức phonics phổ biến, chưa đối chiếu với WRTR — chờ giáo viên kiểm tra. Sửa trong <code>noidung/khi-nao.json</code>.</p>`;
+}
+
+// ================= Tra âm: âm → các cách viết (đảo ngược bảng phonogram) =================
+// Tự tính từ noidung/phonograms.json + words.json, theo giọng đang chọn (UK/US)
+const CUM_AM = new Set(['kw', 'ks', 'ɪd', 'ɡw', 'ʌf', 'ɒf', 'ɑːf', 'juː', 'wɜː', 'wɝː']);
+const NHOM_AM = [
+  { id: 'nguyen-am', ten: 'Nguyên âm', en: 'Vowels' },
+  { id: 'phu-am', ten: 'Phụ âm', en: 'Consonants' },
+  { id: 'cum', ten: 'Cụm âm', en: 'Sound clusters' },
+];
+const nhomAm = ipa => CUM_AM.has(ipa) ? 'cum' : /^[æɑɒeɪiəʊuʌɔɜɝaoɚ]/.test(ipa) ? 'nguyen-am' : 'phu-am';
+
+function buildTraAm() {
+  const acc = settings.accent;
+  // Từ dùng phonogram pg với âm thứ i: "pg|i" → [từ]
+  const use = new Map();
+  for (const list of Object.values(D.words)) for (const w of list)
+    for (const syl of parseMarking(w.m)) for (const t of syl) {
+      if (t.silent || !t.sound) continue;
+      const k = t.pg + '|' + t.sound;
+      if (!use.has(k)) use.set(k, []);
+      if (!use.get(k).includes(w)) use.get(k).push(w);
+    }
+  const map = new Map();
+  D.pg.forEach(p => p.sounds.forEach((s, i) => {
+    const ipa = s[acc];
+    if (!map.has(ipa)) map.set(ipa, { ipa, nhom: nhomAm(ipa), cach: [] });
+    map.get(ipa).cach.push({ p, i, s, words: use.get(p.pg + '|' + (i + 1)) || [] });
+  }));
+  const all = [...map.values()];
+  all.forEach(a => a.cach.sort((x, y) => y.words.length - x.words.length));
+  return all.sort((a, b) => b.cach.length - a.cach.length || a.ipa.localeCompare(b.ipa));
+}
+
+const amHref = ipa => '#/tra-am/' + encodeURIComponent(ipa);
+const amWords = a => [...new Set(a.cach.flatMap(c => c.words))];
+async function playAm(c) { playToken++; A.stopAll(); try { await playSound(c.p, c.i); } catch (err) { console.warn(err); } }
+
+function viewTraAm(key) {
+  if (key != null) return viewTraAmChiTiet(decodeURIComponent(key));
+  const all = buildTraAm();
+  const acc = settings.accent;
+  const nWords = new Set(all.flatMap(amWords)).size;
+  const row = (a, k) => {
+    const ws = amWords(a);
+    return `
+    <tr class="ta-row" data-k="${k}" data-q="${esc([a.ipa, ...a.cach.flatMap(c => [c.p.pg, c.s.sp, c.s.kw])].join(' ').toLowerCase())}" tabindex="0" title="Xem chi tiết âm /${esc(a.ipa)}/">
+      <td><button class="ta-ipa sm" data-act="am" data-k="${k}" title="Nghe âm /${esc(a.ipa)}/">/${esc(a.ipa)}/ <span class="ta-play">▶</span></button></td>
+      <td class="ta-sp">${[...new Set(a.cach.map(c => '/' + c.s.sp + '/'))].map(esc).join(' ')}</td>
+      <td class="ta-pgs">${a.cach.map(c => `<span class="ta-pg${c.words.length ? '' : ' none'}" title="«${esc(c.p.pg)}» âm ${c.i + 1} · ${c.words.length} từ · từ khóa ${esc(c.s.kw)}">${esc(c.p.pg)}</span>`).join('')}</td>
+      <td class="num">${a.cach.length}</td>
+      <td class="num">${ws.length}</td>
+      <td class="ta-vd">${a.cach.map(c => esc(c.s.kw)).slice(0, 4).join(', ')}</td>
+      <td class="ta-go">›</td>
+    </tr>`;
+  };
+  app.innerHTML = `
+  <div class="sec-head"><h1>${bi('Tra âm', 'Sound → spellings')}</h1>
+    <input type="search" id="taQ" class="ta-q" placeholder="Lọc: /eɪ/, ough, ay, steak…" autocomplete="off"></div>
+  <p class="muted">Đảo ngược bảng 70 phonogram: mỗi âm (IPA ${acc === 'uk' ? 'Anh–Anh' : 'Anh–Mỹ'}) được viết bằng những phonogram nào.
+    70 phonogram cho <b>${all.length} âm</b>; ${nWords} từ trong bài học. Bấm vào một dòng để xem chi tiết. Đổi giọng US/UK ở thanh bên để xem cách gộp theo giọng kia.</p>
+  ${NHOM_AM.map(g => {
+    const list = all.map((a, k) => [a, k]).filter(([a]) => a.nhom === g.id);
+    return `<div class="ta-group">
+      <h2>${bi(`${g.ten} (${list.length})`, g.en)}</h2>
+      <div class="ta-scroll"><table class="ta-sum">
+        <thead><tr><th>Âm</th><th>Spalding</th><th>Cách viết <span class="muted small">(nhiều từ → ít từ)</span></th><th class="num">Số cách</th><th class="num">Số từ</th><th>Từ khóa</th><th></th></tr></thead>
+        <tbody>${list.map(([a, k]) => row(a, k)).join('')}</tbody>
+      </table></div></div>`;
+  }).join('')}
+  <p class="muted small" id="taNone" hidden>Không có âm nào khớp.</p>`;
+
+  $('#taQ').oninput = e => {
+    const q = e.target.value.trim().toLowerCase().replace(/^\/|\/$/g, '');
+    app.querySelectorAll('.ta-row').forEach(r => r.hidden = !!q && !r.dataset.q.split(' ').some(x => x.includes(q)));
+    app.querySelectorAll('.ta-group').forEach(g => g.hidden = !g.querySelector('.ta-row:not([hidden])'));
+    $('#taNone').hidden = !!app.querySelector('.ta-row:not([hidden])');
+  };
+  const open = r => { location.hash = amHref(all[r.dataset.k].ipa); };
+  app.onclick = e => {
+    const b = e.target.closest('button[data-act="am"]');
+    if (b) { e.stopPropagation(); playAm(all[b.dataset.k].cach[0]); return; }
+    const r = e.target.closest('.ta-row'); if (r) open(r);
+  };
+  app.onkeydown = e => { const r = e.target.closest?.('.ta-row'); if (r && e.key === 'Enter') open(r); };
+}
+
+function viewTraAmChiTiet(ipa) {
+  const all = buildTraAm();
+  const acc = settings.accent, other = acc === 'uk' ? 'us' : 'uk';
+  let k = all.findIndex(a => a.ipa === ipa);
+  if (k < 0) {  // vừa đổi giọng: tìm âm tương ứng ở giọng kia
+    const s = D.pg.flatMap(p => p.sounds).find(s => s[other] === ipa);
+    if (s) { k = all.findIndex(a => a.ipa === s[acc]); if (k >= 0) history.replaceState(null, '', amHref(all[k].ipa)); }
+  }
+  if (k < 0) { app.innerHTML = `<div class="panel">Không có âm /${esc(ipa)}/. <a href="#/tra-am">Về bảng tra âm</a></div>`; return; }
+  const a = all[k], prev = all[k - 1], next = all[k + 1];
+  const g = NHOM_AM.find(g => g.id === a.nhom);
+  const ws = amWords(a);
+  const maxW = Math.max(1, ...a.cach.map(c => c.words.length));
+  // Các âm khác mà cùng phonogram đó còn đọc
+  const khac = c => c.p.sounds.map((s, i) => ({ s, i })).filter(x => x.i !== c.i && x.s[acc] !== a.ipa);
+  const otherIpa = [...new Set(a.cach.map(c => c.s[other]))].filter(x => x !== a.ipa);
+  app.innerHTML = `
+  <nav class="crumbs"><a href="#/tra-am">Tra âm</a> › ${esc(g.ten)} › /${esc(a.ipa)}/</nav>
+  <section class="ta-hero">
+    <button class="ta-ipa big" data-act="am" title="Nghe âm /${esc(a.ipa)}/">/${esc(a.ipa)}/ <span class="ta-play">▶</span></button>
+    <div>
+      <div class="ta-stats"><b>${a.cach.length}</b> cách viết · <b>${ws.length}</b> từ trong bài học · ${esc(g.ten)}</div>
+      <div class="muted">Ký hiệu Spalding: ${[...new Set(a.cach.map(c => '/' + c.s.sp + '/'))].map(esc).join(' ')}
+        · Giọng ${other === 'uk' ? 'Anh–Anh' : 'Anh–Mỹ'}: ${(otherIpa.length ? otherIpa : [a.ipa]).map(x => `<a href="#/tra-am/${encodeURIComponent(x)}" data-other="1">/${esc(x)}/</a>`).join(' ')}</div>
+      <div class="ta-bars">${a.cach.map(c => `
+        <div class="ta-bar"><span class="ta-bar-l">${esc(c.p.pg)}</span><span class="ta-bar-t"><span style="width:${(c.words.length / maxW * 100).toFixed(0)}%"></span></span><span class="ta-bar-n">${c.words.length}</span></div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <h2>${bi('Các cách viết', 'Spellings')}</h2>
+  <table class="ta-tab ta-card-tab"><tbody>${a.cach.map((c, j) => `
+    <tr>
+      <th><a href="#/bai/P${c.p.n}" title="Bài phonogram «${esc(c.p.pg)}» — số ${c.p.n} theo Spalding">${esc(c.p.pg)}</a>
+        <div class="muted small">âm ${c.i + 1} · P${c.p.n}</div></th>
+      <td class="ta-kw"><button class="ic" data-act="pgam" data-j="${j}" title="Nghe âm ${c.i + 1} của «${esc(c.p.pg)}»">▶ Âm</button>
+        <button class="ic" data-w="${esc(c.s.kw)}" title="Nghe từ khóa">▶ ${esc(c.s.kw)}</button>
+        ${khac(c).length ? `<div class="small muted ta-khac">«${esc(c.p.pg)}» còn đọc: ${khac(c).map(x => `<a class="chip" href="${amHref(x.s[acc])}">/${esc(x.s[acc])}/</a>`).join('')}</div>` : ''}</td>
+      <td class="ta-words">${c.words.length ? c.words.map(w => `<button class="ta-w" data-w="${esc(w.w)}" title="Nghe “${esc(w.w)}” · /${esc(w[acc])}/ · ${esc(w.vi || '')}">${renderMarking(w.m, { highlight: c.p.pg, hlSound: c.i + 1, accent: acc })}</button>`).join('')
+        : '<span class="muted small">Chưa có từ nào trong bài học dùng cách viết này.</span>'}</td>
+    </tr>`).join('')}
+  </tbody></table>
+  ${D.khiNao.pg && a.cach.some(c => D.khiNao.pg[c.p.pg]) ? `<p class="muted small">Muốn biết khi nào một phonogram đọc âm nào: <a href="#/khi-nao">Đọc âm nào? →</a></p>` : ''}
+  <div class="gc-pn">
+    ${prev ? `<a class="btn" href="${amHref(prev.ipa)}">‹ /${esc(prev.ipa)}/</a>` : '<span></span>'}
+    <a class="btn" href="#/tra-am">Bảng tóm tắt</a>
+    ${next ? `<a class="btn" href="${amHref(next.ipa)}">/${esc(next.ipa)}/ ›</a>` : '<span></span>'}
+  </div>`;
+
+  app.onclick = e => {
+    const o = e.target.closest('[data-other]');
+    if (o) { e.preventDefault(); settings.accent = other; save(); renderAccent(); location.hash = o.getAttribute('href'); route(); return; }
+    const w = e.target.closest('[data-w]');
+    if (w) { A.stopAll(); A.playWord(w.dataset.w); return; }
+    const b = e.target.closest('button[data-act]'); if (!b) return;
+    playAm(a.cach[b.dataset.act === 'pgam' ? +b.dataset.j : 0]);
+  };
 }
 
 // ================= Đuôi -s/-es, -ed và nối âm =================
