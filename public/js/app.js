@@ -5,6 +5,7 @@ import * as A from './audio.js';
 import * as API from './api.js';
 import { autoMark } from './phan-am.js';
 import { explainMark } from './giai-thich.js';
+import { initBaiTap, viewBaiTap } from './bai-tap.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 document.documentElement.style.fontSize = (settings.fontScale || 112.5) + '%';  // cỡ chữ chọn trong Cài đặt
@@ -46,6 +47,7 @@ const routes = [
   [/^doc-noi(?:\/([\w-]+))?$/, viewDocNoi],
   [/^ghi-chu(?:\/([\w-]+))?$/, viewGhiChu],
   [/^on-tap$/, viewReview],
+  [/^bai-tap(?:\/(\w+)\/([\w-]+))?$/, viewBaiTap],
   [/^chinh-ta\/([A-Za-z0-9]+)$/, viewDictation],
   [/^cai-dat$/, viewSettings],
 ];
@@ -59,7 +61,7 @@ function route() {
     const m = re.exec(h);
     if (m) {
       fn(...m.slice(1));
-      const sec = /^(bai|chinh-ta)/.test(h) ? '' : h.split('/')[0];
+      const sec = /^(bai\/|chinh-ta\/)/.test(h) ? '' : h.split('/')[0];
       document.querySelectorAll('.nav a:not(.nav-sub a)').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#/' + sec));
       document.querySelectorAll('.nav-sub a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#/' + h));
       window.scrollTo(0, 0);
@@ -1114,6 +1116,7 @@ $('#acc').onclick = e => {
   }
   if (!(window.SpeechRecognition || window.webkitSpeechRecognition))
     $('#envWarn').innerHTML = 'Trình duyệt này không có nhận dạng giọng nói — hãy dùng <b>Chrome</b> hoặc <b>Edge</b> để chấm phát âm.';
+  initBaiTap({ app, $, bi, shuffle, playSound, sayAll, stop: () => { playToken++; A.stopAll(); } });
   renderNavNotes();
   renderAccent();
   window.addEventListener('hashchange', route);

@@ -17,6 +17,7 @@ export const progress = load('spd.progress', {
   best: {},     // { 'w:apple': 86, 's:apple': 72 }
   review: {},   // { a: { ok: 3, bad: 1 } } — ôn thẻ phonogram
   last: null,   // id bài gần nhất
+  bt: { pg: {}, best: {} },  // bài tập phonogram: { pg: { a: { ok, bad, box } }, best: { 'ghep-am': 23 } }
 });
 
 export function save() {
@@ -29,7 +30,7 @@ export function setBest(key, score) {
 }
 
 export function resetProgress() {
-  progress.done = {}; progress.best = {}; progress.review = {}; progress.last = null; save();
+  progress.done = {}; progress.best = {}; progress.review = {}; progress.bt = { pg: {}, best: {} }; progress.last = null; save();
 }
 
 // Đã bỏ Azure (2026-12-11): xoá khóa cũ nếu còn lưu trong trình duyệt
