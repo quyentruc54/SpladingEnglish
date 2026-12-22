@@ -1,4 +1,4 @@
-// Bài tập kiểm tra 70 phonogram — 5 dạng, có theo dõi phonogram yếu (hộp Leitner 0–5, lưu trong progress.bt)
+// Bài tập kiểm tra các phonogram (70 Spalding + bổ sung) — 5 dạng, có theo dõi phonogram yếu (hộp Leitner 0–5, lưu trong progress.bt)
 import { D, parseMarking, renderMarking, esc } from './data.js';
 import { settings, progress, save } from './store.js';
 import * as A from './audio.js';
@@ -64,8 +64,8 @@ function scopes() {
   const learned = D.pg.filter(p => progress.done['P' + p.n]);
   if (learned.length) out.push({ id: 'hoc', ten: 'Phonogram đã học', pg: learned });
   if (D.loTrinh?.nhom) D.loTrinh.nhom.forEach(g => out.push({ id: g.id, ten: g.ten, pg: g.pg.map(k => D.pgMap.get(k)) }));
-  else [[1, 26], [27, 54], [55, 70]].forEach(([a, b]) => out.push({ id: `${a}-${b}`, ten: `Phonogram ${a}–${b}`, pg: D.pg.slice(a - 1, b) }));
-  out.push({ id: 'all', ten: 'Cả 70 phonogram', pg: D.pg });
+  else [[1, 26], [27, 54], [55, D.pg.length]].forEach(([a, b]) => out.push({ id: `${a}-${b}`, ten: `Phonogram ${a}–${b}`, pg: D.pg.slice(a - 1, b) }));
+  out.push({ id: 'all', ten: `Cả ${D.pg.length} phonogram`, pg: D.pg });
   const weak = D.pg.filter(p => isWeak(p.pg));
   if (weak.length) out.push({ id: 'yeu', ten: 'Phonogram yếu', pg: weak });
   return out;
@@ -103,7 +103,7 @@ function menu() {
       <button class="btn primary" data-go="${d.id}">Bắt đầu</button>
     </div>`).join('')}</div>
   <div class="panel">
-    <h2>${X.bi('Mức độ thuộc 70 phonogram', 'Mastery')}</h2>
+    <h2>${X.bi(`Mức độ thuộc ${D.pg.length} phonogram`, 'Mastery')}</h2>
     <div class="bt-legend small"><span class="lv thuoc">Đã thuộc ${count('thuoc')}</span><span class="lv vua">Đang nhớ ${count('vua')}</span><span class="lv yeu">Yếu ${count('yeu')}</span><span class="lv chua">Chưa làm ${count('chua')}</span></div>
     <div class="bt-mastery">${D.pg.map(p => {
       const r = s.pg[p.pg];

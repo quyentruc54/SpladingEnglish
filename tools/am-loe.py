@@ -38,6 +38,8 @@ MAP = {
     'aʊ': ('ow', 0), 'ɔːr': ('or', 0), 'tʃ': ('tch', 0), 'ɑːr': ('ar', 0), 'ɔɪ': ('oi', 0), 'ɝː': ('er', 0),
     'wɝː': ('wor', 0), 'ŋ': ('ng', 0), 'ɪd': ('ed', 0), 'ɡw': ('gu', 1), 'ʌf': ('ough', 4), 'ɑːf': ('ough', 5),
     'ʒ': ('si', 1),
+    # phonogram bổ sung (71–75)
+    'æf': ('augh', 1), 'siː': ('cei', 0), 'ɪz': ('es', 0),
 }
 PAD, FADE_IN, FADE_OUT = 0.06, 0.01, 0.03
 HOP, MAX_EXT_IN, MAX_EXT_OUT = 0.01, 0.1, 0.3

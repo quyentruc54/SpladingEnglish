@@ -169,5 +169,26 @@
    "w",
    "ɜː"
   ]
+ },
+ "siː": {
+  "file": "rieng/ghep-see.ogg",
+  "ghep": [
+   "s",
+   "iː"
+  ]
+ },
+ "ɪz": {
+  "file": "rieng/ghep-iz.ogg",
+  "ghep": [
+   "ɪ",
+   "z"
+  ]
+ },
+ "æf": {
+  "file": "rieng/ghep-af.ogg",
+  "ghep": [
+   "æ",
+   "f"
+  ]
  }
 }

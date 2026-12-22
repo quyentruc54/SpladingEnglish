@@ -34,7 +34,7 @@ export async function loadData() {
     const list = loTrinh.nhom.flatMap(g => g.pg.map(k => ({ p: D.pgMap.get(k), g })));
     const ok = list.every(x => x.p) && new Set(list.map(x => x.p.n)).size === pg.length && list.length === pg.length;
     if (ok) { order = list; D.loTrinh = loTrinh; }
-    else console.warn('noidung/lo-trinh.json không đủ 70 phonogram, mỗi cái một lần — dùng thứ tự Spalding gốc.');
+    else console.warn(`noidung/lo-trinh.json không đủ ${pg.length} phonogram, mỗi cái một lần — dùng thứ tự gốc.`);
   }
   const pos = new Map(order.map((x, i) => [x.p.pg, i]));
   const afterIdx = r => {

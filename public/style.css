@@ -168,6 +168,7 @@ main { max-width: 1260px; margin: 0 auto; padding: 1.6rem 1.8rem; }
   --g-cons-bg:  #bfdbfe; --g-cons-bd:  #3b82f6; --g-cons-ink:  #1e3a8a;   /* phụ âm đơn: xanh dương */
   --g-vteam-bg: #fde68a; --g-vteam-bd: #d97706; --g-vteam-ink: #78350f;   /* nguyên âm ghép: vàng cam */
   --g-cteam-bg: #ddd6fe; --g-cteam-bd: #7c3aed; --g-cteam-ink: #4c1d95;   /* phụ âm ghép: tím */
+  --g-extra-bg: #bbf7d0; --g-extra-bd: #16a34a; --g-extra-ink: #14532d;   /* bổ sung Logic of English: xanh lá */
   --g-rule-bg:  #e2e8f0; --g-rule-bd:  #64748b; --g-rule-ink:  #1e293b;   /* quy tắc: xám đá */
 }
 .rm-sec { margin: 1.4rem 0 .4rem; }
@@ -179,6 +180,7 @@ main { max-width: 1260px; margin: 0 auto; padding: 1.6rem 1.8rem; }
 .g-cons  { --bg2: var(--g-cons-bg);  --bd: var(--g-cons-bd);  --ink2: var(--g-cons-ink); }
 .g-vteam { --bg2: var(--g-vteam-bg); --bd: var(--g-vteam-bd); --ink2: var(--g-vteam-ink); }
 .g-cteam { --bg2: var(--g-cteam-bg); --bd: var(--g-cteam-bd); --ink2: var(--g-cteam-ink); }
+.g-extra { --bg2: var(--g-extra-bg); --bd: var(--g-extra-bd); --ink2: var(--g-extra-ink); }
 .tile.p[class*=" g-"] { background: var(--bg2); border: 1.5px solid var(--bd); }
 .tile.p[class*=" g-"] .pgbig { color: var(--ink2); font-weight: 700; }
 .tile.p[class*=" g-"] .no, .tile.p[class*=" g-"] .cap { color: var(--ink2); opacity: .85; }
@@ -191,6 +193,7 @@ main { max-width: 1260px; margin: 0 auto; padding: 1.6rem 1.8rem; }
 .tile-dot.g-cons  { background: var(--g-cons-bg);  border: 1.5px solid var(--g-cons-bd); }
 .tile-dot.g-vteam { background: var(--g-vteam-bg); border: 1.5px solid var(--g-vteam-bd); }
 .tile-dot.g-cteam { background: var(--g-cteam-bg); border: 1.5px solid var(--g-cteam-bd); }
+.tile-dot.g-extra { background: var(--g-extra-bg); border: 1.5px solid var(--g-extra-bd); }
 .tile-dot.r { background: var(--g-rule-bg); border: 1.5px dashed var(--g-rule-bd); }
 
 /* ---------- Khi nào đọc âm nào ---------- */

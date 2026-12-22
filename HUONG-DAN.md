@@ -114,7 +114,7 @@ cp -r ~/storage/downloads/SpladingEnghish/. ~/SpladingEnghish/
 | **Đọc âm nào?** | 24 phonogram nhiều âm: khi nào đọc âm nào, chia 3 mức (do quy tắc / có xu hướng / phải thuộc), kèm 4 nguyên tắc chung cho nguyên âm. Mỗi bài phonogram nhiều âm cũng có khối "Khi nào đọc âm nào?" |
 | **Đuôi & nối âm** | Cách đọc đuôi -s/-es (/ɪz/, /s/, /z/), đuôi -ed (/ɪd/, /t/, /d/) và 8 kiểu nối âm khi nói. Bấm vào ví dụ để nghe. Bài phonogram «s», «ed» và quy tắc 28 có liên kết sang |
 | **Ghi chú** | Các chủ điểm ghi chú (ví dụ: /iː/, /ɪ/ và /i/ khác nhau thế nào). Bấm vào từ ví dụ để nghe. Thêm chủ điểm mới trong `noidung/ghi-chu.json` (cú pháp ghi ở đầu file), hoặc nhờ Claude thêm |
-| **Bảng phonogram** | Bảng 70 thẻ: bấm để nghe, có chế độ ẩn âm để tự kiểm tra |
+| **Bảng phonogram** | Bảng 75 thẻ (70 Spalding + 5 bổ sung từ Logic of English): bấm để nghe, có chế độ ẩn âm để tự kiểm tra |
 | **Ôn tập** | Ôn thẻ phonogram kiểu Spalding và chính tả (nghe từ, nghe câu, nghe lại từ, rồi gõ) |
 | **Cài đặt** | Giọng US/UK, chọn giọng máy, tốc độ, cỡ chữ, chế độ giáo viên, xuất/nhập tiến độ |
 
@@ -155,8 +155,8 @@ Toàn bộ nội dung nằm trong thư mục `noidung/` và có thể sửa mà 
 
 | File | Nội dung |
 |---|---|
-| `noidung/phonograms.json` | 70 phonogram: các âm (Spalding, IPA UK, IPA US, từ khóa), ghi chú đã sửa (`doi`), ghi chú cần kiểm (`kiem`) |
-| `noidung/lo-trinh.json` | Thứ tự phonogram trên Lộ trình, chia nhóm (tên, màu, danh sách phonogram). Phải đủ 70 phonogram, mỗi cái một lần; đổi thứ tự trong `pg` là lộ trình đổi theo |
+| `noidung/phonograms.json` | 70 phonogram Spalding, rồi 5 phonogram bổ sung từ Logic of English (augh, bu, cei, es, tch; có `"bs":"loe"`): các âm (Spalding, IPA UK, IPA US, từ khóa), ghi chú đã sửa (`doi`), ghi chú cần kiểm (`kiem`), ghi chú khác Spalding (`loe`). Phonogram bổ sung không dùng khi tự phân âm từ mới; từ cũ vẫn đánh dấu theo Spalding |
+| `noidung/lo-trinh.json` | Thứ tự phonogram trên Lộ trình, chia nhóm (tên, màu, danh sách phonogram). Phải đủ mọi phonogram (75), mỗi cái một lần; đổi thứ tự trong `pg` là lộ trình đổi theo |
 | `noidung/khi-nao.json` | Khi nào đọc âm nào: mỗi phonogram nhiều âm có `muc` (mức chắc chắn), `qt` (số quy tắc), `am` (một dòng cho mỗi âm, đúng thứ tự âm), `ghiChu` |
 | `noidung/doc-noi.json` | Đuôi -s/-es, -ed, nối âm: mỗi phần có `nhom` (trường hợp, `khiNao`, `viDu` với `t` = chữ, `d` = cách đọc gợi ý) và `luuY` |
 | `noidung/rules.json` | 29 quy tắc: tiếng Anh, tiếng Việt, vị trí trong lộ trình (`after` = đứng sau phonogram số mấy) |

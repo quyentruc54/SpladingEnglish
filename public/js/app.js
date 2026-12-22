@@ -84,7 +84,7 @@ function viewHome() {
   <section class="hero">
     <div>
       <h1>${bi('Lộ trình Spalding', 'Spalding roadmap')}</h1>
-      <p class="muted">70 phonogram xếp theo nhóm: nguyên âm đơn, phụ âm đơn, nguyên âm ghép, phụ âm ghép — âm gần giống nhau đứng cạnh nhau. 29 quy tắc chính tả xen giữa, mỗi quy tắc ngay sau phonogram liên quan cuối cùng.</p>
+      <p class="muted">70 phonogram Spalding xếp theo nhóm: nguyên âm đơn, phụ âm đơn, nguyên âm ghép, phụ âm ghép — âm gần giống nhau đứng cạnh nhau. 29 quy tắc chính tả xen giữa, mỗi quy tắc ngay sau phonogram liên quan cuối cùng.${D.pg.length > 70 ? ` Cuối lộ trình: ${D.pg.length - 70} phonogram bổ sung từ bảng Logic of English.` : ''}</p>
     </div>
     <div class="progress-box">
       <div class="big">${done}<small>/${total} bài</small></div>
@@ -161,7 +161,7 @@ function phonogramSection(l) {
   const related = D.rules.filter(r => r.pg.includes(p.pg));
   return `
   <section class="pg-hero">
-    <div class="pg-card"><div class="pg-letters">${esc(p.pg)}</div><div class="pg-num">${l.group ? esc(l.group.ten) : p.n + ' / 70'}</div></div>
+    <div class="pg-card"><div class="pg-letters">${esc(p.pg)}</div><div class="pg-num">${l.group ? esc(l.group.ten) : p.n + ' / ' + D.pg.length}</div></div>
     <div class="pg-info">
       <div class="sec-head">
         <h1>${bi(`Phonogram «${esc(p.pg)}»`, `${p.sounds.length} sound${p.sounds.length > 1 ? 's' : ''}`)}</h1>
@@ -431,10 +431,10 @@ function openPractice({ text, ipa, mark, key, ref }) {
   }
 }
 
-// ================= Bảng 70 phonogram =================
+// ================= Bảng phonogram (70 Spalding + bổ sung) =================
 function viewTable() {
   app.innerHTML = `
-  <div class="sec-head"><h1>${bi('Bảng 70 phonogram', '70 phonograms')}</h1>
+  <div class="sec-head"><h1>${bi(`Bảng ${D.pg.length} phonogram`, `${D.pg.length} phonograms`)}</h1>
     <label class="toggle"><input type="checkbox" id="hideS"> ${bi('Ẩn âm để tự kiểm tra', 'Hide sounds')}</label></div>
   <div class="pg-grid" id="grid">${D.pg.map(p => `
     <div class="pgc ${progress.done['P' + p.n] ? 'done' : ''}" data-n="${p.n}" tabindex="0">
@@ -505,7 +505,7 @@ function viewKhiNao() {
 
 // ================= Tra âm: âm → các cách viết (đảo ngược bảng phonogram) =================
 // Tự tính từ noidung/phonograms.json + words.json, theo giọng đang chọn (UK/US)
-const CUM_AM = new Set(['kw', 'ks', 'ɪd', 'ɡw', 'ʌf', 'ɒf', 'ɑːf', 'juː', 'wɜː', 'wɝː']);
+const CUM_AM = new Set(['kw', 'ks', 'ɪd', 'ɡw', 'ʌf', 'ɒf', 'ɑːf', 'juː', 'wɜː', 'wɝː', 'æf', 'siː', 'ɪz']);
 const NHOM_AM = [
   { id: 'nguyen-am', ten: 'Nguyên âm', en: 'Vowels' },
   { id: 'phu-am', ten: 'Phụ âm', en: 'Consonants' },
@@ -560,8 +560,8 @@ function viewTraAm(key) {
   app.innerHTML = `
   <div class="sec-head"><h1>${bi('Tra âm', 'Sound → spellings')}</h1>
     <input type="search" id="taQ" class="ta-q" placeholder="Lọc: /eɪ/, ough, ay, steak…" autocomplete="off"></div>
-  <p class="muted">Đảo ngược bảng 70 phonogram: mỗi âm (IPA ${acc === 'uk' ? 'Anh–Anh' : 'Anh–Mỹ'}) được viết bằng những phonogram nào.
-    70 phonogram cho <b>${all.length} âm</b>; ${nWords} từ trong bài học. Bấm vào một dòng để xem chi tiết. Đổi giọng US/UK ở thanh bên để xem cách gộp theo giọng kia.</p>
+  <p class="muted">Đảo ngược bảng ${D.pg.length} phonogram: mỗi âm (IPA ${acc === 'uk' ? 'Anh–Anh' : 'Anh–Mỹ'}) được viết bằng những phonogram nào.
+    ${D.pg.length} phonogram cho <b>${all.length} âm</b>; ${nWords} từ trong bài học. Bấm vào một dòng để xem chi tiết. Đổi giọng US/UK ở thanh bên để xem cách gộp theo giọng kia.</p>
   ${NHOM_AM.map(g => {
     const list = all.map((a, k) => [a, k]).filter(([a]) => a.nhom === g.id);
     return `<div class="ta-group">
@@ -935,7 +935,7 @@ function viewReview() {
       <h2>${bi('Thẻ phonogram', 'Phonogram flashcards')}</h2>
       <p class="muted ghichu">Như ôn thẻ Spalding: nhìn phonogram, đọc to tất cả các âm theo đúng thứ tự, rồi lật thẻ để nghe và tự chấm.</p>
       <div class="opts"><label><input type="radio" name="fs" value="done" ${learnedP.length ? 'checked' : 'disabled'}> Phonogram đã học (${learnedP.length})</label>
-        <label><input type="radio" name="fs" value="all" ${learnedP.length ? '' : 'checked'}> Cả 70 phonogram</label></div>
+        <label><input type="radio" name="fs" value="all" ${learnedP.length ? '' : 'checked'}> Cả ${D.pg.length} phonogram</label></div>
       <button class="btn primary" id="fcStart">Bắt đầu</button>
     </div>
     <div class="panel">

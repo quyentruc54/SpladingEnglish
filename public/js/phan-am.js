@@ -41,9 +41,10 @@ function candidates() {
   if (CAND) return CAND;
   CAND = new Map();
   // cách đọc hay gặp mà bảng phonogram không ghi (số âm phải là âm có thật của phonogram đó)
-  const extra = { x: [[1, 'ks'], [1, 'ɡz'], [1, 'z'], [1, 'kʃ']], qu: [[1, 'k']], a: [[3, 'ɔː'], [3, 'ɔ'], [1, 'e']],
-    o: [[1, 'ɔː'], [1, 'ɔ'], [1, 'ʌ'], [3, 'ʊ']], ow: [[2, 'o']], oa: [[1, 'o']], ou: [[2, 'ɔ'], [3, 'ʊ']], ch: [[3, 'ʃ']] };
-  for (const p of D.pg) {
+  const extra = { x: [[1, 'ɡz'], [1, 'kʃ']], a: [[3, 'ɔː'], [3, 'ɔ'], [1, 'e']],
+    o: [[1, 'ɔː'], [1, 'ɔ'], [1, 'ʌ'], [3, 'ʊ']], ow: [[2, 'o']], oa: [[1, 'o']], ou: [[2, 'ɔ']], ch: [[3, 'ʃ']] };
+  // Phonogram bổ sung (bs, từ Logic of English) không dùng khi tự phân âm: từ vẫn đánh dấu theo 70 phonogram Spalding
+  for (const p of D.pg.filter(p => !p.bs)) {
     const list = [];
     const add = (n, v, c) => { list.push([n, v, c]); if (v.includes('ː')) list.push([n, v.replace(/ː/g, ''), c + 0.1]); };
     p.sounds.forEach((s, i) => {

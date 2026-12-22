@@ -557,5 +557,37 @@
  {"w":"division","m":"d.i v.i si2.o.n","uk":"dɪˈvɪʒ.ən","vi":"phép chia","ex":"We are learning division.","exv":"Chúng tôi đang học phép chia."},
  {"w":"occasion","m":"o.c c.a2 si2.o.n","uk":"əˈkeɪ.ʒən","vi":"dịp","ex":"It was a special occasion.","exv":"Đó là một dịp đặc biệt."},
  {"w":"explosion","m":"e.x p.l.o2 si2.o.n","uk":"ɪkˈspləʊ.ʒən","us":"ɪkˈsploʊ.ʒən","vi":"vụ nổ","ex":"We heard a loud explosion.","exv":"Chúng tôi nghe thấy một tiếng nổ lớn."}
+],
+"P71": [
+ {"w":"taught","m":"t.augh.t","uk":"tɔːt","us":"tɑːt","vi":"đã dạy (quá khứ của teach)","ex":"She taught me to read.","exv":"Cô ấy đã dạy tôi đọc."},
+ {"w":"caught","m":"c.augh.t","uk":"kɔːt","us":"kɑːt","vi":"đã bắt được","ex":"The cat caught a mouse.","exv":"Con mèo đã bắt được một con chuột."},
+ {"w":"daughter","m":"d.augh t.er","uk":"ˈdɔː.tə","us":"ˈdɑː.t̬ɚ","vi":"con gái","ex":"Their daughter is five.","exv":"Con gái của họ năm tuổi."},
+ {"w":"naughty","m":"n.augh t.y4","uk":"ˈnɔː.ti","us":"ˈnɑː.t̬i","vi":"nghịch ngợm","ex":"The naughty puppy ate my shoe.","exv":"Chú chó con nghịch ngợm đã gặm giày của tôi."},
+ {"w":"laugh","m":"l.augh2","uk":"lɑːf","us":"læf","vi":"cười","ex":"We laugh at the funny clown.","exv":"Chúng tôi cười chú hề vui nhộn."},
+ {"w":"laughter","m":"l.augh2 t.er","uk":"ˈlɑːf.tə","us":"ˈlæf.tɚ","vi":"tiếng cười","ex":"The room was full of laughter.","exv":"Căn phòng tràn ngập tiếng cười."}
+],
+"P72": [
+ {"w":"build","m":"bu.i.l.d","uk":"bɪld","vi":"xây","ex":"Birds build nests in spring.","exv":"Chim xây tổ vào mùa xuân."},
+ {"w":"built","m":"bu.i.l.t","uk":"bɪlt","vi":"đã xây","ex":"They built a new school.","exv":"Họ đã xây một ngôi trường mới."},
+ {"w":"building","m":"bu.i.l d.i.ng","uk":"ˈbɪl.dɪŋ","vi":"tòa nhà","ex":"That building is very tall.","exv":"Tòa nhà đó rất cao."},
+ {"w":"buy","m":"bu.y3","uk":"baɪ","vi":"mua","ex":"I want to buy a book.","exv":"Tôi muốn mua một quyển sách."}
+],
+"P73": [
+ {"w":"receipt","m":"r.e2 cei.p#.t","uk":"rɪˈsiːt","vi":"hóa đơn, biên lai","ex":"Keep the receipt.","exv":"Hãy giữ hóa đơn."},
+ {"w":"deceit","m":"d.e2 cei.t","uk":"dɪˈsiːt","vi":"sự lừa dối","ex":"He was hurt by her deceit.","exv":"Anh ấy bị tổn thương vì sự lừa dối của cô ta."},
+ {"w":"conceit","m":"c.o.n cei.t","uk":"kənˈsiːt","vi":"tính tự phụ","ex":"His conceit annoys everyone.","exv":"Tính tự phụ của anh ta làm mọi người khó chịu."},
+ {"w":"perceive","m":"p.er cei.v.e#2","uk":"pəˈsiːv","us":"pɚˈsiːv","vi":"nhận thấy","ex":"Dogs perceive sounds we cannot hear.","exv":"Chó nhận ra những âm thanh mà chúng ta không nghe được."}
+],
+"P74": [
+ {"w":"wishes","m":"w.i.sh es","uk":"ˈwɪʃ.ɪz","vi":"những điều ước","ex":"She made three wishes.","exv":"Cô ấy ước ba điều."},
+ {"w":"dishes","m":"d.i.sh es","uk":"ˈdɪʃ.ɪz","vi":"bát đĩa","ex":"I wash the dishes after dinner.","exv":"Tôi rửa bát sau bữa tối."},
+ {"w":"potatoes","m":"p.o t.a2 t.o2.es2","uk":"pəˈteɪ.təʊz","us":"pəˈteɪ.t̬oʊz","vi":"khoai tây (số nhiều)","ex":"We grow potatoes in the garden.","exv":"Chúng tôi trồng khoai tây trong vườn."},
+ {"w":"echoes","m":"e.ch2 o2.es2","uk":"ˈek.əʊz","us":"ˈek.oʊz","vi":"tiếng vang (số nhiều)","ex":"The cave echoes our voices.","exv":"Hang động vọng lại tiếng nói của chúng tôi."}
+],
+"P75": [
+ {"w":"match","m":"m.a.tch","uk":"mætʃ","vi":"que diêm; trận đấu","ex":"We watched the football match.","exv":"Chúng tôi xem trận bóng đá."},
+ {"w":"catch","m":"c.a.tch","uk":"kætʃ","vi":"bắt, chụp","ex":"Can you catch the ball?","exv":"Bạn có bắt được quả bóng không?"},
+ {"w":"kitchen","m":"k.i.tch e.n","uk":"ˈkɪtʃ.ən","vi":"nhà bếp","ex":"Mom is in the kitchen.","exv":"Mẹ đang ở trong bếp."},
+ {"w":"watch","m":"w.a3.tch","uk":"wɒtʃ","us":"wɑːtʃ","vi":"xem; đồng hồ đeo tay","ex":"I watch TV after school.","exv":"Tôi xem ti vi sau giờ học."}
 ]
 }

@@ -8,8 +8,9 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public', 
 GHEP = {  # IPA của âm → các phần ghép (khóa trong files.json), tên file
     'kw': (['k', 'w'], 'kw'), 'ks': (['k', 's'], 'ks'), 'ɡw': (['ɡ', 'w'], 'gw'), 'juː': (['j', 'uː'], 'ju'),
     'ɪd': (['ɪ', 'd'], 'id'), 'ʌf': (['ʌ', 'f'], 'uhf'), 'ɒf': (['ɒ', 'f'], 'of'), 'ɑːf': (['ɑː', 'f'], 'ahf'), 'wɜː': (['w', 'ɜː'], 'wer'),
+    'siː': (['s', 'iː'], 'see'), 'ɪz': (['ɪ', 'z'], 'iz'), 'æf': (['æ', 'f'], 'af'),  # phonogram bổ sung cei, es, augh
 }
-SHORT = {'ɪ', 'ʌ', 'ɒ'}  # nguyên âm ngắn: cắt còn 0,22 s; nguyên âm dài: 0,4 s
+SHORT = {'ɪ', 'ʌ', 'ɒ', 'æ'}  # nguyên âm ngắn: cắt còn 0,22 s; nguyên âm dài: 0,4 s
 tmp = os.path.join(tempfile.gettempdir(), 'ghep-am.wav')
 
 def read(f, sr=44100):

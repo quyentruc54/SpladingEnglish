@@ -80,5 +80,10 @@
   {"n":67,"pg":"eigh","sounds":[{"sp":"ā","uk":"eɪ","us":"eɪ","kw":"eight"},{"sp":"ī","uk":"aɪ","us":"aɪ","kw":"height"}],"loe":"Thêm theo bảng Logic of English: âm 2 /ī/ (height, sleight)."},
   {"n":68,"pg":"ti","sounds":[{"sp":"sh","uk":"ʃ","us":"ʃ","kw":"nation"}],"doi":"Ghi chú: 'sh cao' (tall sh) — dùng ở đầu âm tiết thứ hai trở đi."},
   {"n":69,"pg":"si","sounds":[{"sp":"sh","uk":"ʃ","us":"ʃ","kw":"session"},{"sp":"zh","uk":"ʒ","us":"ʒ","kw":"vision"}],"doi":"Từ khóa mansion → session."},
-  {"n":70,"pg":"ci","sounds":[{"sp":"sh","uk":"ʃ","us":"ʃ","kw":"facial"}],"doi":"Từ khóa special → facial. Ghi chú: 'sh ngắn' (short sh)."}
+  {"n":70,"pg":"ci","sounds":[{"sp":"sh","uk":"ʃ","us":"ʃ","kw":"facial"}],"doi":"Từ khóa special → facial. Ghi chú: 'sh ngắn' (short sh)."},
+  {"n":71,"pg":"augh","sounds":[{"sp":"aw","uk":"ɔː","us":"ɑː","kw":"taught"},{"sp":"ăf","uk":"ɑːf","us":"æf","kw":"laugh"}],"bs":"loe","loe":"Bổ sung từ bảng Logic of English, không có trong 70 phonogram Spalding. Spalding dạy au + gh câm."},
+  {"n":72,"pg":"bu","sounds":[{"sp":"b","uk":"b","us":"b","kw":"build"}],"bs":"loe","loe":"Bổ sung từ bảng Logic of English, không có trong 70 phonogram Spalding. Chữ u không đọc, chỉ đi kèm b."},
+  {"n":73,"pg":"cei","sounds":[{"sp":"sē","uk":"siː","us":"siː","kw":"receipt"}],"bs":"loe","loe":"Bổ sung từ bảng Logic of English, không có trong 70 phonogram Spalding. Spalding dạy c (âm 2) + ei theo quy tắc 12, ví dụ receive = c2.ei."},
+  {"n":74,"pg":"es","sounds":[{"sp":"ĕz","uk":"ɪz","us":"ɪz","kw":"wishes"},{"sp":"z","uk":"z","us":"z","kw":"potatoes"}],"bs":"loe","loe":"Bổ sung từ bảng Logic of English, không có trong 70 phonogram Spalding. Đuôi số nhiều / ngôi thứ ba; Spalding tách e + s. Xem thêm trang Đọc đuôi -s/-es."},
+  {"n":75,"pg":"tch","sounds":[{"sp":"ch","uk":"tʃ","us":"tʃ","kw":"match"}],"bs":"loe","loe":"Bổ sung từ bảng Logic of English, không có trong 70 phonogram Spalding. Spalding tách t + ch (t không đọc)."}
 ]

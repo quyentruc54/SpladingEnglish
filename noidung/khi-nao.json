@@ -97,6 +97,14 @@
       "Trước **k** và một số từ khác: *good, book, look, foot, wood, stood*.",
       "Trước **r**: *floor, door*."
     ], "ghiChu": "Ngoại lệ: *blood, flood* đọc /ʌ/." },
+    "augh": { "muc": "thuoc", "am": [
+      "Phần lớn các từ: *taught, caught, daughter, naughty* (US đọc /ɑː/, UK /ɔː/).",
+      "Chỉ vài từ: *laugh, laughter, draught* (UK)."
+    ] },
+    "es": { "muc": "quy-tac", "am": [
+      "Sau **s, x, z, ch, sh** — thêm một âm tiết: *wishes, dishes, boxes, buses*.",
+      "Sau nguyên âm (thường là **o**): *potatoes, echoes, goes, heroes*."
+    ] },
     "qu": { "muc": "xu-huong", "am": [
       "Thường gặp nhất: *quit, queen, quick, liquid*.",
       "Đuôi **-que** và từ mượn: *antique, unique, technique, mosquito, conquer*."

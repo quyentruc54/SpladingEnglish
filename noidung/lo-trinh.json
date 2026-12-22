@@ -1,5 +1,5 @@
 {
-  "_ghiChu": "Thứ tự phonogram trên Lộ trình. Nguyên âm đơn → phụ âm đơn → nguyên âm ghép → phụ âm ghép; trong mỗi nhóm, âm phát âm/đặt lưỡi gần giống nhau đứng cạnh nhau. Mỗi quy tắc tự đặt ngay sau phonogram liên quan cuối cùng theo thứ tự này. 'mau' là khoá màu trong style.css (.tile.g-<mau>). Phải liệt kê đủ 70 phonogram, mỗi cái một lần.",
+  "_ghiChu": "Thứ tự phonogram trên Lộ trình. Nguyên âm đơn → phụ âm đơn → nguyên âm ghép → phụ âm ghép; trong mỗi nhóm, âm phát âm/đặt lưỡi gần giống nhau đứng cạnh nhau. Mỗi quy tắc tự đặt ngay sau phonogram liên quan cuối cùng theo thứ tự này. 'mau' là khoá màu trong style.css (.tile.g-<mau>). Phải liệt kê đủ mọi phonogram trong phonograms.json (70 Spalding + 5 bổ sung), mỗi cái một lần.",
   "nhom": [
     {
       "id": "nguyen-am-don", "ten": "Nguyên âm đơn", "en": "Single vowels", "mau": "vowel",
@@ -22,6 +22,11 @@
       "id": "phu-am-ghep", "ten": "Phụ âm ghép", "en": "Consonant teams", "mau": "cteam",
       "moTa": "Từ môi vào họng",
       "pg": ["wh", "ph", "th", "ed", "kn", "gn", "wr", "sh", "ti", "si", "ci", "ch", "dge", "gu", "qu", "ck", "ng"]
+    },
+    {
+      "id": "bo-sung-loe", "ten": "Bổ sung (Logic of English)", "en": "Extra (Logic of English)", "mau": "extra",
+      "moTa": "5 phonogram không có trong Spalding; từ đã học vẫn đánh dấu theo Spalding",
+      "pg": ["tch", "bu", "cei", "augh", "es"]
     }
   ]
 }

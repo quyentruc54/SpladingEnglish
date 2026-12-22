@@ -22,7 +22,10 @@ function parseMarking(m) {
 }
 
 // 1. Phonogram table
-if (PG.length !== 70) errors.push(`Có ${PG.length} phonogram, cần 70`);
+// 70 phonogram Spalding, sau đó là phonogram bổ sung (bs) từ Logic of English
+const NSP = PG.filter(p => !p.bs).length;
+if (NSP !== 70) errors.push(`Có ${NSP} phonogram Spalding, cần 70`);
+PG.forEach((p, i) => { if (p.bs && i < 70) errors.push(`Phonogram bổ sung «${p.pg}» phải đứng sau 70 phonogram Spalding`); });
 PG.forEach((p, i) => { if (p.n !== i + 1) errors.push(`Phonogram thứ ${i + 1} có n=${p.n}`); });
 
 // 1b. Khi nào đọc âm nào (noidung/khi-nao.json)
@@ -44,7 +47,7 @@ for (const s of DN.phan) {
   s.nhom.forEach(g => { if (!g.viDu?.length) warns.push(`doc-noi.json «${s.id}» / ${g.nhan}: chưa có ví dụ`); });
 }
 
-// 1d. Thứ tự lộ trình (noidung/lo-trinh.json): đủ 70 phonogram, mỗi cái một lần
+// 1d. Thứ tự lộ trình (noidung/lo-trinh.json): đủ mọi phonogram, mỗi cái một lần
 const LT = read('lo-trinh.json');
 const ltList = LT.nhom.flatMap(g => g.pg);
 ltList.forEach(k => { if (!pgMap.has(k)) errors.push(`lo-trinh.json: không có phonogram «${k}»`); });
@@ -81,7 +84,7 @@ for (const [lesson, list] of Object.entries(WORDS)) {
     if (!/[.?!]$/.test(w.ex)) warns.push(`${tag}: câu ví dụ thiếu dấu câu cuối`);
   }
 }
-for (let n = 1; n <= 70; n++) if (!WORDS['P' + n]) errors.push(`Thiếu từ vựng cho P${n}`);
+for (let n = 1; n <= PG.length; n++) if (!WORDS['P' + n]) errors.push(`Thiếu từ vựng cho P${n}`);
 for (const r of RULES) if (!WORDS['R' + r.n]) warns.push(`Quy tắc ${r.n} chưa có từ vựng riêng`);
 
 // 3. Key words match sound number
@@ -123,7 +126,7 @@ if (process.argv.includes('--xuat')) {
   let tv = `# Từ vựng — bản để kiểm tra\n\n> Tạo tự động từ \`noidung/words.json\`. Toàn bộ từ vựng, IPA, nghĩa và câu ví dụ do Claude soạn — cần kiểm.\n> Đánh dấu: âm tiết cách nhau bằng dấu cách, phonogram cách nhau bằng dấu chấm, số = âm thứ mấy, e#n = e câm loại n.\n\n`;
   const lessonName = k => k[0] === 'P' ? `Phonogram ${k.slice(1)} — ${PG[+k.slice(1) - 1].pg}` : `Quy tắc ${k.slice(1)} — ${RULES[+k.slice(1) - 1].title}`;
   const order = [];
-  for (let n = 1; n <= 70; n++) { order.push('P' + n); RULES.filter(r => r.after === n).forEach(r => order.push('R' + r.n)); }
+  for (let n = 1; n <= PG.length; n++) { order.push('P' + n); RULES.filter(r => r.after === n).forEach(r => order.push('R' + r.n)); }
   for (const k of order) {
     if (!WORDS[k]) continue;
     tv += `## ${lessonName(k)}\n\n| Từ | Đánh dấu | IPA UK | IPA US | Nghĩa | Câu ví dụ |\n|---|---|---|---|---|---|\n`;
