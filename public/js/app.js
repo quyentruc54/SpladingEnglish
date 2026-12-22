@@ -817,13 +817,14 @@ function showAutoMark(word, phonetics, pos = []) {
   const box = $('#ttMark'); if (!box) return;
   const ipas = [...(phonetics || [])].sort((a, b) => (b.accent === settings.accent) - (a.accent === settings.accent)).map(p => p.text);
   const r = autoMark(word, ipas);
-  if (!r) { box.innerHTML = ''; return; }
+  if (!r) { box.innerHTML = ''; return null; }
   const note = !r.auto
     ? 'Từ điển không có IPA nên chỉ gạch phonogram, chưa đánh số âm.'
     : `Phân âm tự động theo IPA ${esc(ipaShow(r.ipa))} (Free Dictionary).`;
   box.innerHTML = `${renderMarking(r.m, { accent: settings.accent, stress: r.stress })}
     ${explainMark(r.m, { stress: r.stress, ipa: ipaShow(r.ipa), accent: settings.accent, pos,
       source: note + (r.unsure ? ' <span class="warn">⚠ Có chữ không đọc theo quy luật (từ bất quy tắc / chữ câm) — nên kiểm lại.</span>' : '') })}`;
+  return r;
 }
 
 function renderTraTu(word) {
@@ -843,6 +844,7 @@ function renderTraTu(word) {
           source: `Phân âm theo bài <a href="#/bai/${mine.lesson}">${esc(lessonLabel(lessonById(mine.lesson)))}</a> — ${esc(mine.vi)}` })}`
       : '<span class="muted small">Đang phân âm…</span>'}</div>
     <div class="tt-links">
+      <button type="button" class="btn primary sm" id="ttPractice" title="Nghe mẫu rồi nói — app chấm phát âm">🎙 ${bi('Luyện đọc từ', 'Practise')}</button>
       <a class="btn sm" target="_blank" rel="noopener" href="https://dictionary.cambridge.org/dictionary/english/${cw}">Cambridge Anh–Anh ↗</a>
       <a class="btn sm" target="_blank" rel="noopener" href="https://dictionary.cambridge.org/dictionary/english-vietnamese/${cw}">Cambridge Anh–Việt ↗</a>
     </div>
@@ -861,15 +863,24 @@ function renderTraTu(word) {
   const token = playToken;
   const alive = () => token === playToken && document.body.contains(out);
 
+  // Luyện đọc: đánh dấu + IPA lấy từ bài học nếu có, không thì từ phân âm tự động / từ điển (cập nhật khi tra xong)
+  const pr = { mark: mine?.m, ipa: mine ? (mine[settings.accent] || mine.uk || '').replace(/\./g, '') : '' };
+  $('#ttPractice').onclick = () => openPractice({ text: word, ipa: pr.ipa, mark: pr.mark, key: 'w:' + word, ref: () => A.playWord(word) });
+
 
   traGet('en', word).then(d => {
     if (!alive()) return;
 
-    if (!mine) showAutoMark(word, d.error || d.notFound ? [] : d.phonetics, d.error || d.notFound ? [] : d.meanings.map(m => m.pos));
+    if (!mine) {
+      const r = showAutoMark(word, d.error || d.notFound ? [] : d.phonetics, d.error || d.notFound ? [] : d.meanings.map(m => m.pos));
+      if (r?.auto && !/\s/.test(word)) pr.mark = r.m;  // chỉ dùng khi đã đánh số âm; cụm nhiều từ thì hiện chữ thường
+      if (r?.ipa) pr.ipa = ipaShow(r.ipa).replace(/^\/|\/$/g, '');
+    }
     if (d.error) return fail('ttEn', 'Không tra được Free Dictionary: ' + d.error);
     if (d.notFound) { body('ttEn').innerHTML = `<p class="muted">Free Dictionary chưa có “${esc(word)}”. Xem Cambridge Anh–Anh ở nút phía trên.</p>`; return; }
     const ipaOfAcc = acc => (d.phonetics.find(p => p.accent === acc && p.text) || {}).text;
     const anyIpa = (d.phonetics.find(p => p.text) || {}).text || '';
+    if (!pr.ipa) pr.ipa = ipaShow(ipaOfAcc(settings.accent) || anyIpa).replace(/^\/|\/$/g, '');
     $('#ttIpa').innerHTML = ['uk', 'us'].map(acc => `<button class="ipa-btn ${settings.accent === acc ? 'on' : ''}" data-acc="${acc}" data-srcw="${esc(word)}" data-srca="${acc}">${acc.toUpperCase()} ${esc(ipaShow(ipaOfAcc(acc) || anyIpa))} 🔊</button>`).join('');
     const chips = (list, cls) => list.length ? `<div class="tt-syn"><span class="muted small">${cls === 'syn' ? 'Đồng nghĩa' : 'Trái nghĩa'}:</span> ${list.slice(0, 12).map(s => `<a class="chip ${cls}" href="#/tra-tu/${encodeURIComponent(s.toLowerCase())}">${esc(s)}</a>`).join('')}</div>` : '';
     body('ttEn').innerHTML = d.meanings.map(m => {
