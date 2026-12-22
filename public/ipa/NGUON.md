@@ -36,3 +36,12 @@ Tất cả bản ghi trong thư mục này lấy từ Wikimedia Commons. Trang c
 Đây là bản ghi IPA chuẩn ngữ âm học, không mang giọng Anh hay Mỹ riêng. Ứng dụng chọn bản ghi theo ký hiệu IPA của giọng đang chọn. Commons không có bản ghi chuẩn cho nguyên âm đôi (/eɪ/, /aɪ/, /aʊ/, /əʊ/, /ɔɪ/) và cụm âm (/kw/, /ks/, /juː/…). Cụm âm được **ghép** từ các bản ghi ở đây (`rieng/ghep-*.ogg`, tạo bằng `python tools/ghep-am.py`); nguyên âm đôi và âm có r kiểu Mỹ dùng giọng máy của trình duyệt.
 
 Tải lại bằng lệnh: `node tools/tai-am-ipa.js`
+
+## Âm giọng Mỹ Logic of English (chỉ trên máy cá nhân)
+
+Từ 2026-12-22, khi chọn giọng **Mỹ**, app ưu tiên âm lấy từ [bảng phonogram của Logic of English](https://logicofenglish.com/pages/phonogram-chart) nếu máy có thư mục `public/ipa/loe/`. Thứ tự ưu tiên: âm giáo viên thu → Logic of English → Wikimedia → giọng máy.
+
+- Bản quyền âm thanh thuộc Logic of English; điều khoản của họ không cho sao chép hay phân phối lại. Vì vậy **chỉ dùng học cá nhân**: thư mục `public/ipa/loe/` nằm trong `.gitignore`, không có trên git và bản web GitHub Pages (bản web vẫn dùng Wikimedia như cũ).
+- Tạo trên từng máy: `python tools/am-loe.py` (cần ffmpeg có libvorbis, numpy, mạng). Script tải 75 file mp3 vào `loe/goc/`, cắt theo khoảng lặng thành từng âm, ghi `loe/<âm>.ogg` và `loe/files.json`.
+- Mỗi file gốc là cả phonogram đọc liền các âm (ví dụ `a` = ă-ā-ä). Bảng IPA → phonogram nằm ở biến `MAP` trong script; ưu tiên phonogram chỉ có một âm (ví dụ /eɪ/ lấy từ `ai`, /aɪ/ từ `igh`).
+- Trang phonogram có thêm nút **▶ Nghe cả phonogram (US)** phát nguyên file gốc; thứ tự âm của Logic of English có thể khác Spalding.

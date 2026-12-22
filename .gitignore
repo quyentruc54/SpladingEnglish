@@ -1,3 +1,6 @@
 # Âm mẫu giáo viên thu trên từng máy
 data/samples/
 node_modules/
+
+# Âm Logic of English — chỉ dùng cá nhân, không đưa lên git (tạo bằng python tools/am-loe.py)
+public/ipa/loe/

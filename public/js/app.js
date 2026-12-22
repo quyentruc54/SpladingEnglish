@@ -166,6 +166,7 @@ function phonogramSection(l) {
       <div class="sec-head">
         <h1>${bi(`Phonogram «${esc(p.pg)}»`, `${p.sounds.length} sound${p.sounds.length > 1 ? 's' : ''}`)}</h1>
         <button class="btn primary" id="sayAll">▶ ${bi('Đọc các âm theo thứ tự', 'Say the sounds')}</button>
+        ${loePg(p) ? `<button class="btn" id="sayLoe" title="Bản ghi nguyên phonogram «${esc(p.pg)}» của Logic of English (giọng Mỹ, chỉ dùng học cá nhân). Thứ tự âm có thể khác Spalding.">▶ ${bi('Nghe cả phonogram (US)', 'Whole phonogram')}</button>` : ''}
       </div>
       <table class="sounds">
         <thead><tr><th>#</th><th>Spalding</th><th>IPA UK</th><th>IPA US</th><th>${bi('Từ khóa', 'Key word')}</th><th></th></tr></thead>
@@ -179,10 +180,11 @@ function phonogramSection(l) {
   </section>`;
 }
 
-// Nguồn âm riêng lẻ của một âm: giáo viên thu > Wikimedia (nguyên âm đọc riêng / phụ âm tách riêng khỏi "Ca · aCa")
+// Nguồn âm riêng lẻ của một âm: giáo viên thu > Logic of English (giọng Mỹ, nếu máy có) > Wikimedia (nguyên âm đọc riêng / phụ âm tách riêng khỏi "Ca · aCa")
 // > ghép từ bản ghi giọng người (cụm âm kw, ks, juː… — tools/ghep-am.py) > giọng máy (nguyên âm đôi…) > không có
 const SRC = {
   gv: 'Âm mẫu giáo viên thu',
+  loe: 'Giọng người Mỹ — Logic of English (chỉ dùng học cá nhân)',
   wiki: 'Bản ghi IPA giọng người (Wikimedia)',
   wikir: 'Phụ âm tách riêng từ bản ghi IPA giọng người (Wikimedia)',
   wikik: 'Bản ghi IPA giọng người (Wikimedia) — phụ âm đọc kèm nguyên âm a',
@@ -194,8 +196,12 @@ const TTS_AM = { 'eɪ': 'A', 'aɪ': 'eye', 'aʊ': 'ow', 'əʊ': 'oh', 'oʊ': 'oh
 const ipaOf = s => { const v = s[settings.accent]; return v === 'i' ? 'iː' : v; };
 // public/ipa/files.json: nguyên âm = "tên file"; phụ âm = { file: "rieng/…", goc } (đã tách riêng) hoặc { file, kem: true } (chưa tách)
 const ipaEntry = s => { const e = D.ipaFiles[ipaOf(s)]; return !e ? null : typeof e === 'string' ? { file: e } : e; };
+// Giọng Mỹ: ưu tiên âm Logic of English nếu máy có (public/ipa/loe/, không có trên bản web)
+const loeEntry = s => settings.accent === 'us' ? D.loe?.ipa[ipaOf(s)] || null : null;
+const loePg = p => settings.accent === 'us' ? D.loe?.pg?.[p.pg] || null : null;
 function soundSource(p, i) {
   if (A.hasSample(`P${p.n}-${i + 1}`)) return 'gv';
+  if (loeEntry(p.sounds[i])) return 'loe';
   const e = ipaEntry(p.sounds[i]);
   if (e) return e.kem ? 'wikik' : e.goc ? 'wikir' : e.ghep ? 'ghep' : 'wiki';
   if (TTS_AM[ipaOf(p.sounds[i])]) return 'tts';
@@ -204,6 +210,7 @@ function soundSource(p, i) {
 async function playIsolated(p, i) {
   const src = soundSource(p, i);
   if (src === 'gv') return A.playUrl(A.sampleUrl(`P${p.n}-${i + 1}`));
+  if (src === 'loe') return A.playUrl('ipa/loe/' + loeEntry(p.sounds[i]).file);
   if (src?.startsWith('wiki') || src === 'ghep') return A.playUrl('ipa/' + ipaEntry(p.sounds[i]).file);
   if (src === 'tts') return A.speak(TTS_AM[ipaOf(p.sounds[i])], settings.accent, Math.min(settings.rate || 1, 0.8));
   throw new Error('Chưa có âm riêng cho âm này.');
@@ -228,6 +235,8 @@ function soundRow(p, s, i) {
             ? `<button class="ic src-wiki" data-act="sound" title="Nghe âm /${esc(s.sp)}/ — ${SRC.ghep}: ${ipaEntry(s).ghep.map(x => '/' + esc(x) + '/').join(' + ')}">▶ Âm <span class="srcl kem">ghép</span></button>`
           : src === 'tts'
             ? `<button class="ic" data-act="sound" title="Nghe âm /${esc(s.sp)}/ — ${SRC.tts} (đọc “${esc(TTS_AM[ipaOf(s)])}”). Giáo viên có thể thu âm mẫu để thay.">▶ Âm ${SRCL.tts}</button>`
+          : src === 'loe'
+            ? `<button class="ic src-loe" data-act="sound" title="Nghe riêng âm /${esc(s.sp)}/ — ${SRC.loe}: lấy từ phonogram «${esc(loeEntry(s).pg)}» /${esc(loeEntry(s).sp)}/">▶ Âm <span class="srcl loe">US</span></button>`
           : `<button class="ic src-${src === 'wikir' ? 'wiki' : src}" data-act="sound" title="Nghe riêng âm /${esc(s.sp)}/ — ${SRC[src]}">▶ Âm</button>`
         : `<button class="ic src-none" data-act="nosrc" title="Chưa có âm riêng — bật chế độ giáo viên để thu âm mẫu; trong lúc chờ, bấm ▶ Từ">▶ Âm</button>`}
       <button class="ic" data-act="kw" data-srcw="${esc(s.kw)}" data-srca="${settings.accent}" title="Nghe từ khóa “${esc(s.kw)}”">▶ Từ</button>
@@ -258,6 +267,7 @@ function bindPhonogram(l) {
   const rows = () => app.querySelectorAll('.sounds tbody tr');
   const mark = i => rows().forEach((r, k) => r.classList.toggle('playing', k === i));
   $('#sayAll').onclick = () => sayAll(p, mark);
+  if ($('#sayLoe')) $('#sayLoe').onclick = () => { playToken++; A.stopAll(); A.playUrl('ipa/loe/' + loePg(p)).catch(e => alert('Không phát được: ' + e.message)); };
   let recorder = null;
   $('.sounds').onclick = async e => {
     const b = e.target.closest('button[data-act]'); if (!b) return;

@@ -1,6 +1,6 @@
 // Nạp nội dung (noidung/*.json), dựng lộ trình bài học, đánh dấu Spalding
 export const D = {
-  pg: [], rules: [], words: {}, khiNao: { pg: {}, chung: [], muc: {} }, docNoi: { phan: [] }, ghiChu: { chuDe: [] }, loTrinh: null, ruleAfter: new Map(), lessons: [], ipaFiles: {},
+  pg: [], rules: [], words: {}, khiNao: { pg: {}, chung: [], muc: {} }, docNoi: { phan: [] }, ghiChu: { chuDe: [] }, loTrinh: null, ruleAfter: new Map(), lessons: [], ipaFiles: {}, loe: null,
   lessonIdx: new Map(), wordMap: new Map(), pgMap: new Map(),
 };
 
@@ -10,13 +10,16 @@ export async function loadData() {
     if (!r.ok) throw new Error(`Không đọc được noidung/${n}.json`);
     return r.json();
   });
-  const [pg, rules, words, ipaFiles, khiNao, docNoi, loTrinh, ghiChu] = await Promise.all([get('phonograms'), get('rules'), get('words'),
+  const [pg, rules, words, ipaFiles, khiNao, docNoi, loTrinh, ghiChu, loe] = await Promise.all([get('phonograms'), get('rules'), get('words'),
     fetch('ipa/files.json').then(r => r.ok ? r.json() : {}).catch(() => ({})),
-    get('khi-nao').catch(() => null), get('doc-noi').catch(() => null), get('lo-trinh').catch(() => null), get('ghi-chu').catch(() => null)]);
+    get('khi-nao').catch(() => null), get('doc-noi').catch(() => null), get('lo-trinh').catch(() => null), get('ghi-chu').catch(() => null),
+    // Âm giọng Mỹ Logic of English: chỉ có trên máy cá nhân (tạo bằng python tools/am-loe.py, không đưa lên git)
+    fetch('ipa/loe/files.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)]);
   if (ghiChu?.chuDe) D.ghiChu = ghiChu;  // ghi chú theo chủ điểm
   if (docNoi) D.docNoi = docNoi;  // đọc đuôi -s/-es, -ed, nối âm
   if (khiNao) D.khiNao = khiNao;  // khi nào đọc âm nào (phonogram nhiều âm)
   D.ipaFiles = ipaFiles;  // bản ghi nguyên âm IPA (Wikimedia) có trên máy
+  if (loe?.ipa) D.loe = loe;  // { ipa: { IPA: { file, pg, sp } }, pg: { phonogram: 'goc/…mp3' } }
   D.pg = pg; D.rules = rules; D.words = {};
   pg.forEach(p => D.pgMap.set(p.pg, p));
   for (const [k, list] of Object.entries(words)) {
