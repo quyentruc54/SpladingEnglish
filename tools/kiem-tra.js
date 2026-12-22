@@ -14,9 +14,10 @@ const pgMap = new Map(PG.map(p => [p.pg, p]));
 
 function parseMarking(m) {
   return m.split(' ').map(syl => syl.split('.').map(tok => {
-    const mm = /^([A-Za-z]+?)(\d)?(?:#(\d))?$/.exec(tok);
+    // giống public/js/data.js: e#4 = e câm loại 4; l# = chữ câm khác (9), ví dụ could = c.ou5.l#.d
+    const mm = /^([A-Za-z]+?)(\d)?(?:#(\d?))?$/.exec(tok);
     if (!mm) return { bad: tok };
-    return { letters: mm[1], pg: mm[1].toLowerCase(), sound: mm[2] ? +mm[2] : 1, silent: mm[3] ? +mm[3] : 0 };
+    return { letters: mm[1], pg: mm[1].toLowerCase(), sound: mm[2] ? +mm[2] : 1, silent: mm[3] == null ? 0 : mm[3] === '' ? 9 : +mm[3] };
   }));
 }
 
@@ -71,7 +72,7 @@ for (const [lesson, list] of Object.entries(WORDS)) {
       const p = pgMap.get(t.pg);
       if (!p) { errors.push(`${tag}: "${t.pg}" không phải phonogram`); continue; }
       if (t.sound > p.sounds.length) errors.push(`${tag}: ${t.pg} chỉ có ${p.sounds.length} âm, đánh số ${t.sound}`);
-      if (t.silent && t.pg !== 'e') errors.push(`${tag}: chỉ e mới đánh dấu câm (#)`);
+      if (t.silent && t.silent < 9 && t.pg !== 'e') errors.push(`${tag}: chỉ e mới có loại e câm (#1–#5); chữ câm khác viết # không số`);
     }
     if (lm[1] === 'P') {
       const p = PG[+lm[2] - 1];

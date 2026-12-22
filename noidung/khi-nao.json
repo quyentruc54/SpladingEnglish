@@ -28,7 +28,8 @@
     "ei": { "muc": "quy-tac", "qt": [12], "am": [
       "Ngay **sau c**: *receive, ceiling, deceive*. Ngoại lệ cũng đọc ē: *either, neither, seize, weird*.",
       "Gần như luôn đọc ā khi gặp **eigh**: *eight, weigh, neighbor* (ngoại lệ: *height*). Thường gặp trước **n**: *vein, reign*. Khi viết: nghe ra âm ā thì viết **ei**, không viết ie (quy tắc 12).",
-      "Chỉ ở âm tiết **không nhấn**: *forfeit, foreign, counterfeit*."
+      "Chỉ ở âm tiết **không nhấn**: *forfeit, foreign, counterfeit*.",
+      "Hiếm: *heist, feisty*; giọng Anh đọc *either, neither* là /aɪ/."
     ] },
     "si": { "muc": "quy-tac", "qt": [15, 16], "am": [
       "Âm tiết trước tận cùng bằng **s**, hoặc từ gốc có s: *session, mission, tense → tension*.",
@@ -55,7 +56,8 @@
     "i": { "muc": "xu-huong", "qt": [5, 19], "am": [
       "Âm tiết **đóng**: *it, big, sit*.",
       "**Cuối âm tiết**, có **e câm**, hoặc trước **hai phụ âm**: *i·vy, si·lent, time, find, mild*.",
-      "Đứng ngay **trước nguyên âm khác** ở âm tiết không nhấn, hoặc trong từ mượn: *radio, piano, ski, police, machine*."
+      "Đứng ngay **trước nguyên âm khác** ở âm tiết không nhấn, hoặc trong từ mượn: *radio, piano, ski, police, machine*.",
+      "Đứng **trước nguyên âm** ở âm tiết không nhấn, i đọc như phụ âm /y/: *million, onion, opinion, familiar*."
     ] },
     "u": { "muc": "xu-huong", "qt": [4, 7], "am": [
       "Âm tiết **đóng**: *up, cut, sun*.",
@@ -95,11 +97,24 @@
       "Trước **k** và một số từ khác: *good, book, look, foot, wood, stood*.",
       "Trước **r**: *floor, door*."
     ], "ghiChu": "Ngoại lệ: *blood, flood* đọc /ʌ/." },
+    "qu": { "muc": "xu-huong", "am": [
+      "Thường gặp nhất: *quit, queen, quick, liquid*.",
+      "Đuôi **-que** và từ mượn: *antique, unique, technique, mosquito, conquer*."
+    ] },
+    "x": { "muc": "xu-huong", "am": [
+      "Thường gặp nhất, giữa và cuối từ: *box, six, next, taxi*.",
+      "**Đầu từ** gốc Hy Lạp: *xylophone, xenon*."
+    ] },
+    "eigh": { "muc": "xu-huong", "am": [
+      "Hầu hết các từ: *eight, weigh, neighbor, freight*.",
+      "Chỉ vài từ: *height, sleight*."
+    ] },
     "ou": { "muc": "xu-huong", "am": [
       "Thường gặp nhất: *round, out, house, cloud*.",
       "Trước **r**: *four, pour, court, course* (nhưng *our, hour* đọc /aʊə/).",
       "Từ mượn: *you, soup, group, youth*.",
-      "Một số từ thường dùng và đuôi **-ous**: *country, touch, young, double, famous*."
+      "Một số từ thường dùng và đuôi **-ous**: *country, touch, young, double, famous*.",
+      "Chỉ ba từ rất hay gặp: *could, would, should* (chữ **l** câm). Theo bảng Logic of English."
     ] },
     "ey": { "muc": "xu-huong", "am": [
       "Vài từ, phải thuộc: *they, obey, grey, prey, survey*.",

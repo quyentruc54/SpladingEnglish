@@ -173,7 +173,7 @@ function phonogramSection(l) {
         <tbody>${p.sounds.map((s, i) => soundRow(p, s, i)).join('')}</tbody>
       </table>
       ${khiNaoBlock(p)}
-      ${p.doi || p.kiem ? `<div class="notes ghichu">${p.doi ? `<p><b>Đã sửa theo WRTR:</b> ${esc(p.doi)}</p>` : ''}${p.kiem ? `<p class="warn"><b>⚠ Cần kiểm:</b> ${esc(p.kiem)}</p>` : ''}</div>` : ''}
+      ${p.doi || p.kiem || p.loe ? `<div class="notes ghichu">${p.doi ? `<p><b>Đã sửa theo WRTR:</b> ${esc(p.doi)}</p>` : ''}${p.loe ? `<p><b>Khác Spalding:</b> ${esc(p.loe)}</p>` : ''}${p.kiem ? `<p class="warn"><b>⚠ Cần kiểm:</b> ${esc(p.kiem)}</p>` : ''}</div>` : ''}
       ${docNoiLinks(s => s.pg.includes(p.pg))}
       ${related.length ? `<div class="related"><b>${bi('Quy tắc liên quan', 'Related rules')}:</b> ${related.map(r => `<a class="chip" href="#/bai/R${r.n}">QT ${r.n} · ${esc(r.title)}</a>`).join('')}</div>` : ''}
     </div>

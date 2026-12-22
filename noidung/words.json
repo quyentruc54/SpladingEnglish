@@ -49,6 +49,7 @@
 "R1": [
  {"w":"quack","m":"qu.a.ck","uk":"kwæk","vi":"tiếng kêu quạc quạc","ex":"The duck says quack.","exv":"Con vịt kêu quạc quạc."},
  {"w":"quilt","m":"qu.i.l.t","uk":"kwɪlt","vi":"chăn bông","ex":"Grandma made a quilt.","exv":"Bà làm một chiếc chăn bông."},
+ {"w":"mosquito","m":"m.o.s qu2.i3 t.o2","uk":"mɒˈskiː.təʊ","us":"məˈskiː.toʊ","vi":"con muỗi","ex":"A mosquito bit me.","exv":"Một con muỗi đã đốt tôi."},
  {"w":"liquid","m":"l.i qu.i.d","uk":"ˈlɪk.wɪd","vi":"chất lỏng","ex":"Water is a liquid.","exv":"Nước là chất lỏng."}
 ],
 "P9": [
@@ -70,6 +71,7 @@
 "P12": [
  {"w":"it","m":"i.t","uk":"ɪt","vi":"nó","ex":"It is raining.","exv":"Trời đang mưa."},
  {"w":"ivy","m":"i2 v.y4","uk":"ˈaɪ.vi","vi":"cây thường xuân","ex":"Ivy covers the old wall.","exv":"Cây thường xuân phủ kín bức tường cũ."},
+ {"w":"million","m":"m.i.l l.i4.o.n","uk":"ˈmɪl.jən","vi":"một triệu","ex":"A million people live here.","exv":"Một triệu người sống ở đây."},
  {"w":"radio","m":"r.a2 d.i3 o2","uk":"ˈreɪ.di.əʊ","us":"ˈreɪ.di.oʊ","vi":"đài, radio","ex":"I listen to the radio.","exv":"Tôi nghe đài."},
  {"w":"pig","m":"p.i.g","uk":"pɪɡ","vi":"con lợn","ex":"The pig is pink.","exv":"Con lợn màu hồng."}
 ],
@@ -145,6 +147,7 @@
 ],
 "P24": [
  {"w":"box","m":"b.o.x","uk":"bɒks","us":"bɑːks","vi":"cái hộp","ex":"Open the box.","exv":"Mở chiếc hộp ra."},
+ {"w":"xylophone","m":"x2.y3 l.o ph.o2.n.e#1","uk":"ˈzaɪ.lə.fəʊn","us":"ˈzaɪ.lə.foʊn","vi":"đàn mộc cầm","ex":"She plays the xylophone.","exv":"Cô ấy chơi đàn mộc cầm."},
  {"w":"six","m":"s.i.x","uk":"sɪks","vi":"số sáu","ex":"She is six years old.","exv":"Cô bé sáu tuổi."},
  {"w":"fox","m":"f.o.x","uk":"fɒks","us":"fɑːks","vi":"con cáo","ex":"The fox is clever.","exv":"Con cáo rất tinh ranh."}
 ],
@@ -266,6 +269,7 @@
 ],
 "P31": [
  {"w":"round","m":"r.ou.n.d","uk":"raʊnd","vi":"tròn","ex":"The ball is round.","exv":"Quả bóng tròn."},
+ {"w":"could","m":"c.ou5.l#.d","uk":"kʊd","vi":"có thể (quá khứ của can)","ex":"I could swim when I was six.","exv":"Tôi biết bơi từ năm sáu tuổi."},
  {"w":"four","m":"f.ou2.r","uk":"fɔː","us":"fɔːr","vi":"số bốn","ex":"I have four books.","exv":"Tôi có bốn quyển sách."},
  {"w":"you","m":"y.ou3","uk":"juː","vi":"bạn","ex":"Thank you.","exv":"Cảm ơn bạn."},
  {"w":"country","m":"c.ou4.n t.r.y4","uk":"ˈkʌn.tri","vi":"đất nước","ex":"Vietnam is a beautiful country.","exv":"Việt Nam là một đất nước xinh đẹp."}
@@ -505,6 +509,7 @@
  {"w":"judge","m":"j.u.dge","uk":"dʒʌdʒ","vi":"thẩm phán","ex":"The judge made a decision.","exv":"Thẩm phán đã ra quyết định."}
 ],
 "P66": [
+ {"w":"heist","m":"h.ei4.s.t","uk":"haɪst","vi":"vụ cướp lớn","ex":"The movie is about a bank heist.","exv":"Bộ phim kể về một vụ cướp ngân hàng."},
  {"w":"receive","m":"r.e2 c2.ei.v.e#2","uk":"rɪˈsiːv","vi":"nhận","ex":"Did you receive my email?","exv":"Bạn đã nhận được email của tôi chưa?"},
  {"w":"vein","m":"v.ei2.n","uk":"veɪn","vi":"tĩnh mạch","ex":"Blood flows through a vein.","exv":"Máu chảy qua tĩnh mạch."},
  {"w":"forfeit","m":"f.or f.ei3.t","uk":"ˈfɔː.fɪt","us":"ˈfɔːr.fɪt","vi":"bị mất (quyền), bị xử thua","ex":"They had to forfeit the game.","exv":"Họ bị xử thua trận đấu."},
@@ -519,6 +524,7 @@
 "P67": [
  {"w":"eight","m":"eigh.t","uk":"eɪt","vi":"số tám","ex":"I wake up at eight.","exv":"Tôi thức dậy lúc tám giờ."},
  {"w":"weigh","m":"w.eigh","uk":"weɪ","vi":"cân; nặng","ex":"How much do you weigh?","exv":"Bạn nặng bao nhiêu?"},
+ {"w":"height","m":"h.eigh2.t","uk":"haɪt","vi":"chiều cao","ex":"What is your height?","exv":"Bạn cao bao nhiêu?"},
  {"w":"freight","m":"f.r.eigh.t","uk":"freɪt","vi":"hàng hóa vận chuyển","ex":"The freight train is long.","exv":"Đoàn tàu chở hàng rất dài."}
 ],
 "P68": [
